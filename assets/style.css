@@ -627,7 +627,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 
 /* ---------- Forschung (v2) ---------- */
 .r-intro { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); gap: var(--gut); }
-.r-intro__body { grid-column: 2 / -1; max-width: 62ch; }
+.r-intro__body { grid-column: 2; }
 .r-intro__body p { font-size: 1.125rem; line-height: 1.7; color: var(--ink); }
 .r-intro__lead { font: var(--light) clamp(1.25rem, 2vw, 1.5rem)/1.5 var(--font) !important; color: var(--navy) !important; }
 @media (max-width: 860px) { .r-intro { grid-template-columns: 1fr; } .r-intro__body { grid-column: auto; } }
@@ -664,7 +664,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 }
 
 /* Grafik: schematisches Strukturgleichungsmodell */
-.r-intro__fig { grid-column: 2 / -1; margin: 2.4rem 0 0; max-width: 680px; }
+.r-intro__fig { grid-column: 3; margin: 0; align-self: start; }
 .sem { width: 100%; height: auto; display: block; }
 .sem .lv { fill: var(--white); stroke: var(--navy); stroke-width: 1.6; }
 .sem .lv--out { fill: var(--navy); }
@@ -676,4 +676,6 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .sem .ind { fill: var(--paper-2); stroke: #8a8b8b; stroke-width: 1; }
 .sem .ind-t { font: 500 13px var(--font); fill: var(--stone-dk); text-anchor: middle; }
 .r-intro__fig figcaption { margin-top: .9rem; font-size: .85rem; line-height: 1.5; color: var(--stone-dk); }
-@media (max-width: 860px) { .r-intro__fig { grid-column: auto; margin-top: 1.6rem; } }
+@media (max-width: 860px) { .r-intro__fig { grid-column: auto; margin-top: 1.6rem; max-width: 440px; } }
+.sem .lv-in { font: 700 12px var(--font); fill: var(--navy); text-anchor: middle; }
+.sem .lv-in--out { fill: var(--white); }
