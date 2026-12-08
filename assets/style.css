@@ -624,3 +624,21 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
   .bio__head { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 600px) { .about__aside dl { grid-template-columns: 1fr; } }
+
+/* ---------- Forschung (v2) ---------- */
+.r-intro { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); gap: var(--gut); }
+.r-intro__body { grid-column: 2 / -1; max-width: 62ch; }
+.r-intro__body p { font-size: 1.125rem; line-height: 1.7; color: var(--ink); }
+.r-intro__lead { font: var(--light) clamp(1.25rem, 2vw, 1.5rem)/1.5 var(--font) !important; color: var(--navy) !important; }
+@media (max-width: 860px) { .r-intro { grid-template-columns: 1fr; } .r-intro__body { grid-column: auto; } }
+
+/* Weiter-Band (roter Faden zur nächsten Seite) */
+.next { background: var(--white); border-top: 1px solid var(--line); }
+.next__link { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); gap: var(--gut); align-items: center; padding: clamp(2.4rem, 5vw, 3.6rem) 0; text-decoration: none; color: var(--ink); }
+.next__link .label { color: var(--copper); }
+.next__txt { font: var(--light) clamp(1.4rem, 2.6vw, 2rem)/1.3 var(--font); }
+.next__txt b { font-weight: var(--black); color: var(--navy); }
+.next__arr { justify-self: end; font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--copper); transition: transform .2s; }
+.next__link:hover .next__arr { transform: translateX(8px); }
+.next__link:hover .next__txt b { color: var(--copper); }
+@media (max-width: 860px) { .next__link { grid-template-columns: 1fr auto; } .next__link .label { grid-column: 1 / -1; } }
