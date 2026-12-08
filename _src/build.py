@@ -245,6 +245,9 @@ def pub_item(e):
     links = []
     if e.get("doi"):
         links.append(f'<a href="https://doi.org/{html.escape(e["doi"])}" target="_blank" rel="noopener">DOI</a>')
+    if e.get("infourl"):
+        lab = "Katalogeintrag (DNB) ↗" if "dnb.de" in e["infourl"] else "Details zur Publikation ↗"
+        links.append(f'<a href="{html.escape(e["infourl"])}" target="_blank" rel="noopener">{lab}</a>')
     if e.get("url"):
         lab = "Volltext (PDF) ↗" if e["url"].lower().endswith(".pdf") else "Volltext ↗"
         links.append(f'<a href="{html.escape(e["url"])}" target="_blank" rel="noopener">{lab}</a>')
