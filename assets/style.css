@@ -884,3 +884,8 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
   .places__list span { grid-column: 1; grid-row: 2; }
   .places__list i { grid-column: 2; grid-row: 1; }
 }
+
+/* Startseite: Band nur mit Leitfrage */
+.mission--q .mission__grid { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--gut); align-items: start; }
+.mission--q h2.label { font: var(--medium) .8rem/1 var(--font); letter-spacing: .12em; text-transform: uppercase; margin: 0; padding-top: .5rem; color: var(--copper-lt); }
+@media (max-width: 860px) { .mission--q .mission__grid { grid-template-columns: 1fr; gap: 1.2rem; } }
