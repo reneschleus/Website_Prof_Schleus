@@ -599,3 +599,4 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 @media (max-width: 960px) { .honors--4 { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { .honors--4 { grid-template-columns: 1fr; } }
 .honors__more { margin-top: 2.2rem; }
+.about__body p { font-size: 1.125rem; line-height: 1.7; color: var(--ink); }
