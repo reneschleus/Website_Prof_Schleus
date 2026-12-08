@@ -90,7 +90,7 @@
         var body = form.nachricht.value + '\n\n—\n' + form.name.value +
           (form.organisation.value ? '\n' + form.organisation.value : '') + '\n' + form.email.value;
         window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-        status.textContent = 'Ihr E-Mail-Programm wird geöffnet …';
+        status.textContent = 'Ihr E-Mail-Programm sollte sich jetzt öffnen. Bitte senden Sie die Nachricht dort ab. Öffnet sich nichts, schreiben Sie mir direkt an ' + TO + '.';
       }
     });
   }

@@ -935,3 +935,6 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 /* Sparring: Verweis auf SMF */
 .spar-smf { margin: 2.2rem 0 0; font-size: .95rem; color: var(--stone-dk); max-width: 70ch; }
 .spar-smf a { color: var(--navy); font-weight: var(--medium); }
+
+/* Kontakt: Hinweis zur Funktionsweise des Formulars */
+.form__note { grid-column: 1 / -1; margin: 0; font-size: .9rem; line-height: 1.55; color: var(--stone-dk); padding: .8rem 1rem; background: var(--paper-2); border-left: 3px solid var(--copper); }
