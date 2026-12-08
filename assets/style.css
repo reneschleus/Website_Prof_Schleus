@@ -861,3 +861,26 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .media-note .label { display: block; margin-bottom: .6rem; }
 .media-note p { margin: 0; font-size: 1rem; line-height: 1.6; }
 .media-note__links { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; margin-top: 1rem !important; }
+
+/* Startseite: Wirkungsorte, schlank */
+.section--slim { padding-block: clamp(2.6rem, 5vw, 3.8rem); }
+.places { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); gap: var(--gut); align-items: start; }
+.places__list { grid-column: 2 / -1; }
+.places .sec-head__num { padding-top: 1.15rem; }
+.places__list { list-style: none; margin: 0; padding: 0; }
+.places__list li { border-top: 1px solid var(--line); }
+.places__list li:last-child { border-bottom: 1px solid var(--line); }
+.places__list a { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto; gap: .3rem 1.6rem; align-items: baseline; padding: 1.05rem 0; color: var(--ink); text-decoration: none; }
+.places__list b { color: var(--navy); font-weight: var(--medium); font-size: 1.05rem; }
+.places__list span { color: var(--stone-dk); font-size: .98rem; }
+.places__list i { font-style: normal; color: var(--copper); transition: transform .2s; }
+.places__list a:hover b, .places__list a:focus-visible b { color: var(--copper); }
+.places__list a:hover i { transform: translate(2px, -2px); }
+@media (max-width: 860px) {
+  .places { grid-template-columns: 1fr; gap: 1rem; }
+  .places__list { grid-column: auto; }
+  .places .sec-head__num { padding-top: 0; }
+  .places__list a { grid-template-columns: minmax(0, 1fr) auto; }
+  .places__list span { grid-column: 1; grid-row: 2; }
+  .places__list i { grid-column: 2; grid-row: 1; }
+}
