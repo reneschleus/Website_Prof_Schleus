@@ -1,5 +1,2 @@
 User-agent: *
-Allow: /
-Disallow: /_src/
-
-Sitemap: https://www.schleus.com/sitemap.xml
+Disallow: /
