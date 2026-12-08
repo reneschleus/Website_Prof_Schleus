@@ -14,6 +14,7 @@ mkdirSync(OUT);
 const pages = readdirSync(".").filter((f) => /\.html$/.test(f));
 for (const f of readdirSync(".")) if (/\.(html|xml|txt)$/.test(f)) cpSync(f, `${OUT}/${f}`);
 cpSync("assets", `${OUT}/assets`, { recursive: true });
+if (existsSync(".htaccess")) cpSync(".htaccess", `${OUT}/.htaccess`);
 
 if (maintenance) {
   const page = readFileSync("wartung.html");
