@@ -693,3 +693,5 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .diss__sub { font-size: 1rem; font-weight: var(--medium); color: var(--navy); line-height: 1.5; margin: -.3rem 0 1rem; }
 .conf .t { line-height: 1.4; margin-bottom: .25rem; }
 .pub__status { font-style: italic; color: var(--copper); }
+.conf__link { display: inline-block; margin-top: .35rem; font: var(--medium) .85rem var(--font); color: var(--navy); }
+.conf .p { display: block; }

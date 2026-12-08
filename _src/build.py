@@ -246,7 +246,8 @@ def pub_item(e):
     if e.get("doi"):
         links.append(f'<a href="https://doi.org/{html.escape(e["doi"])}" target="_blank" rel="noopener">DOI</a>')
     if e.get("url"):
-        links.append(f'<a href="{html.escape(e["url"])}" target="_blank" rel="noopener">Volltext</a>')
+        lab = "Volltext (PDF) ↗" if e["url"].lower().endswith(".pdf") else "Volltext ↗"
+        links.append(f'<a href="{html.escape(e["url"])}" target="_blank" rel="noopener">{lab}</a>')
     cls = "pub" + (" placeholder" if ph else "") + (" pub--key" if key else "")
     return (f'        <li class="{cls}" data-cat="{cat}"><span class="yr">{html.escape(e.get("year", ""))}</span>'
             f'<span class="cite">{cite(e)}</span>'
