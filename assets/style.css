@@ -889,3 +889,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .mission--q .mission__grid { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--gut); align-items: start; }
 .mission--q h2.label { font: var(--medium) .8rem/1 var(--font); letter-spacing: .12em; text-transform: uppercase; margin: 0; padding-top: .5rem; color: var(--copper-lt); }
 @media (max-width: 860px) { .mission--q .mission__grid { grid-template-columns: 1fr; gap: 1.2rem; } }
+
+/* Referenzzeile: keine Trennung, Etikett auf schmalen Schirmen eigene Zeile */
+.clients-line p { hyphens: manual; -webkit-hyphens: manual; }
+@media (max-width: 860px) { .clients-line__lbl { display: block; margin-bottom: .4rem; line-height: 1.5; } }
