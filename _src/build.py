@@ -263,6 +263,13 @@ def sort_key(e):
 
 
 def pubs_html(entries, mode):
+    if mode == "neueste":
+        sel = sorted(entries, key=sort_key, reverse=True)[:3]
+        rows = []
+        for e in sel:
+            pre = f'<em>{html.escape(e["status"])}</em> · ' if e.get("status") else ""
+            rows.append(f'            <li><span class="mini__yr">{html.escape(e.get("year", ""))}</span><span>{pre}{html.escape(e.get("title", "").split(":")[0].split(" – ")[0])}</span></li>')
+        return '          <ul class="mini-pubs">\n' + "\n".join(rows) + "\n          </ul>"
     if mode == "auswahl":
         sel = sorted([e for e in entries if "schluessel" in e.get("keywords", "").lower()], key=sort_key, reverse=True)
         return '      <ul class="publist">\n' + "\n".join(pub_item(e) for e in sel) + "\n      </ul>"
@@ -299,6 +306,7 @@ def build():
         body = text[m.end():]
         body = body.replace("<!--PUBLIKATIONEN:alle-->", pubs_html(bib, "alle"))
         body = body.replace("<!--PUBLIKATIONEN:auswahl-->", pubs_html(bib, "auswahl"))
+        body = body.replace("<!--PUBLIKATIONEN:neueste-->", pubs_html(bib, "neueste"))
         out = head(meta) + header(meta.get("nav", "")) + body + FOOTER
         (ROOT / meta["file"]).write_text(out, encoding="utf-8")
         written.append(meta["file"])
