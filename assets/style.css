@@ -550,9 +550,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 
 /* ---------- Über mich (v2) ---------- */
 .asks { list-style: none; margin: 0 0 1.8rem; padding: 0; }
-.asks li { font: var(--light) clamp(1.3rem, 2vw, 1.6rem)/1.3 var(--font); color: var(--navy); padding: .55rem 0 .55rem 1.6rem; position: relative; border-bottom: 1px solid var(--line); }
-.asks li::before { content: "?"; position: absolute; left: 0; top: .55rem; font-weight: var(--black); color: var(--copper); }
-.asks li:last-child { font-weight: var(--medium); }
+.asks li { font: var(--light) clamp(1.3rem, 2vw, 1.6rem)/1.3 var(--font); color: var(--navy); padding: .55rem 0; border-bottom: 1px solid var(--line); }
 .about__lead { font: var(--light) 1.2rem/1.55 var(--font); color: var(--ink); }
 .about__body p:first-child::first-letter { all: unset; }
 
@@ -569,7 +567,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 @media (max-width: 860px) { .mission__grid { grid-template-columns: 1fr; } }
 
 .practice { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); gap: var(--gut); }
-.practice__text { grid-column: 2; }
+.practice__text { grid-column: 2 / -1; max-width: 62ch; }
 .practice__list { list-style: none; margin: 1.4rem 0 0; padding: 0; }
 .practice__list li { padding: 1.1rem 0; border-top: 1px solid var(--line); }
 .practice__list b { display: block; color: var(--navy); font-size: 1.05rem; margin-bottom: .3rem; }
@@ -595,3 +593,5 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .tags-row { list-style: none; margin: 1.2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 .tags-row li { font: var(--medium) .85rem/1 var(--font); padding: .6rem .9rem; border: 1px solid var(--line); background: var(--white); color: var(--navy); }
 @media (max-width: 860px) { .personal { grid-template-columns: 1fr; gap: 1rem; } .personal__body { grid-column: auto; } }
+.honors--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 760px) { .honors--3 { grid-template-columns: 1fr; } }
