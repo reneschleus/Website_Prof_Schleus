@@ -33,6 +33,13 @@ Platzhalter für noch fehlende Angaben werden mit `<span class="placeholder">…
 ## Kontaktformular
 `kontakt-senden.php` nimmt das Formular entgegen und leitet es per E-Mail an r.schleus@schleus.com weiter
 (Absender: Postfach formular@schleus.com, Antwortadresse: die anfragende Person). Es wird nichts auf dem Server gespeichert.
+Versand per SMTP über smtp.hostinger.com mit Anmeldung am Postfach formular@schleus.com. Die Zugangsdaten stehen
+nicht im Repository, sondern in `kontakt-smtp.php` eine Ebene oberhalb des Webordners (`public_html`) auf dem Server:
+
+    <?php return ['host' => 'smtp.hostinger.com', 'port' => 465, 'secure' => 'ssl',
+                  'user' => 'formular@schleus.com', 'pass' => '…'];
+
+Fehlt diese Datei, nutzt das Skript die einfache PHP-Mailfunktion (bei Hostinger unzuverlässig).
 Spam-Schutz: verstecktes Fangfeld und Mindest-Ausfüllzeit. Ist das Skript nicht erreichbar, öffnet `assets/site.js`
 ersatzweise das E-Mail-Programm mit vorausgefüllter Nachricht.
 

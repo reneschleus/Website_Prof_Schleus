@@ -43,6 +43,55 @@ function einzeilig(string $s): string
     return trim(preg_replace('/[\r\n\t]+/', ' ', $s) ?? '');
 }
 
+/**
+ * Minimaler SMTP-Versand (AUTH LOGIN). $cfg: host, port, secure ('ssl' | 'tls' | ''), user, pass.
+ * Gibt bei Fehlern false zurück und schreibt nur den SMTP-Status (ohne Inhalte) ins Fehlerprotokoll.
+ */
+function smtp_senden(array $cfg, string $an, string $betreff, string $text, array $kopf): bool
+{
+    $host = ($cfg['secure'] ?? 'ssl') === 'ssl' ? 'ssl://' . $cfg['host'] : $cfg['host'];
+    $fp = @stream_socket_client($host . ':' . (int)$cfg['port'], $errno, $errstr, 15);
+    if (!$fp) { error_log("Kontaktformular SMTP: Verbindung fehlgeschlagen ($errno $errstr)"); return false; }
+    stream_set_timeout($fp, 15);
+    $lesen = function () use ($fp): string {
+        $antwort = '';
+        while (($zeile = fgets($fp, 515)) !== false) { $antwort .= $zeile; if (isset($zeile[3]) && $zeile[3] === ' ') break; }
+        return $antwort;
+    };
+    $befehl = function (string $cmd, array $erwartet) use ($fp, $lesen): bool {
+        if ($cmd !== '') fwrite($fp, $cmd . "\r\n");
+        $antwort = $lesen();
+        if (!in_array((int)substr($antwort, 0, 3), $erwartet, true)) {
+            error_log('Kontaktformular SMTP: unerwartete Antwort ' . trim(substr($antwort, 0, 120)));
+            return false;
+        }
+        return true;
+    };
+    $absender = $cfg['user'];
+    $ok = $befehl('', [220]) && $befehl('EHLO www.schleus.com', [250]);
+    if ($ok && ($cfg['secure'] ?? '') === 'tls') {
+        $ok = $befehl('STARTTLS', [220])
+            && stream_socket_enable_crypto($fp, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)
+            && $befehl('EHLO www.schleus.com', [250]);
+    }
+    $ok = $ok && $befehl('AUTH LOGIN', [334]) && $befehl(base64_encode($cfg['user']), [334])
+        && $befehl(base64_encode($cfg['pass']), [235])
+        && $befehl('MAIL FROM:<' . $absender . '>', [250]) && $befehl('RCPT TO:<' . $an . '>', [250, 251])
+        && $befehl('DATA', [354]);
+    if ($ok) {
+        $kopf = ['Date' => date('r'), 'Message-ID' => '<' . bin2hex(random_bytes(12)) . '@schleus.com>',
+                 'To' => '<' . $an . '>', 'Subject' => $betreff] + $kopf;
+        $daten = '';
+        foreach ($kopf as $k => $v) $daten .= "$k: $v\r\n";
+        $rumpf = preg_replace("/\r?\n/", "\r\n", $text);
+        $rumpf = preg_replace('/^\./m', '..', $rumpf);           // Dot-Stuffing
+        $ok = $befehl($daten . "\r\n" . $rumpf . "\r\n.", [250]);
+    }
+    fwrite($fp, "QUIT\r\n");
+    fclose($fp);
+    return $ok;
+}
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Location: kontakt.html', true, 303);
     exit;
@@ -98,7 +147,18 @@ $kopf = [
     'X-Mailer'     => 'schleus.com Kontaktformular',
 ];
 
-$ok = mail(EMPFAENGER, '=?UTF-8?B?' . base64_encode($betreff) . '?=', $text, $kopf, '-f' . ABSENDER);
+$betreffKodiert = '=?UTF-8?B?' . base64_encode($betreff) . '?=';
+
+// Versand über SMTP mit Anmeldung am Postfach formular@schleus.com (zuverlässig, DKIM-signiert).
+// Die Zugangsdaten stehen NICHT im Repository, sondern in einer Datei eine Ebene oberhalb
+// des Webordners (z. B. domains/schleus.com/kontakt-smtp.php), die nur auf dem Server liegt.
+$smtpDatei = dirname(__DIR__) . '/kontakt-smtp.php';
+if (is_file($smtpDatei)) {
+    $smtp = require $smtpDatei;
+    $ok = smtp_senden($smtp, EMPFAENGER, $betreffKodiert, $text, $kopf);
+} else {
+    $ok = mail(EMPFAENGER, $betreffKodiert, $text, $kopf, '-f' . ABSENDER);
+}
 
 if (!$ok) {
     antwort(false, 'Ihre Nachricht konnte leider nicht gesendet werden. Bitte schreiben Sie direkt an ' . EMPFAENGER . '.', 500, $json);
