@@ -922,7 +922,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 /* Forschung im Dialog: statische Logo-Matrix in Graustufen */
 .logo-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .logo-grid li { display: flex; align-items: center; justify-content: center; min-height: 118px; padding: 1.2rem 1rem; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.logo-grid img { display: block; max-width: 100%; height: auto; opacity: .8; filter: grayscale(1); }
+.logo-grid img { display: block; max-width: 100%; height: auto; opacity: .76; filter: grayscale(1); }
 @media (max-width: 1000px) { .logo-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 760px) { .logo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .logo-grid li { min-height: 96px; } }
 @media (max-width: 480px) { .logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .logo-grid img { transform: scale(.85); } }
