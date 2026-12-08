@@ -170,10 +170,10 @@ TYPES = {
     "conference": ("konferenz", "Konferenzbeitrag"),
     "incollection": ("buch", "Buchbeitrag"),
     "inbook": ("buch", "Buchbeitrag"),
-    "book": ("buch", "Buch"),
+    "book": ("studie", "Studie"),
     "phdthesis": ("dissertation", "Dissertation"),
     "techreport": ("studie", "Studie"),
-    "misc": ("sonstiges", "Sonstiges"),
+    "misc": ("sonstiges", "Fachpublikation"),
 }
 FILTERS = [("alle", "Alle"), ("artikel", "Fachartikel"), ("konferenz", "Konferenzbeiträge"),
            ("buch", "Bücher &amp; Buchbeiträge"), ("dissertation", "Dissertation"), ("studie", "Studien")]
@@ -225,27 +225,12 @@ def names(s):
 
 def cite(e):
     esc = html.escape
-    who = names(e.get("author", "")) or (names(e.get("editor", "")) + " (Hrsg.)")
-    if e.get("author") and e.get("editor") and e["type"] in ("incollection", "inbook"):
-        pass
-    parts = [f"{esc(who)} ({esc(e.get('year', 'o. J.'))}): <span class=\"pub__title\">{esc(e.get('title', ''))}</span>."]
-    if e["type"] == "article":
-        v = f"<em>{esc(e.get('journal', ''))}</em>"
-        if e.get("volume"):
-            v += f", {esc(e['volume'])}" + (f"({esc(e['number'])})" if e.get("number") else "")
-        if e.get("pages"):
-            v += f", S. {esc(e['pages'])}"
-        parts.append(v + ".")
-    elif e["type"] in ("inproceedings", "conference", "incollection", "inbook"):
-        ed = f"{esc(names(e['editor']))} (Hrsg.): " if e.get("editor") and e.get("author") else ""
-        parts.append(f"In: {ed}<em>{esc(e.get('booktitle', ''))}</em>" + (f", {esc(e['address'])}" if e.get("address") else "") + ".")
-    elif e["type"] == "phdthesis":
-        parts.append(f"{esc(e.get('type_label') or 'Dissertation')}, {esc(e.get('school', ''))}.")
-    else:
-        pub = ", ".join(esc(e[x]) for x in ("publisher", "address", "institution") if e.get(x))
-        if pub:
-            parts.append(pub + ".")
-    return " ".join(parts)
+    authors = [a.strip() for a in e.get("author", "").split(" and ") if a.strip()]
+    who = "; ".join(f'<b class="pub__me">{esc(a)}</b>' if a.startswith("Schleus") else esc(a) for a in authors)
+    out = f"{who} ({esc(e.get('year', 'o. J.'))}): <span class=\"pub__title\">{esc(e.get('title', ''))}</span>"
+    if e.get("details"):
+        out += ", " + esc(e["details"])
+    return out.rstrip(".") + "."
 
 
 def pub_item(e):
@@ -272,18 +257,8 @@ def pubs_html(entries, mode):
     if mode == "auswahl":
         sel = sorted([e for e in entries if "schluessel" in e.get("keywords", "").lower()], key=sort_key, reverse=True)
         return '      <ul class="publist">\n' + "\n".join(pub_item(e) for e in sel) + "\n      </ul>"
-    cats = {TYPES.get(e["type"], TYPES["misc"])[0] for e in entries}
-    btns = "".join(f'<button type="button" data-filter="{k}"{" aria-pressed=\"true\"" if k == "alle" else " aria-pressed=\"false\""}>{lab}</button>'
-                   for k, lab in FILTERS if k == "alle" or k in cats)
-    out = [f'      <div class="pubfilter" role="group" aria-label="Publikationen filtern">{btns}</div>']
-    years = {}
-    for e in sorted(entries, key=sort_key, reverse=True):
-        years.setdefault(e.get("year", "o. J."), []).append(e)
-    for y, es in years.items():
-        out.append(f'      <section class="pubyear" aria-label="{html.escape(y)}"><h2 class="pubyear__y">{html.escape(y)}</h2>\n      <ul class="publist">')
-        out += [pub_item(e) for e in es]
-        out.append("      </ul></section>")
-    return "\n".join(out)
+    items = sorted(entries, key=sort_key, reverse=True)
+    return '      <ol class="publist publist--all" reversed>\n' + "\n".join(pub_item(e) for e in items) + "\n      </ol>"
 
 
 # ---------------------------------------------------------------- Prüfung & Sitemap

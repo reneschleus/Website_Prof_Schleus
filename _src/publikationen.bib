@@ -1,57 +1,96 @@
-% Publikationsverzeichnis – Quelle für publikationen.html und die Auswahl auf themen-forschung.html
+% Publikationsverzeichnis – Quelle für publikationen.html
 %
-% Neue Publikation: einfach einen Eintrag ergänzen (z. B. als BibTeX-Export aus Google Scholar,
-% Citavi, Zotero oder ORCID) und danach  python3 _src/build.py  ausführen.
-%
-% Zusätzliche Felder, die die Website auswertet:
-%   doi      = {10.xxxx/...}          -> Link „DOI“
-%   url      = {https://...}          -> Link „Volltext“ (nur rechtmäßig frei verfügbare Fassungen)
-%   keywords = {schluessel}           -> erscheint als ausgewählte Publikation auf der Forschungsseite
-%   note     = {platzhalter}          -> Eintrag wird als Platzhalter markiert (vor dem Start entfernen)
-
-@phdthesis{schleus2024diss,
-  author   = {Schleus, René R.},
-  title    = {Kundenrückgewinnungsmanagement von Professional Service Firms},
-  school   = {Freie Universität Berlin},
-  year     = {2024},
-  type     = {Dissertation},
-  keywords = {schluessel},
-  note     = {platzhalter}
-}
+% Neue Publikation: Eintrag ergänzen und danach  python3 _src/build.py  ausführen.
+% Felder, die die Website auswertet:
+%   author   = {Nachname, Vorname and Nachname, Vorname}
+%   year     = {2024}
+%   title    = {Titel}                      -> fett dargestellt
+%   details  = {in: …, Ort}                 -> wird unverändert hinter den Titel gesetzt
+%   doi      = {10.xxxx/...}                -> Link „DOI“ (optional)
+%   url      = {https://...}                -> Link „Volltext“ (optional, nur frei verfügbare Fassungen)
+% Der Eintragstyp (@inproceedings, @incollection, @article, @book, @misc) bestimmt die Art-Angabe.
+% Reihenfolge innerhalb eines Jahres = Reihenfolge in dieser Datei.
 
 @inproceedings{schleus2022emac,
-  author    = {Schleus, René R.},
-  title     = {Titel des Konferenzbeitrags},
-  booktitle = {Proceedings of the European Marketing Academy Conference (EMAC)},
-  address   = {Budapest},
-  year      = {2022},
-  keywords  = {schluessel},
-  note      = {platzhalter}
+  author  = {Schleus, René R. and Pick, Doreén},
+  year    = {2022},
+  title   = {Influence of Regain Management Practices and Cultural Framework Conditions on Customer Recovery Success in Professional Service Firms},
+  details = {in: Proceedings of the European Marketing Academy, 51st, Budapest}
 }
 
-@inproceedings{schleus2018gmc,
-  author    = {Schleus, René R.},
-  title     = {Titel des Konferenzbeitrags},
-  booktitle = {Proceedings of the Global Marketing Conference (GMC)},
-  address   = {Tokio},
-  year      = {2018},
-  note      = {platzhalter}
+@inproceedings{pick2018gmc,
+  author  = {Pick, Doreén and Schleus, René R.},
+  year    = {2018},
+  title   = {Regain Management in Professional Service Firms: Status quo and challenges},
+  details = {in: Global Marketing Conference (GMC) 2018, Tokyo}
 }
 
-@article{schleus20xxartikel,
-  author   = {Schleus, René R.},
-  title    = {Titel des Fachartikels},
-  journal  = {Name der Zeitschrift},
-  year     = {20XX},
-  doi      = {10.0000/beispiel},
-  note     = {platzhalter}
+@incollection{schleus2016yearbook,
+  author  = {Schleus, René R. and Tirpitz, Alexander},
+  year    = {2016},
+  title   = {Die Marketing Communication Scorecard für international agierende Beratungsunternehmen – Empirisch gestützte Steuerung der globalen Marketingkommunikation},
+  details = {in: Schleus, René R.; Tirpitz, Alexander (Hrsg.): Yearbook of Market Entry Advisory 2016 – Communication in International Business, Berlin}
 }
 
-@book{schleus20xxhrsg,
-  editor    = {Schleus, René R.},
-  title     = {Titel des Herausgeberwerks},
-  publisher = {Verlag},
-  address   = {Ort},
-  year      = {20XX},
-  note      = {platzhalter}
+@incollection{schleus2014yearbook,
+  author  = {Schleus, René R. and Tirpitz, Alexander},
+  year    = {2014},
+  title   = {Beratung als kritischer Erfolgsfaktor der Internationalisierung – Studienergebnisse des Market Entry Advisory Monitor 2013},
+  details = {in: Schleus, René R.; Tirpitz, Alexander (Hrsg.): Yearbook of Market Entry Advisory 2014 – Asien und Osteuropa als Ausgangspunkt und Ziel unternehmerischer Internationalisierung, Berlin}
+}
+
+@misc{schleus2008bav,
+  author  = {Schleus, René R.},
+  year    = {2008},
+  title   = {Bestehende Mandanten binden, neue gewinnen – Marketing und Marktforschung für Rechtsanwälte},
+  details = {Bayerischer Anwaltverein, München}
+}
+
+@article{schleus2008gewerbe,
+  author  = {Schleus, René R.},
+  year    = {2008},
+  title   = {Wettbewerb der Kanzleien um neue Mandanten – Warum erfolgreiche Rechts- und Steuerberatungskanzleien auf Mandantenbefragung setzen},
+  details = {in: GewerbeReport-Magazin, Nr. 44, Neunkirchen}
+}
+
+@book{meyer2007agg,
+  author  = {Meyer, Jörn-Axel and Schleus, René R. and Buchhop, Evamaria},
+  year    = {2007},
+  title   = {Das Allgemeine Gleichbehandlungsgesetz (AGG) in KMU – Studie zu Kenntnissen, Erfahrungen und Erwartungen im Mittelstand},
+  details = {Lohmar}
+}
+
+@book{meyer2007trends,
+  author  = {Meyer, Jörn-Axel and Schleus, René R. and Buchhop, Evamaria},
+  year    = {2007},
+  title   = {Trends in der Beratung von KMU – Eine aktuelle Studie},
+  details = {Lohmar}
+}
+
+@incollection{schleus2007wm,
+  author  = {Schleus, René R.},
+  year    = {2007},
+  title   = {Studie zur Bewertung ökonomischer Effekte der Fußball-WM 2006: Möglichkeiten und Grenzen der Evaluierung – Korreferat zu Voeth, M.; Niederauer, C.; Tobies, I.: Die FIFA-WM 2006 – Gewinner und Verlierer bei Städten und Regionen},
+  details = {in: Seiler, Marc; Dallmann, Nicolas (Hrsg.): Standortwettbewerb und Standortmarketing, Stuttgart}
+}
+
+@incollection{schleus2006limited,
+  author  = {Schleus, René R.},
+  year    = {2006},
+  title   = {Erfahrungen mit der Limited als Rechtsform für KMU – Ergebnisse einer aktuellen Studie},
+  details = {in: Meyer, Jörn-Axel; Schleus, René R. (Hrsg.): Erfahrungen mit der Limited als Rechtsform für KMU, Lohmar}
+}
+
+@article{groene2004sparkassen,
+  author  = {Gröne, Alois and Schleus, René R.},
+  year    = {2004},
+  title   = {Post-Merger-Integration: Ergebnisse einer Studie zu Sparkassenfusionen},
+  details = {in: S-Management Praxis, Nr. 46, Berlin}
+}
+
+@article{groene2004genossenschaft,
+  author  = {Gröne, Alois and Schleus, René R.},
+  year    = {2004},
+  title   = {Mitarbeiter dürfen keine Zaungäste sein – Mitarbeiterintegration im Fokus einer Studie zu Fusionen von Genossenschaftsbanken},
+  details = {in: Bankinformation und Genossenschaftsforum, Nr. 2/2004, Wiesbaden}
 }

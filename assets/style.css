@@ -681,3 +681,12 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .sem .lv-in--out { fill: var(--white); }
 /* Fließtext einheitlich in der dunklen Textfarbe */
 .practice__list span, .research-story__col p, .research .note { color: var(--ink); }
+
+/* Publikationsliste (chronologisch, ohne Filter) */
+.publist--all { border-top: 2px solid var(--navy); max-width: 1000px; }
+.publist--all .pub { grid-template-columns: 4.5rem minmax(0, 1fr) auto; padding: 1.25rem 0; }
+.publist--all .yr { font: var(--black) 1.05rem/1.5 var(--font); color: var(--navy); }
+.publist--all .cite { font-size: 1.02rem; line-height: 1.6; color: var(--ink); }
+.pub__me { font-weight: var(--medium); }
+.pub__title { font-weight: var(--medium); color: var(--navy); }
+@media (max-width: 860px) { .publist--all .pub { grid-template-columns: 1fr; } .publist--all .yr { display: block; } }
