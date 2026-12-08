@@ -595,3 +595,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 @media (max-width: 860px) { .personal { grid-template-columns: 1fr; gap: 1rem; } .personal__body { grid-column: auto; } }
 .honors--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 760px) { .honors--3 { grid-template-columns: 1fr; } }
+.honors--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 960px) { .honors--4 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .honors--4 { grid-template-columns: 1fr; } }
+.honors__more { margin-top: 2.2rem; }
