@@ -245,7 +245,7 @@ def pub_item(e):
     cls = "pub" + (" placeholder" if ph else "") + (" pub--key" if key else "")
     return (f'        <li class="{cls}" data-cat="{cat}"><span class="yr">{html.escape(e.get("year", ""))}</span>'
             f'<span class="cite">{cite(e)}</span>'
-            f'<span class="pub__meta"><span class="type">{label}</span>{"".join(links)}</span></li>')
+            + (f'<span class="pub__meta">{"".join(links)}</span>' if links else "") + '</li>')
 
 
 def sort_key(e):
