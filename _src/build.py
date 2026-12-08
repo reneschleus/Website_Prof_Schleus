@@ -14,7 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / "_src" / "pages"
 
 # Basisadresse der Website (für Sitemap und kanonische Links) – nach Wahl der Domain anpassen
-SITE_URL = "https://www.ihre-domain.de"
+SITE_URL = "https://www.schleus.com"
 
 NAV = [
     ("ueber-mich", "ueber-mich.html", "Über mich"),
@@ -34,6 +34,8 @@ JSONLD = """  <script type="application/ld+json">
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "René R. Schleus",
+    "url": "%s/",
+    "email": "mailto:r.schleus@schleus.com",
     "honorificPrefix": "Prof. Dr.",
     "jobTitle": "Professor für Management, Business Analytics und Statistik",
     "worksFor": [
@@ -52,7 +54,7 @@ JSONLD = """  <script type="application/ld+json">
     ]
   }
   </script>
-""" % (LINKEDIN, FHDW, SMF)
+""" % (SITE_URL, LINKEDIN, FHDW, SMF)
 
 FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
            "%3Crect width='64' height='64' fill='%2321405a'/%3E%3Ctext x='50%25' y='56%25' "
@@ -78,7 +80,8 @@ def head(meta):
   <meta property="og:type" content="profile">
   <meta property="og:title" content="{t}">
   <meta property="og:description" content="{d}">
-  <meta property="og:image" content="assets/img/og.jpg">
+  <meta property="og:image" content="{SITE_URL}/assets/img/og.jpg">
+  <meta property="og:url" content="{SITE_URL}/{'' if meta['file'] == 'index.html' else meta['file']}">
   <meta property="og:locale" content="de_DE">
   <meta name="theme-color" content="#21405a">
   <link rel="preload" href="assets/fonts/roboto-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>

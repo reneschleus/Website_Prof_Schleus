@@ -71,7 +71,7 @@
   // Kontaktformular
   var form = document.getElementById('contact-form');
   var status = document.getElementById('form-status');
-  var TO = 'kontakt@ihre-domain.de'; // Platzhalter: E-Mail-Adresse eintragen
+  var TO = 'r.schleus@schleus.com';
   if (form) {
     form.addEventListener('submit', function (e) {
       if (!form.checkValidity()) {

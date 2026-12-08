@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /_src/
 
-Sitemap: https://www.ihre-domain.de/sitemap.xml
+Sitemap: https://www.schleus.com/sitemap.xml
