@@ -238,7 +238,7 @@ def cite(e):
     return out.rstrip(".") + "."
 
 
-def pub_item(e):
+def pub_item(e, show_year=True):
     cat, label = TYPES.get(e["type"], TYPES["misc"])
     ph = "platzhalter" in e.get("note", "").lower()
     key = "schluessel" in e.get("keywords", "").lower()
@@ -252,7 +252,7 @@ def pub_item(e):
         lab = "Volltext (PDF) ↗" if e["url"].lower().endswith(".pdf") else "Volltext ↗"
         links.append(f'<a href="{html.escape(e["url"])}" target="_blank" rel="noopener">{lab}</a>')
     cls = "pub" + (" placeholder" if ph else "") + (" pub--key" if key else "")
-    return (f'        <li class="{cls}" data-cat="{cat}"><span class="yr">{html.escape(e.get("year", ""))}</span>'
+    return (f'        <li class="{cls}" data-cat="{cat}"><span class="yr{'' if show_year else ' yr--rep'}">{html.escape(e.get("year", "")) if show_year else ""}</span>'
             f'<span class="cite">{cite(e)}'
             + (f'<span class="pub__links">{"".join(links)}</span>' if links else "") + '</span></li>')
 
@@ -267,7 +267,11 @@ def pubs_html(entries, mode):
         sel = sorted([e for e in entries if "schluessel" in e.get("keywords", "").lower()], key=sort_key, reverse=True)
         return '      <ul class="publist">\n' + "\n".join(pub_item(e) for e in sel) + "\n      </ul>"
     items = sorted(entries, key=sort_key, reverse=True)
-    return '      <ol class="publist publist--all" reversed>\n' + "\n".join(pub_item(e) for e in items) + "\n      </ol>"
+    out, prev = [], None
+    for e in items:
+        out.append(pub_item(e, e.get("year") != prev))
+        prev = e.get("year")
+    return '      <ol class="publist publist--all" reversed>\n' + "\n".join(out) + "\n      </ol>"
 
 
 # ---------------------------------------------------------------- Prüfung & Sitemap

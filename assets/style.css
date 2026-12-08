@@ -719,3 +719,10 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
   .courses__h { padding-top: 0; margin-bottom: .8rem; }
   .past-courses ul { columns: 1; }
 }
+@media (max-width: 860px) { .publist--all .yr--rep { display: none; } }
+/* Publikationen: Jahrgruppen – Trennlinie innerhalb eines Jahres erst ab der Quellenangabe */
+.publist--all .pub { border-bottom: 0; border-top: 1px solid var(--line); }
+.publist--all .pub:first-child { border-top: 0; }
+.publist--all .pub:last-child { border-bottom: 1px solid var(--line); }
+.publist--all .pub:has(.yr--rep) { border-top-color: transparent; background: linear-gradient(var(--line), var(--line)) 5.5rem 0 / calc(100% - 5.5rem) 1px no-repeat; }
+@media (max-width: 860px) { .publist--all .pub:has(.yr--rep) { background-position: 0 0; background-size: 100% 1px; } }
