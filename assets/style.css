@@ -603,3 +603,24 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .honors--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 @media (max-width: 1060px) { .honors--5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .honors--5 { grid-template-columns: 1fr; } }
+
+/* ---------- Responsive Feinschliff ---------- */
+.about__aside dl > div + div { margin-top: 1.3rem; }
+.about__aside dl > div dt { margin-top: 0; }
+@media (max-width: 960px) {
+  .about__aside dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 2rem; }
+  .about__aside dl > div + div { margin-top: 0; }
+}
+/* Grid- und Flex-Kinder dürfen schrumpfen, lange Wörter werden getrennt */
+.research > *, .press > *, .contact > *, .teach > *, .about > *, .practice > *, .duo > *, .talks > *, .diss .meta > * { min-width: 0; }
+@media (max-width: 600px) {
+  p, li, dd, .lead { hyphens: auto; -webkit-hyphens: auto; }
+  h1, h2, h3, blockquote, .asks li, .hero__claim { hyphens: manual; -webkit-hyphens: manual; }
+  .page-head h1 { font-size: clamp(1.9rem, 8.5vw, 2.4rem); }
+  .channels a, .channels .static { grid-template-columns: 1fr; gap: .2rem; }
+  .conf li, .past li { grid-template-columns: 3.5rem 1fr; }
+  .stations li { grid-template-columns: 1fr; gap: .2rem; }
+  .stations .what { padding-left: 1.2rem; }
+  .bio__head { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 600px) { .about__aside dl { grid-template-columns: 1fr; } }
