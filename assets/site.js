@@ -21,21 +21,11 @@
     });
   }
 
-  // Aktiven Abschnitt in der Navigation markieren
-  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
-  if ('IntersectionObserver' in window && links.length) {
-    var map = {};
-    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting && map[en.target.id]) {
-          links.forEach(function (l) { l.removeAttribute('aria-current'); });
-          map[en.target.id].setAttribute('aria-current', 'true');
-        }
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    Object.keys(map).forEach(function (id) { var s = document.getElementById(id); if (s) io.observe(s); });
-  }
+  // Anliegen im Kontaktformular vorauswählen (Links wie kontakt.html#vortrag)
+  var TOPICS = { vortrag: 'Vortrag / Keynote', sparring: 'Research-Sparring', studie: 'Studienprojekt (SMF)', presse: 'Presse / Interview' };
+  var topicSel = document.getElementById('f-topic');
+  var key = (location.hash || '').slice(1);
+  if (topicSel && TOPICS[key]) topicSel.value = TOPICS[key];
 
   // "Vortrag anfragen" wählt das passende Anliegen vor
   document.querySelectorAll('[data-topic]').forEach(function (btn) {

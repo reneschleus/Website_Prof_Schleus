@@ -1,0 +1,69 @@
+<!--meta {"file": "kontakt.html", "nav": "kontakt", "title": "Kontakt – Prof. Dr. René R. Schleus", "description": "Kontakt zu Prof. Dr. René R. Schleus für Keynotes, Vorträge, Research-Sparring, Studienprojekte und Forschungskooperationen."} -->
+  <section class="page-head">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-head__num">Kontakt</span>
+        <div>
+          <h1>Lassen Sie uns <em>sprechen.</em></h1>
+          <p class="lead">Ob Keynote, Research-Sparring, Studienprojekt oder Forschungskooperation: Ich freue mich über Ihre Nachricht und melde mich zeitnah persönlich.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--first">
+    <div class="wrap">
+
+      <div class="contact">
+        <div>
+          <ul class="channels">
+            <li><a href="mailto:kontakt@ihre-domain.de"><span class="k">E-Mail</span><span class="v placeholder">[E-Mail-Adresse]</span></a></li>
+            <li><a href="tel:+4951153420000"><span class="k">Telefon</span><span class="v">+49 (0) 511 / 534 2000-0</span></a></li>
+            <li><a href="https://www.linkedin.com/in/prof-dr-ren%C3%A9-r-schleus-851a66130" target="_blank" rel="noopener"><span class="k">LinkedIn</span><span class="v">Prof. Dr. René R. Schleus ↗</span></a></li>
+            <li><span class="static"><span class="k">Post</span><span class="v">c/o SMF Schleus Marktforschung GmbH<br><span class="placeholder">[Straße Nr.]</span>, <span class="placeholder">[PLZ]</span> Hannover</span></span></li>
+          </ul>
+        </div>
+
+        <!-- Formular: action wird nach Wahl des Hosters auf den Formular-Endpunkt gesetzt.
+             Bis dahin öffnet das Absenden eine vorausgefüllte E-Mail (Fallback in site.js). -->
+        <form class="form" id="contact-form" action="#" method="post" novalidate>
+          <div class="field">
+            <label for="f-name">Name *</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="f-org">Organisation</label>
+            <input id="f-org" name="organisation" type="text" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="f-mail">E-Mail *</label>
+            <input id="f-mail" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="f-topic">Anliegen</label>
+            <select id="f-topic" name="anliegen">
+              <option>Vortrag / Keynote</option>
+              <option>Research-Sparring</option>
+              <option>Studienprojekt (SMF)</option>
+              <option>Forschung / Kooperation</option>
+              <option>Lehre / Hochschule</option>
+              <option>Presse / Interview</option>
+              <option>Sonstiges</option>
+            </select>
+          </div>
+          <div class="field field--full">
+            <label for="f-msg">Nachricht *</label>
+            <textarea id="f-msg" name="nachricht" required placeholder=""></textarea>
+          </div>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="consent">
+            <input type="checkbox" name="einwilligung" required>
+            <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. Weitere Informationen in der <a href="datenschutz.html">Datenschutzerklärung</a>. *</span>
+          </label>
+          <div class="form__foot">
+            <button class="btn btn--solid" type="submit">Nachricht senden <span class="arr" aria-hidden="true">→</span></button>
+            <p class="form__hint" id="form-status" role="status">* Pflichtfelder</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
