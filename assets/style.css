@@ -844,3 +844,6 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 
 /* Rufe: keine Silbentrennung bei Ortsnamen */
 .calls__txt, .calls__txt *{hyphens:manual;-webkit-hyphens:manual}
+
+/* Zeilen nur auf breiten Bildschirmen zusammenhalten */
+@media (min-width: 601px) { .nobr-md { white-space: nowrap; } }
