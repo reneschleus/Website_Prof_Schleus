@@ -695,3 +695,6 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .pub__status { font-style: italic; color: var(--copper); }
 .conf__link { display: inline-block; margin-top: .35rem; font: var(--medium) .85rem var(--font); color: var(--navy); }
 .conf .p { display: block; }
+.pub__links { display: flex; gap: 1.2rem; margin-top: .45rem; }
+.pub__links a { font: var(--medium) .88rem var(--font); color: var(--navy); }
+.pub__links a:hover { color: var(--copper); }

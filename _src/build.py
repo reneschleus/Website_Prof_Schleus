@@ -250,8 +250,8 @@ def pub_item(e):
         links.append(f'<a href="{html.escape(e["url"])}" target="_blank" rel="noopener">{lab}</a>')
     cls = "pub" + (" placeholder" if ph else "") + (" pub--key" if key else "")
     return (f'        <li class="{cls}" data-cat="{cat}"><span class="yr">{html.escape(e.get("year", ""))}</span>'
-            f'<span class="cite">{cite(e)}</span>'
-            + (f'<span class="pub__meta">{"".join(links)}</span>' if links else "") + '</li>')
+            f'<span class="cite">{cite(e)}'
+            + (f'<span class="pub__links">{"".join(links)}</span>' if links else "") + '</span></li>')
 
 
 def sort_key(e):
