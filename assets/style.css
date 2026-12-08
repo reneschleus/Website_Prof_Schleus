@@ -726,3 +726,13 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .publist--all .pub:last-child { border-bottom: 1px solid var(--line); }
 .publist--all .pub:has(.yr--rep) { border-top-color: transparent; background: linear-gradient(var(--line), var(--line)) 5.5rem 0 / calc(100% - 5.5rem) 1px no-repeat; }
 @media (max-width: 860px) { .publist--all .pub:has(.yr--rep) { background-position: 0 0; background-size: 100% 1px; } }
+
+/* Rufe (abgelehnt) unter den Stationen */
+.calls { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); gap: var(--gut); margin-top: 2.6rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
+.calls__lbl { font: var(--medium) .78rem/1.3 var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--copper); padding-top: .2rem; }
+.calls__list { grid-column: 2 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem var(--gut); }
+.calls__list li { display: grid; grid-template-columns: 3.4rem 1fr; gap: .8rem; }
+.calls__yr { font: var(--black) 1rem/1.5 var(--font); color: var(--copper); }
+.calls__txt b { display: block; font-weight: var(--medium); color: var(--ink); line-height: 1.4; }
+.calls__txt span { color: var(--stone-dk); font-size: .92rem; }
+@media (max-width: 860px) { .calls { grid-template-columns: 1fr; gap: .8rem; } .calls__list { grid-column: auto; grid-template-columns: 1fr; } }
