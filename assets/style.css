@@ -642,3 +642,23 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .next__link:hover .next__arr { transform: translateX(8px); }
 .next__link:hover .next__txt b { color: var(--copper); }
 @media (max-width: 860px) { .next__link { grid-template-columns: 1fr auto; } .next__link .label { grid-column: 1 / -1; } }
+
+/* Forschungsschwerpunkte: Einordnung + eigener Beitrag */
+.focus { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.focus__item { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4.5fr) minmax(0, 4.5fr); gap: var(--gut); padding: clamp(2rem, 4vw, 2.8rem) 0; border-bottom: 1px solid var(--line); }
+.focus__head { display: flex; flex-direction: column; gap: .6rem; }
+.focus__no { font: var(--light) 2.8rem/1 var(--font); color: var(--copper); }
+.focus__head h3 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); color: var(--navy); line-height: 1.2; }
+.focus__lbl { display: block; font: var(--medium) .72rem/1.2 var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--stone); margin-bottom: .7rem; }
+.focus__ctx p { margin: 0; font-size: 1.05rem; line-height: 1.7; color: var(--ink); }
+.focus__mine { background: var(--white); border-left: 3px solid var(--copper); padding: 1.2rem 1.4rem; align-self: start; }
+.focus__mine .focus__lbl { color: var(--copper); }
+.focus__mine p { margin: 0; font-size: 1rem; line-height: 1.7; color: var(--ink); }
+@media (max-width: 1060px) {
+  .focus__item { grid-template-columns: 1fr 1fr; }
+  .focus__head { grid-column: 1 / -1; flex-direction: row; align-items: baseline; gap: 1rem; }
+}
+@media (max-width: 700px) {
+  .focus__item { grid-template-columns: 1fr; gap: 1.2rem; }
+  .focus__no { font-size: 2.2rem; }
+}
