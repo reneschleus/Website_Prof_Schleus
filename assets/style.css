@@ -698,3 +698,24 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .pub__links { display: flex; gap: 1.2rem; margin-top: .45rem; }
 .pub__links a { font: var(--medium) .88rem var(--font); color: var(--navy); }
 .pub__links a:hover { color: var(--copper); }
+
+/* ---------- Lehrveranstaltungen ---------- */
+.courses { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); gap: 2.4rem var(--gut); }
+.courses__group { display: contents; }
+.courses__h { font: var(--medium) .78rem/1.3 var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--copper); padding-top: 1.1rem; }
+.course-list { grid-column: 2 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+.course { background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--navy); padding: 1.2rem 1.3rem 1.3rem; }
+.course h4 { font: var(--black) 1.1rem/1.25 var(--font); color: var(--navy); margin: 0 0 .5rem; }
+.course__desc { margin: 0; font-size: .95rem; color: var(--ink); }
+.past-courses { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); gap: var(--gut); margin-top: clamp(2.8rem, 5vw, 4rem); padding-top: 2rem; border-top: 1px solid var(--line); }
+.past-courses ul { grid-column: 2 / -1; list-style: none; margin: 0; padding: 0; columns: 2; column-gap: var(--gut); }
+.past-courses li { break-inside: avoid; padding: .55rem 0; border-bottom: 1px solid var(--line); color: var(--ink); }
+.past-courses li span { color: var(--stone-dk); font-size: .9rem; }
+@media (max-width: 860px) {
+  .courses, .past-courses { grid-template-columns: 1fr; gap: 1rem; }
+  .course-list, .past-courses ul { grid-column: auto; }
+  .courses__group { display: block; }
+  .courses__group + .courses__group { margin-top: 1.6rem; }
+  .courses__h { padding-top: 0; margin-bottom: .8rem; }
+  .past-courses ul { columns: 1; }
+}
