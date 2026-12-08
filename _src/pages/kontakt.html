@@ -28,9 +28,10 @@
           </aside>
         </div>
 
-        <!-- Formular: action wird nach Wahl des Hosters auf den Formular-Endpunkt gesetzt.
-             Bis dahin öffnet das Absenden eine vorausgefüllte E-Mail (Fallback in site.js). -->
-        <form class="form" id="contact-form" action="#" method="post" novalidate>
+        <!-- Formular: kontakt-senden.php leitet die Anfrage per E-Mail weiter (Absender formular@schleus.com).
+             Ist das Skript nicht erreichbar, öffnet site.js ersatzweise eine vorausgefüllte E-Mail. -->
+        <form class="form" id="contact-form" action="kontakt-senden.php" method="post" novalidate>
+          <input type="hidden" name="t" value="">
           <div class="field">
             <label for="f-name">Name *</label>
             <input id="f-name" name="name" type="text" autocomplete="name" required>
@@ -61,12 +62,11 @@
           </div>
           <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label class="consent">
-            <input type="checkbox" name="einwilligung" required>
+            <input type="checkbox" name="einwilligung" value="ja" required>
             <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. Weitere Informationen in der <a href="datenschutz.html">Datenschutzerklärung</a>. *</span>
           </label>
-          <p class="form__note">Beim Klick auf „E-Mail erstellen“ öffnet sich Ihr E-Mail-Programm mit Ihrer vorausgefüllten Nachricht. Von dort senden Sie sie ab.</p>
           <div class="form__foot">
-            <button class="btn btn--solid" type="submit">E-Mail erstellen <span class="arr" aria-hidden="true">→</span></button>
+            <button class="btn btn--solid" type="submit">Nachricht senden <span class="arr" aria-hidden="true">→</span></button>
             <p class="form__hint" id="form-status" role="status">* Pflichtfelder</p>
           </div>
         </form>

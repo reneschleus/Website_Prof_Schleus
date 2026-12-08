@@ -72,26 +72,44 @@
   var form = document.getElementById('contact-form');
   var status = document.getElementById('form-status');
   var TO = 'r.schleus@schleus.com';
+  function say(t) { status.textContent = t; status.classList.add('form__hint--msg'); }
+  function mailtoFallback() {
+    var subject = 'Anfrage über die Website: ' + form.anliegen.value;
+    var body = form.nachricht.value + '\n\n—\n' + form.name.value +
+      (form.organisation.value ? '\n' + form.organisation.value : '') + '\n' + form.email.value;
+    window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    say('Der direkte Versand ist gerade nicht möglich. Ihr E-Mail-Programm öffnet sich mit Ihrer Nachricht – bitte senden Sie sie dort ab. Öffnet sich nichts, schreiben Sie direkt an ' + TO + '.');
+  }
   if (form) {
+    if (form.t) form.t.value = String(Date.now());
+    // Rückmeldung nach Versand ohne JavaScript (Weiterleitung mit ?status=…)
+    var st = (location.search.match(/status=(\w+)/) || [])[1];
+    if (st === 'gesendet') say('Vielen Dank für Ihre Nachricht. Ich melde mich zeitnah persönlich bei Ihnen.');
+    if (st === 'fehler') say('Ihre Nachricht konnte nicht gesendet werden. Bitte prüfen Sie Ihre Angaben oder schreiben Sie direkt an ' + TO + '.');
+
     form.addEventListener('submit', function (e) {
+      e.preventDefault();
       if (!form.checkValidity()) {
-        e.preventDefault();
-        status.textContent = 'Bitte füllen Sie alle Pflichtfelder aus und bestätigen Sie die Einwilligung.';
+        say('Bitte füllen Sie alle Pflichtfelder aus und bestätigen Sie die Einwilligung.');
         form.reportValidity();
         return;
       }
-      if (form.website.value) { e.preventDefault(); return; } // Spam-Falle
-
-      // Solange kein Formular-Endpunkt hinterlegt ist: vorausgefüllte E-Mail öffnen
-      var action = form.getAttribute('action');
-      if (!action || action === '#') {
-        e.preventDefault();
-        var subject = 'Anfrage über die Website: ' + form.anliegen.value;
-        var body = form.nachricht.value + '\n\n—\n' + form.name.value +
-          (form.organisation.value ? '\n' + form.organisation.value : '') + '\n' + form.email.value;
-        window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-        status.textContent = 'Ihr E-Mail-Programm sollte sich jetzt öffnen. Bitte senden Sie die Nachricht dort ab. Öffnet sich nichts, schreiben Sie mir direkt an ' + TO + '.';
-      }
+      if (form.website.value) return; // Spam-Falle
+      var btn = form.querySelector('button[type=submit]');
+      btn.disabled = true;
+      say('Ihre Nachricht wird gesendet …');
+      fetch(form.getAttribute('action'), { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+        .then(function (r) {
+          var ct = r.headers.get('content-type') || '';
+          if (ct.indexOf('application/json') === -1) throw new Error('kein Formular-Endpunkt');
+          return r.json();
+        })
+        .then(function (d) {
+          say(d.message);
+          if (d.ok) { form.reset(); if (form.t) form.t.value = String(Date.now()); }
+          btn.disabled = false;
+        })
+        .catch(function () { btn.disabled = false; mailtoFallback(); });
     });
   }
 })();
