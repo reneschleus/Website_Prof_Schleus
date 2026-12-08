@@ -35,3 +35,9 @@ Die Website braucht keine Abhängigkeiten. Für Hoster, die eine `package.json` 
 - Build-Befehl: `npm run build`
 - Ausgabe-/Veröffentlichungsordner: `dist`
 - Nur falls der Hoster eine laufende Node.js-App verlangt: Startbefehl `npm start` (Node 18 oder neuer)
+
+## Wartungsmodus
+Während des Wartungsmodus zeigt die Website auf allen Seiten `wartung.html` (mit Kontaktdaten).
+
+- **Als Node.js-App bei Hostinger:** In den Einstellungen der App die Umgebungsvariable `WARTUNG` mit Wert `1` setzen und die App neu starten. Zum Beenden die Variable löschen und neu starten. Die Seite antwortet dann mit Status 503 („vorübergehend nicht verfügbar“), Suchmaschinen werten sie nicht ab.
+- **Als statische Website:** Eine leere Datei namens `WARTUNG` im Hauptordner des Repositorys anlegen und neu veröffentlichen. Zum Beenden die Datei löschen und neu veröffentlichen.
