@@ -841,3 +841,6 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .mini__yr { font-weight: var(--black); color: var(--navy); }
 .mini-pubs em { color: var(--copper); }
 @media (max-width: 960px) { .tri { grid-template-columns: 1fr; } }
+
+/* Rufe: keine Silbentrennung bei Ortsnamen */
+.calls__txt, .calls__txt *{hyphens:manual;-webkit-hyphens:manual}
