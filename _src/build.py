@@ -293,7 +293,8 @@ def pubs_html(entries, mode):
     if mode == "auswahl":
         sel = sorted([e for e in entries if "schluessel" in e.get("keywords", "").lower()], key=sort_key, reverse=True)
         return '      <ul class="publist">\n' + "\n".join(pub_item(e) for e in sel) + "\n      </ul>"
-    items = sorted(entries, key=sort_key, reverse=True)
+    # Geplante Werke (Feld status) erscheinen nur im Buchbereich, nicht im Verzeichnis
+    items = sorted([e for e in entries if not e.get("status")], key=sort_key, reverse=True)
     out, prev = [], None
     for e in items:
         out.append(pub_item(e, e.get("year") != prev))
