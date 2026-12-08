@@ -54,32 +54,36 @@
   var form = document.getElementById('contact-form');
   var status = document.getElementById('form-status');
   var TO = 'r.schleus@schleus.com';
-  function say(t) { status.textContent = t; status.classList.add('form__hint--msg'); }
+  function say(t, art) {
+    status.textContent = t;
+    status.className = 'form__hint form__hint--msg' + (art ? ' form__hint--' + art : '');
+    if (art === 'ok' || art === 'err') status.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
   function mailtoFallback() {
     var subject = 'Anfrage über die Website: ' + form.anliegen.value;
     var body = form.nachricht.value + '\n\n—\n' + form.name.value +
       (form.organisation.value ? '\n' + form.organisation.value : '') + '\n' + form.email.value;
     window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    say('Der direkte Versand ist gerade nicht möglich. Ihr E-Mail-Programm öffnet sich mit Ihrer Nachricht – bitte senden Sie sie dort ab. Öffnet sich nichts, schreiben Sie direkt an ' + TO + '.');
+    say('Der direkte Versand ist gerade nicht möglich. Ihr E-Mail-Programm öffnet sich mit Ihrer Nachricht – bitte senden Sie sie dort ab. Öffnet sich nichts, schreiben Sie direkt an ' + TO + '.', 'info');
   }
   if (form) {
     if (form.t) form.t.value = String(Date.now());
     // Rückmeldung nach Versand ohne JavaScript (Weiterleitung mit ?status=…)
     var st = (location.search.match(/status=(\w+)/) || [])[1];
-    if (st === 'gesendet') say('Vielen Dank für Ihre Nachricht. Ich melde mich zeitnah persönlich bei Ihnen.');
-    if (st === 'fehler') say('Ihre Nachricht konnte nicht gesendet werden. Bitte prüfen Sie Ihre Angaben oder schreiben Sie direkt an ' + TO + '.');
+    if (st === 'gesendet') say('Vielen Dank für Ihre Nachricht. Ich melde mich zeitnah persönlich bei Ihnen.', 'ok');
+    if (st === 'fehler') say('Ihre Nachricht konnte nicht gesendet werden. Bitte prüfen Sie Ihre Angaben oder schreiben Sie direkt an ' + TO + '.', 'err');
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!form.checkValidity()) {
-        say('Bitte füllen Sie alle Pflichtfelder aus und bestätigen Sie die Einwilligung.');
+        say('Bitte füllen Sie alle Pflichtfelder aus und bestätigen Sie die Einwilligung.', 'err');
         form.reportValidity();
         return;
       }
       if (form.website.value) return; // Spam-Falle
       var btn = form.querySelector('button[type=submit]');
       btn.disabled = true;
-      say('Ihre Nachricht wird gesendet …');
+      say('Ihre Nachricht wird gesendet …', 'info');
       fetch(form.getAttribute('action'), { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
         .then(function (r) {
           var ct = r.headers.get('content-type') || '';
@@ -87,7 +91,7 @@
           return r.json();
         })
         .then(function (d) {
-          say(d.message);
+          say(d.message, d.ok ? 'ok' : 'err');
           if (d.ok) { form.reset(); if (form.t) form.t.value = String(Date.now()); }
           btn.disabled = false;
         })

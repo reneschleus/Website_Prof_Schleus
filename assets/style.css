@@ -844,3 +844,11 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 /* Keine doppelten Abstände am Abschnittsrand */
 .wrap > .theses:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
 .focus__item:last-child { padding-bottom: 0; border-bottom: 0; }
+
+/* Kontakt: deutlich sichtbare Rückmeldung nach dem Absenden */
+.form__hint--ok, .form__hint--err, .form__hint--info { display: flex; gap: .8rem; align-items: flex-start; padding: 1rem 1.2rem; font-size: 1rem; line-height: 1.5; }
+.form__hint--ok { background: var(--navy); color: var(--white); font-weight: var(--medium); }
+.form__hint--ok::before { content: "✓"; flex: none; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--copper-lt); color: var(--navy); font-weight: var(--black); font-size: .95rem; }
+.form__hint--err { background: #fbf1ea; color: var(--ink); border-left: 3px solid var(--copper); }
+.form__hint--info { background: var(--paper-2); color: var(--ink); border-left: 3px solid var(--navy); }
+.form__hint--msg { hyphens: manual; -webkit-hyphens: manual; }
