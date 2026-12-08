@@ -226,7 +226,7 @@ def names(s):
 def cite(e):
     esc = html.escape
     authors = [a.strip() for a in e.get("author", "").split(" and ") if a.strip()]
-    who = "; ".join(f'<b class="pub__me">{esc(a)}</b>' if a.startswith("Schleus") else esc(a) for a in authors)
+    who = "; ".join(esc(a) for a in authors)
     out = f"{who} ({esc(e.get('year', 'o. J.'))}): <span class=\"pub__title\">{esc(e.get('title', ''))}</span>"
     if e.get("details"):
         out += ", " + esc(e["details"])
