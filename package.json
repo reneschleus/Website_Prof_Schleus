@@ -1,0 +1,12 @@
+{
+  "name": "website-prof-schleus",
+  "version": "1.0.0",
+  "description": "Website Prof. Dr. René R. Schleus – statische Website (HTML/CSS/JS), keine Abhängigkeiten",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node scripts/build-dist.mjs",
+    "start": "node scripts/server.mjs"
+  }
+}

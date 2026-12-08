@@ -28,3 +28,10 @@ dann den Build ausführen. Mit `keywords = {schluessel}` erscheint sie zusätzli
 Der Ordner `_src/` muss nicht mit hochgeladen werden.
 
 Platzhalter sind im Browser gestrichelt kupferfarben markiert und im Code mit `placeholder` gekennzeichnet.
+
+## Veröffentlichen über einen Hoster mit GitHub-Anbindung
+Die Website braucht keine Abhängigkeiten. Für Hoster, die eine `package.json` erwarten:
+
+- Build-Befehl: `npm run build`
+- Ausgabe-/Veröffentlichungsordner: `dist`
+- Nur falls der Hoster eine laufende Node.js-App verlangt: Startbefehl `npm start` (Node 18 oder neuer)
