@@ -404,3 +404,28 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .legal h2 { font-size: 1.35rem; margin: 2.6rem 0 .8rem; color: var(--navy); }
 .legal address { font-style: normal; line-height: 1.7; }
 .legal .note { background: var(--white); border-left: 3px solid var(--copper); padding: 1rem 1.2rem; font-size: .92rem; margin: 0 0 2rem; }
+
+/* ---------- Research-Sparring ---------- */
+.spar-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; }
+.spar { background: var(--white); border: 1px solid var(--line); padding: 1.8rem 1.5rem 1.6rem; display: flex; flex-direction: column; }
+.spar__no { font: var(--black) 2.6rem/1 var(--font); color: var(--copper); margin-bottom: 1.1rem; }
+.spar h3 { font-size: 1.25rem; color: var(--navy); margin-bottom: .8rem; line-height: 1.2; }
+.spar p { color: var(--stone-dk); font-size: .95rem; margin-bottom: 1.2rem; }
+.spar .tags { margin-top: auto; padding-top: .9rem; border-top: 1px solid var(--line); font: var(--medium) .76rem/1.5 var(--font); color: var(--stone); }
+.spar-flow { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); gap: var(--gut); margin-top: clamp(3rem, 5vw, 4rem); }
+.spar-flow__head { padding-top: .2rem; }
+.spar-flow .steps { grid-column: 2 / -1; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gut); counter-reset: s; }
+.steps li { counter-increment: s; border-top: 3px solid var(--navy); padding-top: 1.1rem; }
+.steps li::before { content: counter(s); display: block; font: var(--light) 2.4rem/1 var(--font); color: var(--navy); margin-bottom: .6rem; }
+.steps b { display: block; font-size: 1.05rem; margin-bottom: .3rem; color: var(--ink); }
+.steps li > span { color: var(--stone-dk); font-size: .95rem; }
+.spar-for { margin: 0; color: var(--ink); max-width: 62ch; }
+.spar-for b { color: var(--navy); }
+@media (max-width: 1060px) { .spar-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 860px) {
+  .spar-flow { grid-template-columns: 1fr; gap: 1.2rem; }
+  .spar-flow .steps { grid-column: auto; }
+  .steps { grid-template-columns: 1fr; gap: 1.6rem; }
+}
+@media (max-width: 560px) { .spar-grid { grid-template-columns: 1fr; } }
