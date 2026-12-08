@@ -679,3 +679,5 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 @media (max-width: 860px) { .r-intro__fig { grid-column: auto; margin-top: 1.6rem; max-width: 440px; } }
 .sem .lv-in { font: 700 12px var(--font); fill: var(--navy); text-anchor: middle; }
 .sem .lv-in--out { fill: var(--white); }
+/* Fließtext einheitlich in der dunklen Textfarbe */
+.practice__list span, .research-story__col p, .research .note { color: var(--ink); }
