@@ -3,39 +3,233 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wartung – Prof. Dr. René R. Schleus</title>
-  <meta name="robots" content="noindex">
-  <link rel="stylesheet" href="/assets/style.css">
-  <style>
-    body { min-height: 100vh; display: flex; flex-direction: column; }
-    .maint { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .maint__text { padding: clamp(3rem, 8vw, 6rem) var(--gut); display: flex; flex-direction: column; justify-content: center; max-width: 640px; margin-left: auto; }
-    .maint__text .label { color: var(--copper); }
-    .maint h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); color: var(--navy); margin: 1.2rem 0 1.4rem; line-height: 1.02; letter-spacing: -.03em; }
-    .maint h1 span { display: block; font-weight: var(--light); font-size: .45em; color: var(--stone-dk); letter-spacing: 0; margin-bottom: .3em; }
-    .maint__msg { font: var(--light) clamp(1.2rem, 2vw, 1.5rem)/1.45 var(--font); border-left: 3px solid var(--copper); padding-left: 1.1rem; margin-bottom: 2rem; }
-    .maint__msg b { font-weight: var(--medium); color: var(--navy); }
-    .maint__contact { list-style: none; margin: 0; padding: 0; }
-    .maint__contact li { padding: .8rem 0; border-top: 1px solid var(--line); }
-    .maint__contact li:last-child { border-bottom: 1px solid var(--line); }
-    .maint__contact a { color: var(--navy); font-weight: var(--medium); text-decoration: none; }
-    .maint__img { background: #8d8078 url("/assets/img/portrait-farbe.jpg") 55% 25% / cover no-repeat; }
-    @media (max-width: 760px) { .maint { grid-template-columns: 1fr; } .maint__img { order: -1; min-height: 58vw; } .maint__text { margin: 0; } }
-  </style>
+  <title>Forschung – Prof. Dr. René R. Schleus</title>
+  <meta name="description" content="Forschung von Prof. Dr. René R. Schleus: Client Listening, Rückgewinnung verlorener Mandanten, Investorenverhalten, Business Analytics und Thought-Leadership-Studien – in Kooperation mit der Praxis.">
+  <link rel="canonical" href="https://www.schleus.com/themen-forschung.html">
+  <meta name="author" content="Prof. Dr. René R. Schleus">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Forschung – Prof. Dr. René R. Schleus">
+  <meta property="og:description" content="Forschung von Prof. Dr. René R. Schleus: Client Listening, Rückgewinnung verlorener Mandanten, Investorenverhalten, Business Analytics und Thought-Leadership-Studien – in Kooperation mit der Praxis.">
+  <meta property="og:image" content="https://www.schleus.com/assets/img/og.jpg">
+  <meta property="og:url" content="https://www.schleus.com/themen-forschung.html">
+  <meta property="og:locale" content="de_DE">
+  <meta name="theme-color" content="#21405a">
+  <link rel="preload" href="assets/fonts/roboto-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/roboto-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2321405a'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' font-size='30' font-weight='900' fill='%23ffffff'%3ERS%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-  <main class="maint">
-    <div class="maint__text">
-      <span class="label">Professor | Consultant | Speaker</span>
-      <h1><span>Prof. Dr.</span>René R. Schleus</h1>
-      <p class="maint__msg">Diese Website wird gerade überarbeitet. <b>In Kürze bin ich hier wieder für Sie erreichbar.</b></p>
-      <ul class="maint__contact">
-        <li>E-Mail: <a href="mailto:r.schleus@schleus.com">r.schleus@schleus.com</a></li>
-        <li>Telefon: <a href="tel:+4951153420000">+49&nbsp;(0)&nbsp;511&nbsp;/&nbsp;534&nbsp;2000&#8209;0</a></li>
-        <li>LinkedIn: <a href="https://www.linkedin.com/in/prof-dr-ren%C3%A9-r-schleus-851a66130" target="_blank" rel="noopener">Prof. Dr. René R. Schleus ↗</a></li>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand__name">Prof. Dr. René R. Schleus</span>
+      <span class="brand__role">Professor | Consultant | Speaker</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
+    <nav class="nav" id="nav" aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="ueber-mich.html">Über mich</a></li>
+        <li><a href="themen-forschung.html" aria-current="page">Forschung</a></li>
+        <li><a href="publikationen.html">Publikationen</a></li>
+        <li><a href="lehre.html">Lehre</a></li>
+        <li><a href="vortraege.html">Vorträge</a></li>
+        <li><a href="research-sparring.html">Research-Sparring</a></li>
+        <li><a class="nav__cta" href="kontakt.html">Kontakt</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-head">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-head__num">Forschung</span>
+        <div>
+          <h1>Fragen aus der Praxis. <em>Antworten aus den Daten.</em></h1>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--first">
+    <div class="wrap">
+      <div class="r-intro">
+        <div class="r-intro__body">
+          <p>Mein Forschungsinteresse gilt dem Verhalten von Kunden und Investoren sowie der Frage, wie sich Managemententscheidungen auf eine belastbare empirische Grundlage stellen lassen.</p>
+          <p>Dabei verbinde ich wissenschaftliche Forschung mit Fragestellungen aus meiner langjährigen Marktforschungspraxis: Eine Kanzlei möchte wissen, wie ihre Leistungen wahrgenommen werden und was ihre Mandanten langfristig bindet. Ein Investmenthaus will verstehen, was bei der Auswahl eines Anbieters den Ausschlag gibt und wie die Werbekampagne wirkt.</p>
+          <p>Bei SMF untersuchen wir solche Fragen mit empirischen Methoden. Mich interessiert, was sich aus den Daten ableiten lässt und welche Entscheidungen sich damit besser begründen lassen. Ich begleite die Auftraggeber dabei, die Ergebnisse für ihre Organisation einzuordnen, Prioritäten zu setzen und konkrete Maßnahmen zu entwickeln.</p>
+        </div>
+        <figure class="r-intro__fig">
+          <svg class="sem" viewBox="0 30 420 620" role="img" aria-labelledby="sem-t sem-d">
+            <title id="sem-t">Schematisches PLS-Strukturgleichungsmodell</title>
+            <desc id="sem-d">Kompetenz und Sympathie wirken auf Zufriedenheit und Loyalität; Zufriedenheit wirkt auf Loyalität. Kompetenz, Sympathie und Loyalität werden über je drei Indikatoren gemessen, Zufriedenheit über einen Indikator.</desc>
+            <defs>
+              <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9a5a2e"/></marker>
+              <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6f7070"/></marker>
+            </defs>
+            <line class="meas" x1="64.7" y1="158.8" x2="32.8" y2="73.0" marker-end="url(#ah2)"/><rect class="ind" x="5.0" y="47.0" width="46" height="26" rx="2"/><text class="ind-t" x="28" y="64.5">K1</text><line class="meas" x1="80.0" y1="156.0" x2="80.0" y2="73.0" marker-end="url(#ah2)"/><rect class="ind" x="57.0" y="47.0" width="46" height="26" rx="2"/><text class="ind-t" x="80" y="64.5">K2</text><line class="meas" x1="95.3" y1="158.8" x2="127.2" y2="73.0" marker-end="url(#ah2)"/><rect class="ind" x="109.0" y="47.0" width="46" height="26" rx="2"/><text class="ind-t" x="132" y="64.5">K3</text><line class="meas" x1="324.7" y1="158.8" x2="292.8" y2="73.0" marker-end="url(#ah2)"/><rect class="ind" x="265.0" y="47.0" width="46" height="26" rx="2"/><text class="ind-t" x="288" y="64.5">S1</text><line class="meas" x1="340.0" y1="156.0" x2="340.0" y2="73.0" marker-end="url(#ah2)"/><rect class="ind" x="317.0" y="47.0" width="46" height="26" rx="2"/><text class="ind-t" x="340" y="64.5">S2</text><line class="meas" x1="355.3" y1="158.8" x2="387.2" y2="73.0" marker-end="url(#ah2)"/><rect class="ind" x="369.0" y="47.0" width="46" height="26" rx="2"/><text class="ind-t" x="392" y="64.5">S3</text><line class="meas" x1="210.0" y1="291.0" x2="210.0" y2="235.0"/><rect class="ind" x="187.0" y="209.0" width="46" height="26" rx="2"/><text class="ind-t" x="210" y="226.5">Z1</text><line class="meas" x1="187.0" y1="557.5" x2="158.0" y2="605.0" marker-end="url(#ah2)"/><rect class="ind" x="127.0" y="605.0" width="46" height="26" rx="2"/><text class="ind-t" x="150" y="622.5">L1</text><line class="meas" x1="210.0" y1="564.0" x2="210.0" y2="605.0" marker-end="url(#ah2)"/><rect class="ind" x="187.0" y="605.0" width="46" height="26" rx="2"/><text class="ind-t" x="210" y="622.5">L2</text><line class="meas" x1="233.0" y1="557.5" x2="262.0" y2="605.0" marker-end="url(#ah2)"/><rect class="ind" x="247.0" y="605.0" width="46" height="26" rx="2"/><text class="ind-t" x="270" y="622.5">L3</text><line class="path" x1="110.5" y1="231.7" x2="178.1" y2="301.9" marker-end="url(#ah)"/><line class="path" x1="309.5" y1="231.7" x2="241.9" y2="301.9" marker-end="url(#ah)"/><line class="path" x1="96.6" y1="240.8" x2="192.7" y2="477.4" marker-end="url(#ah)"/><line class="path" x1="323.4" y1="240.8" x2="227.3" y2="477.4" marker-end="url(#ah)"/><line class="path" x1="210.0" y1="379.0" x2="210.0" y2="474.0" marker-end="url(#ah)"/><circle class="lv" cx="80" cy="200" r="44"/><text class="lv-in" x="80" y="204.5">Kompetenz</text><circle class="lv" cx="340" cy="200" r="44"/><text class="lv-in" x="340" y="204.5">Sympathie</text><circle class="lv" cx="210" cy="335" r="44"/><text class="lv-in" x="210" y="339.5">Zufriedenheit</text><circle class="lv lv--out" cx="210" cy="520" r="44"/><text class="lv-in lv-in--out" x="210" y="524.5">Loyalität</text>
+          </svg>
+          <figcaption>Schematisches Beispiel eines hypothetischen PLS-Strukturgleichungsmodells: Wie wirken Kompetenz und Sympathie – direkt und über die Zufriedenheit – auf die Loyalität von Kunden?</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="schwerpunkte">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-head__num">Schwerpunkte</span>
+        <div><h2>Woran ich <em>arbeite.</em></h2></div>
+      </div>
+      <ol class="focus">
+        <li class="focus__item">
+          <div class="focus__head"><span class="focus__no">1</span><h3>Client Listening &amp;<br>Customer Insights</h3></div>
+          <div class="focus__ctx"><span class="focus__lbl">Einordnung</span><p>Gerade bei komplexen Beratungsleistungen sehen Kunden die Zusammenarbeit oft anders als das Team, das sie betreut. Eine Befragung kann diese Perspektive sichtbar machen. Für Unternehmen wird sie besonders wertvoll, wenn sie zeigt, welche Erfahrungen darüber entscheiden, ob Kunden wiederkommen oder eine Empfehlung aussprechen.</p></div>
+          <div class="focus__mine"><span class="focus__lbl">Mein Beitrag</span><p>Bei SMF konzipiere und leite ich Mandanten- und Kundenbefragungen, unter anderem mit unserem MandantenMonitor®. Ich untersuche, welche Aspekte der Zusammenarbeit für Zufriedenheit und Bindung besonders relevant sind. Auf dieser Grundlage unterstütze ich Kanzleien dabei, ihre Stärken aus Mandantensicht zu erkennen sowie Prioritäten für die Positionierung und Mandantenbetreuung zu setzen.</p></div>
+        </li>
+        <li class="focus__item">
+          <div class="focus__head"><span class="focus__no">2</span><h3>Rückgewinnung verlorener Kunden</h3></div>
+          <div class="focus__ctx"><span class="focus__lbl">Einordnung</span><p>Wenn ein Kunde abwandert, stellt sich die Frage, ob sich ein erneuter Kontakt lohnt. Dabei kommt es darauf an, warum der Kunde gegangen ist und ob das Unternehmen ihm heute ein überzeugendes Angebot machen kann. Entscheidend ist auch, wer die Verantwortung für die Rückgewinnung übernimmt und wie das Unternehmen dabei kommuniziert und vorgeht.</p></div>
+          <div class="focus__mine"><span class="focus__lbl">Mein Beitrag</span><p>In meiner Dissertation habe ich untersucht, welche Rückgewinnungspraktiken und organisationalen Rahmenbedingungen den Erfolg von Rechtsanwalts-, Steuerberatungs- und Wirtschaftsprüfungsgesellschaften beeinflussen. Mich interessiert, was Kanzleien daraus für den Umgang mit früheren Mandanten ableiten können – von der Auswahl geeigneter Kandidaten bis zur Organisation der Ansprache.</p></div>
+        </li>
+        <li class="focus__item">
+          <div class="focus__head"><span class="focus__no">3</span><h3>Investorenverhalten &amp;<br>Finanzmarktforschung</h3></div>
+          <div class="focus__ctx"><span class="focus__lbl">Einordnung</span><p>Private und institutionelle Investoren treffen ihre Anlageentscheidungen unter unterschiedlichen Voraussetzungen. Für Investmenthäuser ist deshalb wichtig zu verstehen, welche Kriterien für die jeweilige Investorengruppe zählen, wie das eigene Angebot wahrgenommen wird und was bei der Wahl eines Produkts oder Anbieters den Ausschlag gibt.</p></div>
+          <div class="focus__mine"><span class="focus__lbl">Mein Beitrag</span><p>Bei SMF untersuchen wir diese Fragen mit dem FinanzmarktMonitor® und in individuellen Studien für Investmenthäuser und andere Finanzmarktakteure. Ich analysiere, wie sich die Erwartungen verschiedener Investorengruppen unterscheiden und welche Faktoren bei der Auswahl eines Anbieters besonders relevant sind. Die Ergebnisse unterstützen unsere Auftraggeber dabei, ihr Angebot zu positionieren und ihre Kommunikation auf die Fragen der jeweiligen Zielgruppe auszurichten.</p></div>
+        </li>
+        <li class="focus__item">
+          <div class="focus__head"><span class="focus__no">4</span><h3>Business Analytics &amp;<br>evidenzbasiertes Management</h3></div>
+          <div class="focus__ctx"><span class="focus__lbl">Einordnung</span><p>Viele Managemententscheidungen beruhen auf Annahmen darüber, was Kunden wichtig ist und welche Maßnahmen etwas verändern. Business Analytics hilft, solche Annahmen anhand von Daten zu prüfen. Für evidenzbasiertes Management kommt es darauf an, die Befunde zusammen mit dem verfügbaren Forschungswissen und der Erfahrung der Beteiligten einzuordnen.</p></div>
+          <div class="focus__mine"><span class="focus__lbl">Mein Beitrag</span><p>Ich setze in meiner Forschung und in Kundenprojekten unter anderem PLS-Strukturgleichungsmodelle ein, um mehrere vermutete Zusammenhänge gemeinsam zu untersuchen. So lässt sich etwa prüfen, wie Beratungsqualität und Vertrauen mit der Bereitschaft zur erneuten Beauftragung zusammenhängen. In meiner Beratung und Lehre lege ich Wert darauf, dass aus einer Analyse klar hervorgeht, welche Entscheidung sie stützen kann und wo Fragen offenbleiben.</p></div>
+        </li>
+        <li class="focus__item">
+          <div class="focus__head"><span class="focus__no">5</span><h3>Thought-Leadership-Studien</h3></div>
+          <div class="focus__ctx"><span class="focus__lbl">Einordnung</span><p>Wer eine Frage beantwortet, die Kunden, Interessenten und Medien beschäftigt, kann mit einer eigenen Studie die Debatte mitprägen. Exklusive Studienergebnisse geben Unternehmen branchenübergreifend die Möglichkeit, sich zu einem relevanten Thema zu positionieren und ihre Expertise glaubwürdig zu vermitteln. Und sie schaffen einen konkreten Anlass für Gespräche – ob im Kundentermin, auf einer Konferenz oder mit der Presse.</p></div>
+          <div class="focus__mine"><span class="focus__lbl">Mein Beitrag</span><p>Bei SMF entwickeln wir solche Studien gemeinsam mit unseren Auftraggebern. Wir schärfen die Fragestellung, erheben die Daten und arbeiten heraus, welche Befunde für die Zielgruppe relevant sind. Die Unternehmen können die Ergebnisse unter ihrem eigenen Namen veröffentlichen. Auf Wunsch unterstützen wir sie auch dabei, daraus Fachbeiträge, Whitepaper oder Impulse für Pressegespräche und Veranstaltungen zu entwickeln.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="question" aria-label="Leitfrage meiner Dissertation">
+    <div class="wrap">
+      <span class="label">Leitfrage meiner Dissertation</span>
+      <blockquote>Wie gewinnt man <b>verlorene Mandanten</b> zurück?</blockquote>
+      <p class="src">Aus meiner Dissertation zum Kundenrückgewinnungsmanagement von Professional Service Firms, Freie Universität Berlin, 2024.</p>
+    </div>
+  </section>
+
+  <section class="section" id="forschung">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-head__num">Promotion</span>
+        <div><h2>Forschung, <em>die in der Praxis trägt.</em></h2></div>
+      </div>
+      <div class="research">
+        <article class="diss">
+          <span class="label">Dissertation</span>
+          <h3>Kunden&shy;rückgewinnungs&shy;management von Professional Service Firms</h3>
+          <p class="diss__sub">Einfluss von Rückgewinnungspraktiken und organisationalen Rahmenbedingungen auf den Rückgewinnungserfolg am Beispiel von Rechtsanwalts-, Steuerberatungs- und Wirtschaftsprüfungsgesellschaften</p>
+          <p>Die Arbeit untersucht, wie Rückgewinnungspraktiken und organisationale Rahmenbedingungen den Erfolg von Rechtsanwalts-, Steuerberatungs- und Wirtschaftsprüfungsgesellschaften bei der Rückgewinnung verlorener Mandanten beeinflussen.</p>
+          <dl class="meta">
+            <dt>Institution</dt><dd>Freie Universität Berlin</dd>
+            <dt>Abschluss</dt><dd>2024, magna cum laude</dd>
+            <dt>Methodik</dt><dd>PLS-Strukturgleichungsmodell</dd>
+          </dl>
+        </article>
+        <div>
+          <span class="label">Präsentiert auf internationalen Konferenzen</span>
+          <ul class="conf">
+            <li><span class="yr">2022</span><span><span class="t">Influence of Regain Management Practices and Cultural Framework Conditions on Customer Recovery Success in Professional Service Firms</span><span class="p">European Marketing Academy Conference (EMAC), Budapest (mit Doreén Pick)</span><a class="conf__link" href="https://proceedings.emac-online.org/pdfs/A2022-107122.pdf" target="_blank" rel="noopener">Volltext (PDF) ↗</a></span></li>
+            <li><span class="yr">2018</span><span><span class="t">Regain Management in Professional Service Firms: Status quo and challenges</span><span class="p">Global Marketing Conference (GMC), Tokio (mit Doreén Pick)</span></span></li>
+          </ul>
+          <p class="note">Darüber hinaus bin ich Herausgeber und Autor mehrerer Fachpublikationen zu Marktforschung, B2B-Marketing, CRM, Customer Insights und Business Development.</p>
+          <a class="textlink" href="publikationen.html">Zu meinen Publikationen →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white" id="kooperationen">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-head__num">Kooperationen</span>
+        <div>
+          <h2>Forschung <em>im Dialog.</em></h2>
+          <p class="lead">Viele meiner empirischen Untersuchungen entstehen in Zusammenarbeit mit Unternehmen, Verbänden, wissenschaftlichen Einrichtungen und Brancheninitiativen. Diese Kooperationen verbinden wissenschaftliches Erkenntnisinteresse mit aktuellen Fragestellungen aus der Praxis.</p>
+        </div>
+      </div>
+      <ul class="logo-grid" aria-label="Kooperationspartner und Auftraggeber (Auswahl)">
+        <li><img src="assets/img/logos/advant-beiten.png" alt="ADVANT Beiten" width="150" height="14" loading="lazy"></li>
+        <li><img src="assets/img/logos/aquila-capital.png" alt="Aquila Capital" width="102" height="35" loading="lazy"></li>
+        <li><img src="assets/img/logos/axa-im.png" alt="AXA Investment Managers" width="107" height="30" loading="lazy"></li>
+        <li><img src="assets/img/logos/bdo.png" alt="BDO" width="82" height="31" loading="lazy"></li>
+        <li><img src="assets/img/logos/bsi.png" alt="bsi" width="84" height="29" loading="lazy"></li>
+        <li><img src="assets/img/logos/btu.png" alt="btu beraterpartner" width="129" height="32" loading="lazy"></li>
+        <li><img src="assets/img/logos/celesio.png" alt="Celesio" width="106" height="27" loading="lazy"></li>
+        <li><img src="assets/img/logos/coface.png" alt="Coface" width="109" height="36" loading="lazy"></li>
+        <li><img src="assets/img/logos/deka.png" alt="Deka Institutionell" width="97" height="37" loading="lazy"></li>
+        <li><img src="assets/img/logos/donner-reuschel.png" alt="Donner &amp; Reuschel" width="141" height="54" loading="lazy"></li>
+        <li><img src="assets/img/logos/fischerappelt.png" alt="fischerAppelt" width="150" height="22" loading="lazy"></li>
+        <li><img src="assets/img/logos/goldman-sachs-am.png" alt="Goldman Sachs Asset Management" width="169" height="31" loading="lazy"></li>
+        <li><img src="assets/img/logos/jamestown.png" alt="Jamestown" width="93" height="39" loading="lazy"></li>
+        <li><img src="assets/img/logos/lacuna.png" alt="Lacuna" width="83" height="43" loading="lazy"></li>
+        <li><img src="assets/img/logos/lwp.png" alt="LW.P" width="74" height="30" loading="lazy"></li>
+        <li><img src="assets/img/logos/metlife-im.png" alt="MetLife Investment Management" width="108" height="44" loading="lazy"></li>
+        <li><img src="assets/img/logos/netcetera.png" alt="Netcetera" width="142" height="21" loading="lazy"></li>
+        <li><img src="assets/img/logos/pinsent-masons.png" alt="Pinsent Masons" width="117" height="52" loading="lazy"></li>
+        <li><img src="assets/img/logos/union-investment.png" alt="Union Investment" width="108" height="33" loading="lazy"></li>
+        <li><img src="assets/img/logos/vgh.png" alt="VGH" width="105" height="25" loading="lazy"></li>
       </ul>
     </div>
-    <div class="maint__img" role="img" aria-label="Porträt von Prof. Dr. René R. Schleus"></div>
-  </main>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <div class="cta-band__inner">
+        <p class="cta-band__txt">Interesse an einem Vortrag, einem Research-Sparring oder einem Studienprojekt? <b>Ich freue mich über Ihre Nachricht.</b></p>
+        <div class="cta-band__btns"><a class="btn btn--solid" href="kontakt.html">Kontakt aufnehmen <span class="arr" aria-hidden="true">→</span></a><a class="btn btn--ghost" href="kontakt.html#vortrag">Vortrag anfragen</a></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="site-foot__top">
+      <div>
+        <a class="name" href="index.html">Prof. Dr. René R. Schleus</a>
+        <p class="site-foot__claim">Research &amp; Marketing für die Rechts-, Steuer- und Finanzbranche</p>
+      </div>
+      <ul class="site-foot__nav">
+        <li><a href="ueber-mich.html">Über mich</a></li>
+        <li><a href="themen-forschung.html">Forschung</a></li>
+        <li><a href="publikationen.html">Publikationen</a></li>
+        <li><a href="lehre.html">Lehre</a></li>
+        <li><a href="vortraege.html">Vorträge</a></li>
+        <li><a href="research-sparring.html">Research-Sparring</a></li>
+        <li><a href="kontakt.html">Kontakt</a></li>
+      </ul>
+    </div>
+    <div class="site-foot__bottom">
+      <ul>
+        <li><a href="https://www.linkedin.com/in/prof-dr-ren%C3%A9-r-schleus-851a66130" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://www.schleus-mafo.de/" target="_blank" rel="noopener">SMF</a></li>
+        <li><a href="https://www.fhdw-hannover.de/fhdw-hannover-prof-dr-rene-r-schleus/" target="_blank" rel="noopener">FHDW</a></li>
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+      </ul>
+      <span>© <span id="year">2026</span></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
 </body>
 </html>
