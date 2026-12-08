@@ -35,6 +35,39 @@
     });
   });
 
+
+  // Publikationen filtern
+  var fbtns = Array.prototype.slice.call(document.querySelectorAll('.pubfilter button'));
+  fbtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-filter');
+      fbtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      document.querySelectorAll('.pubyear').forEach(function (sec) {
+        var any = false;
+        sec.querySelectorAll('.pub').forEach(function (li) {
+          var show = f === 'alle' || li.getAttribute('data-cat') === f;
+          li.hidden = !show; if (show) any = true;
+        });
+        sec.hidden = !any;
+      });
+    });
+  });
+
+  // Biografien kopieren
+  document.querySelectorAll('.copy[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.getAttribute('data-copy'));
+      if (!el) return;
+      var text = Array.prototype.map.call(el.querySelectorAll('p').length ? el.querySelectorAll('p') : [el], function (p) { return p.textContent.trim(); }).join('\n\n');
+      var done = function () { btn.textContent = 'Kopiert ✓'; setTimeout(function () { btn.textContent = 'Text kopieren'; }, 2000); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { btn.textContent = 'Bitte markieren und kopieren'; });
+      } else {
+        btn.textContent = 'Bitte markieren und kopieren';
+      }
+    });
+  });
+
   // Kontaktformular
   var form = document.getElementById('contact-form');
   var status = document.getElementById('form-status');

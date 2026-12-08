@@ -5,9 +5,10 @@ Statische Website ohne Datenbank und ohne CMS. Für die Veröffentlichung werden
 ## Seiten
 - `index.html`: Startseite mit Überblick
 - `ueber-mich.html`: Profil und Vita
-- `themen-forschung.html`: Themenfelder, Dissertation, Konferenzen, Publikationen
+- `themen-forschung.html`: Themenfelder, Dissertation, Konferenzen, ausgewählte Publikationen
+- `publikationen.html`: vollständiges, filterbares Publikationsverzeichnis
 - `lehre.html`: Professur und Lehrstationen
-- `vortraege.html`: Vorträge und Keynotes
+- `vortraege.html`: Vorträge und Keynotes, Bereich für Veranstalter & Presse (Biografien, Pressefotos)
 - `research-sparring.html`: Angebot Research-Sparring
 - `kontakt.html`: Kontaktformular und Kontaktwege (`kontakt.html#vortrag` bzw. `#sparring` wählt das Anliegen vor)
 - `impressum.html`, `datenschutz.html`: Rechtstexte (Entwürfe mit Platzhaltern)
@@ -17,6 +18,12 @@ Die Seiten werden aus `_src/pages/` erzeugt. Kopf, Navigation und Fußzeile steh
 Nach einer Änderung im Ordner der Website ausführen:
 
     python3 _src/build.py
+
+Dabei werden auch `sitemap.xml` und `robots.txt` erzeugt und alle internen Links geprüft.
+Die Domain wird in `_src/build.py` unter `SITE_URL` eingetragen.
+
+**Neue Publikation:** Eintrag in `_src/publikationen.bib` ergänzen (z. B. BibTeX-Export aus Google Scholar oder ORCID),
+dann den Build ausführen. Mit `keywords = {schluessel}` erscheint sie zusätzlich als Auswahl auf der Forschungsseite.
 
 Der Ordner `_src/` muss nicht mit hochgeladen werden.
 

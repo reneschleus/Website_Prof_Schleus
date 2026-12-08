@@ -13,9 +13,13 @@ import html, json, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / "_src" / "pages"
 
+# Basisadresse der Website (für Sitemap und kanonische Links) – nach Wahl der Domain anpassen
+SITE_URL = "https://www.ihre-domain.de"
+
 NAV = [
     ("ueber-mich", "ueber-mich.html", "Über mich"),
-    ("themen-forschung", "themen-forschung.html", "Themen &amp; Forschung"),
+    ("themen-forschung", "themen-forschung.html", "Forschung"),
+    ("publikationen", "publikationen.html", "Publikationen"),
     ("lehre", "lehre.html", "Lehre"),
     ("vortraege", "vortraege.html", "Vorträge"),
     ("research-sparring", "research-sparring.html", "Research-Sparring"),
@@ -66,6 +70,7 @@ def head(meta):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{t}</title>
   <meta name="description" content="{d}">
+  <link rel="canonical" href="{SITE_URL}/{'' if meta['file'] == 'index.html' else meta['file']}">
 """
     if meta.get("noindex"):
         out += '  <meta name="robots" content="noindex, follow">\n'
@@ -98,7 +103,7 @@ def header(active):
 
 <header class="site-head">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Zur Startseite">
+    <a class="brand" href="index.html">
       <span class="brand__name">Prof. Dr. René R. Schleus</span>
       <span class="brand__role">Forschung · Lehre · Keynotes</span>
     </a>
@@ -128,7 +133,8 @@ FOOTER = f"""
       </div>
       <ul class="site-foot__nav">
         <li><a href="ueber-mich.html">Über mich</a></li>
-        <li><a href="themen-forschung.html">Themen &amp; Forschung</a></li>
+        <li><a href="themen-forschung.html">Forschung</a></li>
+        <li><a href="publikationen.html">Publikationen</a></li>
         <li><a href="lehre.html">Lehre</a></li>
         <li><a href="vortraege.html">Vorträge</a></li>
         <li><a href="research-sparring.html">Research-Sparring</a></li>
@@ -154,7 +160,145 @@ FOOTER = f"""
 """
 
 
+# ---------------------------------------------------------------- Publikationen
+TYPES = {
+    "article": ("artikel", "Fachartikel"),
+    "inproceedings": ("konferenz", "Konferenzbeitrag"),
+    "conference": ("konferenz", "Konferenzbeitrag"),
+    "incollection": ("buch", "Buchbeitrag"),
+    "inbook": ("buch", "Buchbeitrag"),
+    "book": ("buch", "Buch"),
+    "phdthesis": ("dissertation", "Dissertation"),
+    "techreport": ("studie", "Studie"),
+    "misc": ("sonstiges", "Sonstiges"),
+}
+FILTERS = [("alle", "Alle"), ("artikel", "Fachartikel"), ("konferenz", "Konferenzbeiträge"),
+           ("buch", "Bücher &amp; Buchbeiträge"), ("dissertation", "Dissertation"), ("studie", "Studien")]
+
+
+def parse_bib(text):
+    entries, i = [], 0
+    while True:
+        m = re.compile(r"@(\w+)\s*\{\s*([^,\s]+)\s*,").search(text, i)
+        if not m:
+            return entries
+        etype, key, j = m.group(1).lower(), m.group(2), m.end()
+        fields, depth, k = {}, 1, j
+        while depth and k < len(text):          # Ende des Eintrags finden
+            depth += {"{": 1, "}": -1}.get(text[k], 0)
+            k += 1
+        body = text[j:k - 1]
+        for fm in re.finditer(r"(\w+)\s*=\s*", body):
+            pos = fm.end()
+            if pos < len(body) and body[pos] == "{":
+                d, q = 1, pos + 1
+                while d and q < len(body):
+                    d += {"{": 1, "}": -1}.get(body[q], 0)
+                    q += 1
+                val = body[pos + 1:q - 1]
+            elif pos < len(body) and body[pos] == '"':
+                q = body.index('"', pos + 1)
+                val = body[pos + 1:q]
+            else:
+                val = re.match(r"[^,\n]*", body[pos:]).group(0)
+            fields.setdefault(fm.group(1).lower(), re.sub(r"[{}]", "", " ".join(val.split())))
+        fields["type_label"] = fields.pop("type", "")
+        entries.append({**fields, "type": etype, "key": key})
+        i = k
+
+
+def names(s):
+    out = []
+    for n in [x.strip() for x in s.split(" and ") if x.strip()]:
+        if "," in n:
+            last, first = [x.strip() for x in n.split(",", 1)]
+        else:
+            parts = n.split()
+            last, first = parts[-1], " ".join(parts[:-1])
+        initials = " ".join(p[0] + "." for p in re.split(r"[\s-]+", first) if p and p[0].isalpha())
+        out.append(f"{last}, {initials}".strip(", "))
+    return "; ".join(out)
+
+
+def cite(e):
+    esc = html.escape
+    who = names(e.get("author", "")) or (names(e.get("editor", "")) + " (Hrsg.)")
+    if e.get("author") and e.get("editor") and e["type"] in ("incollection", "inbook"):
+        pass
+    parts = [f"{esc(who)} ({esc(e.get('year', 'o. J.'))}): <span class=\"pub__title\">{esc(e.get('title', ''))}</span>."]
+    if e["type"] == "article":
+        v = f"<em>{esc(e.get('journal', ''))}</em>"
+        if e.get("volume"):
+            v += f", {esc(e['volume'])}" + (f"({esc(e['number'])})" if e.get("number") else "")
+        if e.get("pages"):
+            v += f", S. {esc(e['pages'])}"
+        parts.append(v + ".")
+    elif e["type"] in ("inproceedings", "conference", "incollection", "inbook"):
+        ed = f"{esc(names(e['editor']))} (Hrsg.): " if e.get("editor") and e.get("author") else ""
+        parts.append(f"In: {ed}<em>{esc(e.get('booktitle', ''))}</em>" + (f", {esc(e['address'])}" if e.get("address") else "") + ".")
+    elif e["type"] == "phdthesis":
+        parts.append(f"{esc(e.get('type_label') or 'Dissertation')}, {esc(e.get('school', ''))}.")
+    else:
+        pub = ", ".join(esc(e[x]) for x in ("publisher", "address", "institution") if e.get(x))
+        if pub:
+            parts.append(pub + ".")
+    return " ".join(parts)
+
+
+def pub_item(e):
+    cat, label = TYPES.get(e["type"], TYPES["misc"])
+    ph = "platzhalter" in e.get("note", "").lower()
+    key = "schluessel" in e.get("keywords", "").lower()
+    links = []
+    if e.get("doi"):
+        links.append(f'<a href="https://doi.org/{html.escape(e["doi"])}" target="_blank" rel="noopener">DOI</a>')
+    if e.get("url"):
+        links.append(f'<a href="{html.escape(e["url"])}" target="_blank" rel="noopener">Volltext</a>')
+    cls = "pub" + (" placeholder" if ph else "") + (" pub--key" if key else "")
+    return (f'        <li class="{cls}" data-cat="{cat}"><span class="yr">{html.escape(e.get("year", ""))}</span>'
+            f'<span class="cite">{cite(e)}</span>'
+            f'<span class="pub__meta"><span class="type">{label}</span>{"".join(links)}</span></li>')
+
+
+def sort_key(e):
+    y = e.get("year", "0")
+    return (0 if y.isdigit() else 1, y)
+
+
+def pubs_html(entries, mode):
+    if mode == "auswahl":
+        sel = sorted([e for e in entries if "schluessel" in e.get("keywords", "").lower()], key=sort_key, reverse=True)
+        return '      <ul class="publist">\n' + "\n".join(pub_item(e) for e in sel) + "\n      </ul>"
+    cats = {TYPES.get(e["type"], TYPES["misc"])[0] for e in entries}
+    btns = "".join(f'<button type="button" data-filter="{k}"{" aria-pressed=\"true\"" if k == "alle" else " aria-pressed=\"false\""}>{lab}</button>'
+                   for k, lab in FILTERS if k == "alle" or k in cats)
+    out = [f'      <div class="pubfilter" role="group" aria-label="Publikationen filtern">{btns}</div>']
+    years = {}
+    for e in sorted(entries, key=sort_key, reverse=True):
+        years.setdefault(e.get("year", "o. J."), []).append(e)
+    for y, es in years.items():
+        out.append(f'      <section class="pubyear" aria-label="{html.escape(y)}"><h2 class="pubyear__y">{html.escape(y)}</h2>\n      <ul class="publist">')
+        out += [pub_item(e) for e in es]
+        out.append("      </ul></section>")
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------- Prüfung & Sitemap
+def check_links(files):
+    bad = []
+    for f in files:
+        for href in re.findall(r'(?:href|src)="([^"]+)"', (ROOT / f).read_text(encoding="utf-8")):
+            if re.match(r"(https?:|mailto:|tel:|data:|#)", href):
+                continue
+            target = href.split("#")[0].split("?")[0]
+            if target and not (ROOT / target).exists():
+                bad.append(f"{f}: {href}")
+    return bad
+
+
 def build():
+    bib = parse_bib((ROOT / "_src" / "publikationen.bib").read_text(encoding="utf-8"))
+    written, indexable = [], []
     for src in sorted(PAGES.glob("*.html")):
         text = src.read_text(encoding="utf-8")
         m = re.match(r"<!--meta (.*?) -->\n", text)
@@ -162,9 +306,24 @@ def build():
             raise SystemExit(f"Keine meta-Zeile in {src.name}")
         meta = json.loads(m.group(1))
         body = text[m.end():]
+        body = body.replace("<!--PUBLIKATIONEN:alle-->", pubs_html(bib, "alle"))
+        body = body.replace("<!--PUBLIKATIONEN:auswahl-->", pubs_html(bib, "auswahl"))
         out = head(meta) + header(meta.get("nav", "")) + body + FOOTER
         (ROOT / meta["file"]).write_text(out, encoding="utf-8")
+        written.append(meta["file"])
+        if not meta.get("noindex"):
+            indexable.append(meta["file"])
         print("erzeugt:", meta["file"])
+    urls = "\n".join(f"  <url><loc>{SITE_URL}/{'' if f == 'index.html' else f}</loc></url>" for f in indexable)
+    (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n', encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /_src/\n\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
+    print("erzeugt: sitemap.xml, robots.txt")
+    bad = check_links(written)
+    print(f"{len(bib)} Publikationen eingelesen.")
+    if bad:
+        print("DEFEKTE INTERNE LINKS:\n  " + "\n  ".join(bad))
+        raise SystemExit(1)
+    print("Linkprüfung: keine defekten internen Links.")
 
 
 if __name__ == "__main__":
