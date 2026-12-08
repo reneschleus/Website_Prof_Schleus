@@ -108,7 +108,7 @@ def header(active):
   <div class="wrap">
     <a class="brand" href="index.html">
       <span class="brand__name">Prof. Dr. René R. Schleus</span>
-      <span class="brand__role">Professor · Consultant · Speaker</span>
+      <span class="brand__role">Professor | Consultant | Speaker</span>
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menü</button>
     <nav class="nav" id="nav" aria-label="Hauptnavigation">
@@ -267,7 +267,7 @@ def pubs_html(entries, mode):
         sel = sorted(entries, key=sort_key, reverse=True)[:3]
         rows = []
         for e in sel:
-            pre = f'<em>{html.escape(e["status"])}</em> · ' if e.get("status") else ""
+            pre = f'<em>{html.escape(e["status"])}</em> | ' if e.get("status") else ""
             rows.append(f'            <li><span class="mini__yr">{html.escape(e.get("year", ""))}</span><span>{pre}{html.escape(e.get("title", "").split(":")[0].split(" – ")[0])}</span></li>')
         return '          <ul class="mini-pubs">\n' + "\n".join(rows) + "\n          </ul>"
     if mode == "buch":
