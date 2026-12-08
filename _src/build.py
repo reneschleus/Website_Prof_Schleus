@@ -108,7 +108,7 @@ def header(active):
   <div class="wrap">
     <a class="brand" href="index.html">
       <span class="brand__name">Prof. Dr. René R. Schleus</span>
-      <span class="brand__role">Forschung · Lehre · Keynotes</span>
+      <span class="brand__role">Professor · Consultant · Speaker</span>
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menü</button>
     <nav class="nav" id="nav" aria-label="Hauptnavigation">
