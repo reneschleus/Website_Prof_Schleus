@@ -11,10 +11,17 @@
 %   doi      = {10.xxxx/...}                -> Link „DOI“ (optional)
 %   infourl  = {https://...}                -> Link „Katalogeintrag“ mit Details zur Publikation (optional)
 %   url      = {https://...}                -> Link „Volltext“ (optional, nur frei verfügbare Fassungen)
+%   keywords = {schluessel}          -> erscheint unter „Ausgewählte wissenschaftliche Arbeiten“
+%   keywords = {buchprojekt}         -> erscheint als „Aktuelles Buchprojekt“
+%   shorttitle, subtitle, venue     -> Kurzfassung für diese beiden Bereiche (optional)
 % Der Eintragstyp (@inproceedings, @incollection, @article, @book, @misc) bestimmt die Art-Angabe.
 % Reihenfolge innerhalb eines Jahres = Reihenfolge in dieser Datei.
 
 @book{schleus2027ebm,
+  keywords   = {buchprojekt},
+  shorttitle = {Evidenzbasiertes Management},
+  subtitle   = {Wie Organisationen nachweislich bessere Entscheidungen treffen.},
+  venue      = {Herausgeberband mit Alexander Tirpitz · In Planung für 2027},
   editor  = {Schleus, René R. and Tirpitz, Alexander},
   year    = {2027},
   title   = {Evidenzbasiertes Management – Wie Organisationen nachweislich bessere Entscheidungen treffen},
@@ -22,6 +29,9 @@
 }
 
 @phdthesis{schleus2024diss,
+  keywords   = {schluessel},
+  shorttitle = {Kundenrückgewinnungsmanagement von Professional Service Firms},
+  venue      = {Dissertation · Freie Universität Berlin},
   author  = {Schleus, René R.},
   year    = {2024},
   title   = {Kundenrückgewinnungsmanagement von Professional Service Firms: Einfluss von Rückgewinnungspraktiken und organisationalen Rahmenbedingungen auf den Rückgewinnungserfolg am Beispiel von Rechtsanwalts-, Steuerberatungs- und Wirtschaftsprüfungsgesellschaften},
@@ -29,6 +39,8 @@
 }
 
 @inproceedings{schleus2022emac,
+  keywords   = {schluessel},
+  venue      = {European Marketing Academy Conference · Budapest},
   author  = {Schleus, René R. and Pick, Doreén},
   year    = {2022},
   title   = {Influence of Regain Management Practices and Cultural Framework Conditions on Customer Recovery Success in Professional Service Firms},
@@ -37,6 +49,8 @@
 }
 
 @inproceedings{pick2018gmc,
+  keywords   = {schluessel},
+  venue      = {Global Marketing Conference · Tokio},
   author  = {Pick, Doreén and Schleus, René R.},
   year    = {2018},
   title   = {Regain Management in Professional Service Firms: Status quo and challenges},

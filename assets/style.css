@@ -893,3 +893,28 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 /* Referenzzeile: keine Trennung, Etikett auf schmalen Schirmen eigene Zeile */
 .clients-line p { hyphens: manual; -webkit-hyphens: manual; }
 @media (max-width: 860px) { .clients-line__lbl { display: block; margin-bottom: .4rem; line-height: 1.5; } }
+
+/* Publikationen: Buchprojekt, Schlüsselarbeiten, Verzeichnis */
+.publist--all .pub--key .pub__title::after { content: none; }
+.pubsec { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); gap: var(--gut); align-items: start; }
+.pubsec__body { grid-column: 2 / -1; }
+.pubsec + .pubsec { margin-top: clamp(3rem, 6vw, 4.5rem); }
+.pubsec .sec-head__num { padding-top: .35rem; }
+.pubsec--head { margin-bottom: clamp(2rem, 4vw, 3rem); }
+.pubsec--head .lead { margin: 0; max-width: 62ch; }
+.book { background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--copper); padding: clamp(1.5rem, 3vw, 2.2rem); max-width: 760px; }
+.book__t { margin: 0; font: var(--black) clamp(1.5rem, 2.6vw, 2rem)/1.15 var(--font); color: var(--navy); }
+.book__sub { margin: .4rem 0 0; font: var(--light) clamp(1.15rem, 2vw, 1.4rem)/1.35 var(--font); color: var(--navy); }
+.book__meta { margin: 1.1rem 0 0; font-size: .92rem; color: var(--stone-dk); letter-spacing: .01em; }
+.keyworks { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--navy); max-width: 900px; }
+.keyworks li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1rem; padding: 1.3rem 0; border-bottom: 1px solid var(--line); }
+.kw__yr { font: var(--black) 1.05rem/1.5 var(--font); color: var(--copper); }
+.kw__t { margin: 0; font: var(--medium) 1.12rem/1.45 var(--font); color: var(--ink); }
+.kw__v { margin: .3rem 0 0; font-size: .95rem; color: var(--stone-dk); }
+.kw__l { margin: .45rem 0 0; font-size: .92rem; }
+.kw__l a { color: var(--navy); }
+@media (max-width: 860px) {
+  .pubsec { grid-template-columns: 1fr; gap: 1rem; }
+  .pubsec__body { grid-column: auto; }
+  .keyworks li { grid-template-columns: 1fr; gap: .2rem; }
+}
