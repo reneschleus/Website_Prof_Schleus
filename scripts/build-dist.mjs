@@ -12,7 +12,7 @@ const maintenance = existsSync("WARTUNG") || process.env.WARTUNG === "1";
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT);
 const pages = readdirSync(".").filter((f) => /\.html$/.test(f));
-for (const f of readdirSync(".")) if (/\.(html|xml|txt)$/.test(f)) cpSync(f, `${OUT}/${f}`);
+for (const f of readdirSync(".")) if (/\.(html|xml|txt|php)$/.test(f)) cpSync(f, `${OUT}/${f}`);
 cpSync("assets", `${OUT}/assets`, { recursive: true });
 if (existsSync(".htaccess")) cpSync(".htaccess", `${OUT}/.htaccess`);
 

@@ -1,43 +1,49 @@
 # Website Prof. Dr. René R. Schleus
 
-Statische Website ohne Datenbank und ohne CMS. Für die Veröffentlichung werden die HTML-Dateien und der Ordner `assets/` hochgeladen.
+Statische Website (HTML, CSS, etwas JavaScript) ohne Datenbank und ohne CMS.
+Hostinger veröffentlicht den Hauptordner dieses Repositorys direkt; ein Build-Schritt auf dem Server ist nicht nötig.
 
 ## Seiten
-- `index.html`: Startseite mit Überblick
-- `ueber-mich.html`: Profil und Vita
-- `themen-forschung.html`: Themenfelder, Dissertation, Konferenzen, ausgewählte Publikationen
-- `publikationen.html`: vollständiges, filterbares Publikationsverzeichnis
-- `lehre.html`: Professur und Lehrstationen
-- `vortraege.html`: Vorträge und Keynotes, Bereich für Veranstalter & Presse (Biografien, Pressefotos)
+- `index.html`: Startseite
+- `ueber-mich.html`: Profil, Mission, Meilensteine, Rufe und Berufungen
+- `themen-forschung.html`: Forschungsschwerpunkte, Dissertation, Konferenzen, Kooperationen (Logo-Matrix)
+- `publikationen.html`: Buchprojekt, ausgewählte wissenschaftliche Arbeiten, chronologisches Verzeichnis
+- `lehre.html`: Professur, Lehrstationen, Lehrveranstaltungen, Abschlussarbeiten
+- `vortraege.html`: Keynotes, Bereich für Veranstalter und Presse (Biografien, Pressefotos)
 - `research-sparring.html`: Angebot Research-Sparring
-- `kontakt.html`: Kontaktformular und Kontaktwege (`kontakt.html#vortrag` bzw. `#sparring` wählt das Anliegen vor)
-- `impressum.html`, `datenschutz.html`: Rechtstexte (Entwürfe mit Platzhaltern)
+- `kontakt.html`: Kontaktwege und Kontaktformular (`kontakt.html#vortrag`, `#sparring`, `#presse` wählen das Anliegen vor)
+- `impressum.html`, `datenschutz.html`: Rechtstexte
+- `wartung.html`: Wartungsseite
 
 ## Bearbeiten
 Die Seiten werden aus `_src/pages/` erzeugt. Kopf, Navigation und Fußzeile stehen nur in `_src/build.py`.
-Nach einer Änderung im Ordner der Website ausführen:
+Nach jeder Änderung im Hauptordner ausführen:
 
     python3 _src/build.py
 
 Dabei werden auch `sitemap.xml` und `robots.txt` erzeugt und alle internen Links geprüft.
-Die Domain wird in `_src/build.py` unter `SITE_URL` eingetragen.
 
-**Neue Publikation:** Eintrag in `_src/publikationen.bib` ergänzen (z. B. BibTeX-Export aus Google Scholar oder ORCID),
-dann den Build ausführen. Mit `keywords = {schluessel}` erscheint sie zusätzlich als Auswahl auf der Forschungsseite.
+**Neue Publikation:** Eintrag in `_src/publikationen.bib` ergänzen und den Build ausführen.
+Welche Felder ausgewertet werden, steht am Anfang der Datei
+(`keywords = {schluessel}` → „Ausgewählte wissenschaftliche Arbeiten“, `keywords = {buchprojekt}` → „Aktuelles Buchprojekt“,
+`status = {In Planung}` → nicht im Verzeichnis).
 
-Der Ordner `_src/` muss nicht mit hochgeladen werden.
+Platzhalter für noch fehlende Angaben werden mit `<span class="placeholder">…</span>` markiert und im Browser gestrichelt hervorgehoben.
 
-Platzhalter sind im Browser gestrichelt kupferfarben markiert und im Code mit `placeholder` gekennzeichnet.
-
-## Veröffentlichen über einen Hoster mit GitHub-Anbindung
-Die Website braucht keine Abhängigkeiten. Für Hoster, die eine `package.json` erwarten:
-
-- Build-Befehl: `npm run build`
-- Ausgabe-/Veröffentlichungsordner: `dist`
-- Nur falls der Hoster eine laufende Node.js-App verlangt: Startbefehl `npm start` (Node 18 oder neuer)
+## Kontaktformular
+`kontakt-senden.php` nimmt das Formular entgegen und leitet es per E-Mail an r.schleus@schleus.com weiter
+(Absender: Postfach formular@schleus.com, Antwortadresse: die anfragende Person). Es wird nichts auf dem Server gespeichert.
+Spam-Schutz: verstecktes Fangfeld und Mindest-Ausfüllzeit. Ist das Skript nicht erreichbar, öffnet `assets/site.js`
+ersatzweise das E-Mail-Programm mit vorausgefüllter Nachricht.
 
 ## Wartungsmodus
-Während des Wartungsmodus zeigt die Website auf allen Seiten `wartung.html` (mit Kontaktdaten).
+- **Einschalten:** leere Datei `WARTUNG` im Hauptordner anlegen, `python3 _src/build.py` ausführen, committen und pushen,
+  in hPanel neu veröffentlichen. Alle Seiten zeigen dann `wartung.html`, Suchmaschinen werden ausgesperrt,
+  das Kontaktformular nimmt keine Nachrichten an.
+- **Ausschalten:** Datei `WARTUNG` löschen, Build ausführen, committen, pushen und neu veröffentlichen.
 
-- **Als Node.js-App bei Hostinger:** In den Einstellungen der App die Umgebungsvariable `WARTUNG` mit Wert `1` setzen und die App neu starten. Zum Beenden die Variable löschen und neu starten. Die Seite antwortet dann mit Status 503 („vorübergehend nicht verfügbar“), Suchmaschinen werten sie nicht ab.
-- **Als statische Website:** Eine leere Datei namens `WARTUNG` im Hauptordner des Repositorys anlegen und neu veröffentlichen. Zum Beenden die Datei löschen und neu veröffentlichen.
+## Ausweichlösung für Hoster mit Node.js
+`package.json` und `scripts/` sind nur für Hoster gedacht, die eine Node.js-Anwendung erwarten
+(`npm run build` kopiert die Website nach `dist/`, `npm start` startet einen einfachen Server;
+dort Wartungsmodus über die Umgebungsvariable `WARTUNG=1`). Das Kontaktformular braucht PHP und
+fällt dort automatisch auf das E-Mail-Programm zurück.

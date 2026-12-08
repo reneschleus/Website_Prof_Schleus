@@ -35,24 +35,6 @@
     });
   });
 
-
-  // Publikationen filtern
-  var fbtns = Array.prototype.slice.call(document.querySelectorAll('.pubfilter button'));
-  fbtns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var f = b.getAttribute('data-filter');
-      fbtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      document.querySelectorAll('.pubyear').forEach(function (sec) {
-        var any = false;
-        sec.querySelectorAll('.pub').forEach(function (li) {
-          var show = f === 'alle' || li.getAttribute('data-cat') === f;
-          li.hidden = !show; if (show) any = true;
-        });
-        sec.hidden = !any;
-      });
-    });
-  });
-
   // Biografien kopieren
   document.querySelectorAll('.copy[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {

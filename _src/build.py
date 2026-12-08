@@ -13,7 +13,7 @@ import html, json, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / "_src" / "pages"
 
-# Basisadresse der Website (für Sitemap und kanonische Links) – nach Wahl der Domain anpassen
+# Basisadresse der Website (für Sitemap und kanonische Links)
 SITE_URL = "https://www.schleus.com"
 
 NAV = [
@@ -37,7 +37,7 @@ JSONLD = """  <script type="application/ld+json">
     "url": "%s/",
     "email": "mailto:r.schleus@schleus.com",
     "honorificPrefix": "Prof. Dr.",
-    "jobTitle": "Professor für Management, Business Analytics und Statistik",
+    "jobTitle": "Professor für Allgemeine Betriebswirtschaftslehre mit Schwerpunkt Management, Business Analytics und Statistik",
     "worksFor": [
       { "@type": "CollegeOrUniversity", "name": "Fachhochschule für die Wirtschaft (FHDW) Hannover" },
       { "@type": "Organization", "name": "SMF Schleus Marktforschung GmbH" }
@@ -110,7 +110,7 @@ def header(active):
       <span class="brand__name">Prof. Dr. René R. Schleus</span>
       <span class="brand__role">Professor | Consultant | Speaker</span>
     </a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menü</button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
     <nav class="nav" id="nav" aria-label="Hauptnavigation">
       <ul>
 {chr(10).join(items)}
@@ -164,21 +164,6 @@ FOOTER = f"""
 
 
 # ---------------------------------------------------------------- Publikationen
-TYPES = {
-    "article": ("artikel", "Fachartikel"),
-    "inproceedings": ("konferenz", "Konferenzbeitrag"),
-    "conference": ("konferenz", "Konferenzbeitrag"),
-    "incollection": ("buch", "Buchbeitrag"),
-    "inbook": ("buch", "Buchbeitrag"),
-    "book": ("studie", "Studie"),
-    "phdthesis": ("dissertation", "Dissertation"),
-    "techreport": ("studie", "Studie"),
-    "misc": ("sonstiges", "Fachpublikation"),
-}
-FILTERS = [("alle", "Alle"), ("artikel", "Fachartikel"), ("konferenz", "Konferenzbeiträge"),
-           ("buch", "Bücher &amp; Buchbeiträge"), ("dissertation", "Dissertation"), ("studie", "Studien")]
-
-
 def parse_bib(text):
     entries, i = [], 0
     while True:
@@ -205,22 +190,9 @@ def parse_bib(text):
             else:
                 val = re.match(r"[^,\n]*", body[pos:]).group(0)
             fields.setdefault(fm.group(1).lower(), re.sub(r"[{}]", "", " ".join(val.split())))
-        fields["type_label"] = fields.pop("type", "")
+        fields.pop("type", None)  # BibTeX-Feld „type“ würde sonst den Eintragstyp überschreiben
         entries.append({**fields, "type": etype, "key": key})
         i = k
-
-
-def names(s):
-    out = []
-    for n in [x.strip() for x in s.split(" and ") if x.strip()]:
-        if "," in n:
-            last, first = [x.strip() for x in n.split(",", 1)]
-        else:
-            parts = n.split()
-            last, first = parts[-1], " ".join(parts[:-1])
-        initials = " ".join(p[0] + "." for p in re.split(r"[\s-]+", first) if p and p[0].isalpha())
-        out.append(f"{last}, {initials}".strip(", "))
-    return "; ".join(out)
 
 
 def cite(e):
@@ -239,20 +211,17 @@ def cite(e):
 
 
 def pub_item(e, show_year=True):
-    cat, label = TYPES.get(e["type"], TYPES["misc"])
-    ph = "platzhalter" in e.get("note", "").lower()
-    key = "schluessel" in e.get("keywords", "").lower()
     links = []
     if e.get("doi"):
-        links.append(f'<a href="https://doi.org/{html.escape(e["doi"])}" target="_blank" rel="noopener">DOI</a>')
+        links.append(f'<a href="https://doi.org/{html.escape(e["doi"])}" target="_blank" rel="noopener">DOI ↗</a>')
     if e.get("infourl"):
         lab = "Katalogeintrag (DNB) ↗" if "dnb.de" in e["infourl"] else "Details zur Publikation ↗"
         links.append(f'<a href="{html.escape(e["infourl"])}" target="_blank" rel="noopener">{lab}</a>')
     if e.get("url"):
         lab = "Volltext (PDF) ↗" if e["url"].lower().endswith(".pdf") else "Volltext ↗"
         links.append(f'<a href="{html.escape(e["url"])}" target="_blank" rel="noopener">{lab}</a>')
-    cls = "pub" + (" placeholder" if ph else "") + (" pub--key" if key else "")
-    return (f'        <li class="{cls}" data-cat="{cat}"><span class="yr{'' if show_year else ' yr--rep'}">{html.escape(e.get("year", "")) if show_year else ""}</span>'
+    yr = html.escape(e.get("year", "")) if show_year else ""
+    return (f'        <li class="pub"><span class="yr{"" if show_year else " yr--rep"}">{yr}</span>'
             f'<span class="cite">{cite(e)}'
             + (f'<span class="pub__links">{"".join(links)}</span>' if links else "") + '</span></li>')
 
@@ -290,9 +259,6 @@ def pubs_html(entries, mode):
                 lk = f'<p class="kw__l"><a href="{html.escape(e["url"])}" target="_blank" rel="noopener">{lab}</a></p>'
             rows.append(f'            <li><span class="kw__yr">{html.escape(e.get("year", ""))}</span><div><h3 class="kw__t">{t}</h3>{v}{lk}</div></li>')
         return '          <ol class="keyworks">\n' + "\n".join(rows) + "\n          </ol>"
-    if mode == "auswahl":
-        sel = sorted([e for e in entries if "schluessel" in e.get("keywords", "").lower()], key=sort_key, reverse=True)
-        return '      <ul class="publist">\n' + "\n".join(pub_item(e) for e in sel) + "\n      </ul>"
     # Geplante Werke (Feld status) erscheinen nur im Buchbereich, nicht im Verzeichnis
     items = sorted([e for e in entries if not e.get("status")], key=sort_key, reverse=True)
     out, prev = [], None
@@ -326,7 +292,6 @@ def build():
         meta = json.loads(m.group(1))
         body = text[m.end():]
         body = body.replace("<!--PUBLIKATIONEN:alle-->", pubs_html(bib, "alle"))
-        body = body.replace("<!--PUBLIKATIONEN:auswahl-->", pubs_html(bib, "auswahl"))
         body = body.replace("<!--PUBLIKATIONEN:buch-->", pubs_html(bib, "buch"))
         body = body.replace("<!--PUBLIKATIONEN:schluessel-->", pubs_html(bib, "schluessel"))
         body = body.replace("<!--PUBLIKATIONEN:neueste-->", pubs_html(bib, "neueste"))
