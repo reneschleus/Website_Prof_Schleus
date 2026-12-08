@@ -227,7 +227,12 @@ def cite(e):
     esc = html.escape
     authors = [a.strip() for a in e.get("author", "").split(" and ") if a.strip()]
     who = "; ".join(esc(a) for a in authors)
-    out = f"{who} ({esc(e.get('year', 'o. J.'))}): <span class=\"pub__title\">{esc(e.get('title', ''))}</span>"
+    if not authors and e.get("editor"):
+        who = "; ".join(esc(a.strip()) for a in e["editor"].split(" and ")) + " (Hrsg.)"
+    if e.get("status"):
+        out = f"<em class=\"pub__status\">{esc(e['status'])}:</em> {who}: <span class=\"pub__title\">{esc(e.get('title', ''))}</span>"
+    else:
+        out = f"{who} ({esc(e.get('year', 'o. J.'))}): <span class=\"pub__title\">{esc(e.get('title', ''))}</span>"
     if e.get("details"):
         out += ", " + esc(e["details"])
     return out.rstrip(".") + "."
