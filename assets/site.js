@@ -22,7 +22,8 @@
   }
 
   // Anliegen im Kontaktformular vorauswählen (Links wie kontakt.html#vortrag)
-  var TOPICS = { vortrag: 'Vortrag / Keynote', sparring: 'Research-Sparring', studie: 'Studienprojekt (SMF)', presse: 'Presse / Interview' };
+  var TOPICS = { vortrag: 'Vortrag / Keynote', sparring: 'Research-Sparring', studie: 'Studienprojekt (SMF)', presse: 'Presse / Interview',
+                 forschung: 'Forschung / Kooperation', lehre: 'Lehre / Hochschule', allgemein: 'Allgemeine Anfrage' };
   var topicSel = document.getElementById('f-topic');
   var key = (location.hash || '').slice(1);
   if (topicSel && TOPICS[key]) topicSel.value = TOPICS[key];

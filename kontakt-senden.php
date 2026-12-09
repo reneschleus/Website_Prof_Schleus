@@ -14,7 +14,7 @@ const ABSENDER   = 'formular@schleus.com';
 const ABSENDER_NAME = 'Website schleus.com';
 const ANLIEGEN = [
     'Vortrag / Keynote', 'Research-Sparring', 'Studienprojekt (SMF)', 'Forschung / Kooperation',
-    'Lehre / Hochschule', 'Presse / Interview', 'Sonstiges',
+    'Lehre / Hochschule', 'Presse / Interview', 'Allgemeine Anfrage',
 ];
 
 $json = str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json');
@@ -124,7 +124,7 @@ if ($name === '' || $nachricht === '' || !$einwilligung || !filter_var($email, F
     antwort(false, 'Bitte füllen Sie alle Pflichtfelder aus, geben Sie eine gültige E-Mail-Adresse an und bestätigen Sie die Einwilligung.', 422, $json);
 }
 if (!in_array($anliegen, ANLIEGEN, true)) {
-    $anliegen = 'Sonstiges';
+    $anliegen = 'Allgemeine Anfrage';
 }
 
 $betreff = 'Anfrage über die Website: ' . $anliegen;
