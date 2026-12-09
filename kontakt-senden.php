@@ -152,9 +152,17 @@ $betreffKodiert = '=?UTF-8?B?' . base64_encode($betreff) . '?=';
 // Versand über SMTP mit Anmeldung am Postfach formular@schleus.com (zuverlässig, DKIM-signiert).
 // Die Zugangsdaten stehen NICHT im Repository, sondern in einer Datei eine Ebene oberhalb
 // des Webordners (z. B. domains/schleus.com/kontakt-smtp.php), die nur auf dem Server liegt.
-$smtpDatei = dirname(__DIR__) . '/kontakt-smtp.php';
-if (is_file($smtpDatei)) {
-    $smtp = require $smtpDatei;
+$smtp = null;
+foreach ([dirname(__DIR__) . '/kontakt-smtp.php', __DIR__ . '/kontakt-smtp.php',
+          dirname($_SERVER['DOCUMENT_ROOT'] ?? __DIR__) . '/kontakt-smtp.php'] as $smtpDatei) {
+    if (@is_file($smtpDatei) && is_readable($smtpDatei)) {
+        $cfg = require $smtpDatei;
+        if (is_array($cfg) && !empty($cfg['user']) && !empty($cfg['pass'])) { $smtp = $cfg; break; }
+    }
+}
+// Kennzeichnung des Versandwegs (ohne Inhalte), damit sich die Einrichtung von außen prüfen lässt
+header('X-Kontakt-Versand: ' . ($smtp ? 'smtp' : 'php-mail'));
+if ($smtp) {
     $ok = smtp_senden($smtp, EMPFAENGER, $betreffKodiert, $text, $kopf);
 } else {
     $ok = mail(EMPFAENGER, $betreffKodiert, $text, $kopf, '-f' . ABSENDER);

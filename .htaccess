@@ -1,6 +1,6 @@
 # Interne Projektdateien nicht öffentlich ausliefern
 RedirectMatch 404 ^/(_src|scripts|node_modules|dist)(/|$)
-RedirectMatch 404 ^/(package\.json|README\.md|WARTUNG|\.gitignore|\.htaccess)$
+RedirectMatch 404 ^/(package\.json|README\.md|WARTUNG|\.gitignore|\.htaccess|kontakt-smtp\.php)$
 RedirectMatch 404 /\.git
 
 # HTTPS und www erzwingen
