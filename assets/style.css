@@ -256,8 +256,6 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 /* ---------- Vorträge ---------- */
 
 .talks-foot { margin-top: 3rem; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gut); align-items: center; padding-top: 2.4rem; border-top: 1px solid var(--line); }
-.formats { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; list-style: none; margin: 0; padding: 0; font-size: .95rem; }
-.formats li::before { content: "— "; color: var(--copper); }
 .talks-foot .btn { justify-self: end; }
 
 @media (max-width: 960px) {
@@ -861,3 +859,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 
 /* Kontaktbänder: keine Silbentrennung */
 .cta-band__txt, .cta-band__txt b { hyphens: manual; -webkit-hyphens: manual; }
+
+/* Vorträge: Rahmenbedingungen unter den Keynotes */
+.talk-terms .label { display: block; margin-bottom: .6rem; }
+.talk-terms p { margin: 0; max-width: 62ch; color: var(--ink); }
