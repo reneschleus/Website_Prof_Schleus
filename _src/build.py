@@ -8,10 +8,24 @@ allen Seiten identisch.
 Aufruf (im Ordner der Website):  python3 _src/build.py
 Die erzeugten Dateien liegen danach direkt im Hauptordner und werden so hochgeladen.
 """
-import hashlib, html, json, pathlib, re
+import datetime, hashlib, html, json, pathlib, re, subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / "_src" / "pages"
+
+
+def lastmod(*paths):
+    """Datum der letzten inhaltlichen Änderung laut Versionsgeschichte (für die Sitemap)."""
+    dates = []
+    for p in paths:
+        try:
+            d = subprocess.run(["git", "log", "-1", "--format=%cs", "--", str(p)], cwd=ROOT,
+                               capture_output=True, text=True, timeout=10).stdout.strip()
+        except Exception:
+            d = ""
+        if d:
+            dates.append(d)
+    return max(dates) if dates else datetime.date.today().isoformat()
 
 
 def ver(path):
@@ -314,9 +328,16 @@ def build():
         if not meta.get("noindex"):
             indexable.append(meta["file"])
         print("erzeugt:", meta["file"])
-    urls = "\n".join(f"  <url><loc>{SITE_URL}/{'' if f == 'index.html' else f}</loc></url>" for f in indexable)
+    def src_of(f):
+        extra = [ROOT / "_src" / "publikationen.bib"] if f in ("publikationen.html", "index.html") else []
+        return [PAGES / f] + extra
+    urls = "\n".join(f"  <url><loc>{SITE_URL}/{'' if f == 'index.html' else f}</loc><lastmod>{lastmod(*src_of(f))}</lastmod></url>"
+                     for f in indexable)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n', encoding="utf-8")
-    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /_src/\n\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
+    (ROOT / "robots.txt").write_text(
+        "# Nutzung der Inhalte: Suche und KI-Antworten ja, Training von KI-Modellen nein\n"
+        "User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=no\nAllow: /\nDisallow: /_src/\n\n"
+        f"Sitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
     print("erzeugt: sitemap.xml, robots.txt")
     # Wartungsmodus: Liegt im Hauptordner die Datei WARTUNG, zeigen alle Seiten die Wartungsseite.
     # Das wirkt auch bei Hostern, die keinen Build-Schritt ausführen. Zum Beenden: WARTUNG löschen

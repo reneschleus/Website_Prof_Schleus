@@ -1,4 +1,6 @@
+# Nutzung der Inhalte: Suche und KI-Antworten ja, Training von KI-Modellen nein
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
 Allow: /
 Disallow: /_src/
 
