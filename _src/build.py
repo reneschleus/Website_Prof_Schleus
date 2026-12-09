@@ -8,10 +8,15 @@ allen Seiten identisch.
 Aufruf (im Ordner der Website):  python3 _src/build.py
 Die erzeugten Dateien liegen danach direkt im Hauptordner und werden so hochgeladen.
 """
-import html, json, pathlib, re
+import hashlib, html, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ROOT / "_src" / "pages"
+
+
+def ver(path):
+    """Kurzer Inhalts-Hash als Versionskennung: Nach jeder Änderung laden Browser die Datei neu."""
+    return hashlib.md5((ROOT / path).read_bytes()).hexdigest()[:8]
 
 # Basisadresse der Website (für Sitemap und kanonische Links)
 SITE_URL = "https://www.schleus.com"
@@ -86,7 +91,7 @@ def head(meta):
   <meta name="theme-color" content="#21405a">
   <link rel="preload" href="assets/fonts/roboto-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/roboto-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v={ver('assets/style.css')}">
   <link rel="icon" href="{FAVICON}">
 """
     if meta.get("jsonld"):
@@ -157,7 +162,7 @@ FOOTER = f"""
   </div>
 </footer>
 
-<script src="assets/site.js" defer></script>
+<script src="assets/site.js?v={ver('assets/site.js')}" defer></script>
 </body>
 </html>
 """
