@@ -858,3 +858,6 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .news__li svg { flex: none; color: #0a66c2; }
 .news__li:hover, .news__li:focus-visible { color: var(--copper); }
 .offer h3 em.inl { display: inline; }
+
+/* Kontaktbänder: keine Silbentrennung */
+.cta-band__txt, .cta-band__txt b { hyphens: manual; -webkit-hyphens: manual; }
