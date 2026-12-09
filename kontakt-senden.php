@@ -162,7 +162,7 @@ foreach ($orte as $ort) {
     if (!is_readable($smtpDatei)) { $befund = 'Datei nicht lesbar'; continue; }
     $cfg = require $smtpDatei;
     if (is_array($cfg) && !empty($cfg['user']) && !empty($cfg['pass'])) { $smtp = $cfg; break; }
-    $befund = 'Datei unvollständig';
+    $befund = 'Datei unvollstaendig';
 }
 // Kennzeichnung des Versandwegs (ohne Inhalte), damit sich die Einrichtung von außen prüfen lässt
 header('X-Kontakt-Versand: ' . ($smtp ? 'smtp' : 'php-mail (' . $befund . ')'));
