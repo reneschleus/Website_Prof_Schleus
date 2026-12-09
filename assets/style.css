@@ -868,3 +868,13 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .terms-list li::before { content: "–"; position: absolute; left: 0; color: var(--copper); }
 .terms-list b { font-weight: var(--medium); color: var(--navy); }
 .talk-terms p { color: var(--stone-dk); }
+
+/* Lehre: ausgewählte betreute Abschlussarbeiten */
+.theses__works { margin-top: 2.2rem; }
+.theses__works .label { display: block; margin-bottom: .6rem; }
+.theses__works ul { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--navy); }
+.theses__works li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--line); }
+.theses__yr { font: var(--medium) .9rem/1.5 var(--font); color: var(--copper); white-space: nowrap; }
+.theses__t { color: var(--ink); line-height: 1.55; }
+@media (max-width: 600px) { .theses__works li { grid-template-columns: 1fr; gap: .2rem; } }
+.theses__t { hyphens: manual; -webkit-hyphens: manual; }
