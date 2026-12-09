@@ -153,15 +153,19 @@ $betreffKodiert = '=?UTF-8?B?' . base64_encode($betreff) . '?=';
 // Die Zugangsdaten stehen NICHT im Repository, sondern in einer Datei eine Ebene oberhalb
 // des Webordners (z. B. domains/schleus.com/kontakt-smtp.php), die nur auf dem Server liegt.
 $smtp = null;
-foreach ([dirname(__DIR__) . '/kontakt-smtp.php', __DIR__ . '/kontakt-smtp.php',
-          dirname($_SERVER['DOCUMENT_ROOT'] ?? __DIR__) . '/kontakt-smtp.php'] as $smtpDatei) {
-    if (@is_file($smtpDatei) && is_readable($smtpDatei)) {
-        $cfg = require $smtpDatei;
-        if (is_array($cfg) && !empty($cfg['user']) && !empty($cfg['pass'])) { $smtp = $cfg; break; }
-    }
+$befund = 'Datei nicht gefunden';
+$orte = array_unique([__DIR__, dirname(__DIR__), dirname(__DIR__, 2), dirname(__DIR__, 3),
+                      dirname($_SERVER['DOCUMENT_ROOT'] ?? __DIR__)]);
+foreach ($orte as $ort) {
+    $smtpDatei = $ort . '/kontakt-smtp.php';
+    if (!@is_file($smtpDatei)) continue;
+    if (!is_readable($smtpDatei)) { $befund = 'Datei nicht lesbar'; continue; }
+    $cfg = require $smtpDatei;
+    if (is_array($cfg) && !empty($cfg['user']) && !empty($cfg['pass'])) { $smtp = $cfg; break; }
+    $befund = 'Datei unvollständig';
 }
 // Kennzeichnung des Versandwegs (ohne Inhalte), damit sich die Einrichtung von außen prüfen lässt
-header('X-Kontakt-Versand: ' . ($smtp ? 'smtp' : 'php-mail'));
+header('X-Kontakt-Versand: ' . ($smtp ? 'smtp' : 'php-mail (' . $befund . ')'));
 if ($smtp) {
     $ok = smtp_senden($smtp, EMPFAENGER, $betreffKodiert, $text, $kopf);
 } else {
