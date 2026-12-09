@@ -37,6 +37,15 @@ SMF = "https://www.schleus-mafo.de/"
 JSONLD = """  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Prof. Dr. René R. Schleus",
+    "alternateName": ["René R. Schleus", "schleus.com"],
+    "url": "%s/"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
     "@type": "Person",
     "name": "René R. Schleus",
     "url": "%s/",
@@ -59,12 +68,7 @@ JSONLD = """  <script type="application/ld+json">
     ]
   }
   </script>
-""" % (SITE_URL, LINKEDIN, FHDW, SMF)
-
-FAVICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
-           "%3Crect width='64' height='64' fill='%2321405a'/%3E%3Ctext x='50%25' y='56%25' "
-           "text-anchor='middle' dominant-baseline='middle' font-family='Arial,sans-serif' "
-           "font-size='30' font-weight='900' fill='%23ffffff'%3ERS%3C/text%3E%3C/svg%3E")
+""" % (SITE_URL, SITE_URL, LINKEDIN, FHDW, SMF)
 
 
 def head(meta):
@@ -88,11 +92,15 @@ def head(meta):
   <meta property="og:image" content="{SITE_URL}/assets/img/og.jpg">
   <meta property="og:url" content="{SITE_URL}/{'' if meta['file'] == 'index.html' else meta['file']}">
   <meta property="og:locale" content="de_DE">
+  <meta property="og:site_name" content="Prof. Dr. René R. Schleus">
   <meta name="theme-color" content="#21405a">
   <link rel="preload" href="assets/fonts/roboto-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/roboto-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/style.css?v={ver('assets/style.css')}">
-  <link rel="icon" href="{FAVICON}">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/img/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
 """
     if meta.get("jsonld"):
         out += JSONLD
