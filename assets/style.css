@@ -906,3 +906,5 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .media-list--dense li, .media-years .media-list li { grid-template-columns: 15rem minmax(0, 1fr); padding: .7rem 0; }
 .media__t--plain { font-weight: var(--light); color: var(--ink); }
 @media (max-width: 600px) { .media-years .media-list li { grid-template-columns: 1fr; gap: .15rem; } }
+/* Medienliste: alle Titel einheitlich, Links nur über Farbe und ↗ erkennbar */
+.media-years .media__t { font-weight: var(--light); }
