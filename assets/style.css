@@ -857,3 +857,6 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .news__li { display: inline-flex; align-items: center; gap: .45rem; margin-top: .9rem; font: var(--medium) .9rem/1.3 var(--font); color: var(--navy); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: .15rem; }
 .news__li svg { flex: none; color: #0a66c2; }
 .news__li:hover, .news__li:focus-visible { color: var(--copper); }
+.news__item { display: flex; flex-direction: column; align-items: flex-start; }
+.news__item .news__li { margin-top: auto; }
+.news__item p { margin-bottom: .9rem; }
