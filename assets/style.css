@@ -228,11 +228,11 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .pub { display: grid; grid-template-columns: 4.5rem 1fr auto; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); align-items: baseline; }
 .pub .yr { font: var(--black) 1rem var(--font); color: var(--stone-dk); }
 .pub .cite { font-size: 1.02rem; }
-.pub .type { font: var(--medium) .7rem/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--stone); }
+
 @media (max-width: 860px) {
   .research { grid-template-columns: 1fr; }
   .pub { grid-template-columns: 3.5rem 1fr; }
-  .pub .type { grid-column: 2; }
+  
 }
 
 /* ---------- Lehre ---------- */
@@ -385,23 +385,15 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 
 /* ---------- Publikationen ---------- */
 
-.pubfilter { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2.4rem; }
-.pubfilter button { font: var(--medium) .88rem/1 var(--font); padding: .75rem 1rem; min-height: 44px; border: 1px solid var(--line); background: var(--white); color: var(--ink); cursor: pointer; }
-.pubfilter button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--white); }
-.pubfilter button:hover { border-color: var(--navy); }
-.pubyear { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--gut); border-top: 2px solid var(--navy); padding-top: 1rem; margin-bottom: 2.2rem; }
-.pubyear[hidden] { display: none; }
-
 .publist { list-style: none; margin: 0; padding: 0; }
 .pub { display: grid; grid-template-columns: 4.5rem 1fr auto; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); align-items: baseline; }
-.pubyear .pub { grid-template-columns: 1fr auto; }
-.pubyear .pub .yr { display: none; }
+
 .pub[hidden] { display: none; }
 .pub__title { font-weight: var(--medium); color: var(--ink); }
 
 @media (max-width: 860px) {
-  .pubyear { grid-template-columns: 1fr; gap: .4rem; }
-  .pub, .pubyear .pub { grid-template-columns: 1fr; gap: .4rem; }
+  
+  .pub { grid-template-columns: 1fr; gap: .4rem; }
   .pub .yr { display: none; }
   
 }
@@ -564,7 +556,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 @media (max-width: 860px) { .publist--all .pub { grid-template-columns: 1fr; } .publist--all .yr { display: block; } }
 .diss__sub { font-size: 1rem; font-weight: var(--medium); color: var(--navy); line-height: 1.5; margin: -.3rem 0 1rem; }
 .conf .t { line-height: 1.4; margin-bottom: .25rem; }
-.pub__status { font-style: italic; color: var(--copper); }
+
 .conf__link { display: inline-block; margin-top: .35rem; font: var(--medium) .85rem var(--font); color: var(--navy); }
 .conf .p { display: block; }
 .pub__links { display: flex; gap: 1.2rem; margin-top: .45rem; }
@@ -892,7 +884,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .media__t { color: var(--navy); font-weight: var(--medium); line-height: 1.45; text-decoration: none; hyphens: manual; -webkit-hyphens: manual; }
 .media__t:hover, .media__t:focus-visible { color: var(--copper); text-decoration: underline; }
 .media__ext { color: var(--copper); }
-.media__note { font-size: .9rem; color: var(--stone-dk); line-height: 1.5; }
+
 .media-more { margin: 1.4rem 0 0; }
 @media (max-width: 860px) {
   .media-year { grid-template-columns: 1fr; gap: .6rem; }
@@ -902,8 +894,8 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
   .media-list li { grid-template-columns: 1fr; gap: .4rem; }
   .media__meta { flex-direction: row; flex-wrap: wrap; gap: .5rem; }
 }
-.media__note { hyphens: manual; -webkit-hyphens: manual; }
-.media-list--dense li, .media-years .media-list li { grid-template-columns: 15rem minmax(0, 1fr); padding: .7rem 0; }
+
+.media-years .media-list li { grid-template-columns: 15rem minmax(0, 1fr); padding: .7rem 0; }
 .media__t--plain { font-weight: var(--light); color: var(--ink); }
 @media (max-width: 600px) { .media-years .media-list li { grid-template-columns: 1fr; gap: .15rem; } }
 /* Medienliste: alle Titel einheitlich, Links nur über Farbe und ↗ erkennbar */

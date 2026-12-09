@@ -11,7 +11,8 @@ Hostinger veröffentlicht den Hauptordner dieses Repositorys direkt; ein Build-S
 - `lehre.html`: Professur, Lehrstationen, Lehrveranstaltungen, Abschlussarbeiten
 - `vortraege.html`: Keynotes, Bereich für Veranstalter und Presse (Biografien, Pressefotos)
 - `research-sparring.html`: Angebot Research-Sparring
-- `kontakt.html`: Kontaktwege und Kontaktformular (`kontakt.html#vortrag`, `#sparring`, `#presse` wählen das Anliegen vor)
+- `medien.html`: Medienberichte nach Jahren (nicht im Hauptmenü; verlinkt von Über mich und Kontakt)
+- `kontakt.html`: Kontaktwege und Kontaktformular (`kontakt.html#vortrag`, `#sparring`, `#forschung`, `#lehre`, `#presse`, `#allgemein` wählen das Anliegen vor)
 - `impressum.html`, `datenschutz.html`: Rechtstexte
 - `wartung.html`: Wartungsseite
 
@@ -29,6 +30,11 @@ Welche Felder ausgewertet werden, steht am Anfang der Datei
 `status = {In Planung}` → nicht im Verzeichnis).
 
 Platzhalter für noch fehlende Angaben werden mit `<span class="placeholder">…</span>` markiert und im Browser gestrichelt hervorgehoben.
+
+## Suchmaschinen und KI-Systeme
+- `sitemap.xml` (mit Änderungsdatum je Seite) und `robots.txt` (mit Content-Signal) erzeugt der Build.
+- `llms.txt` fasst die Website für KI-Systeme zusammen; sie beginnt mit einem UTF-8-Kennzeichen (BOM), weil das Hostinger-CDN die Zeichensatz-Angabe entfernt. Neue Seiten dort von Hand ergänzen.
+- Favicon: `favicon.ico` sowie `assets/img/favicon-192.png`, `favicon-512.png`, `apple-touch-icon.png`, `site.webmanifest`.
 
 ## Kontaktformular
 `kontakt-senden.php` nimmt das Formular entgegen und leitet es per E-Mail an r.schleus@schleus.com weiter
