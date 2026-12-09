@@ -27,6 +27,9 @@ ErrorDocument 404 /index.html
 
 # KI-Systeme: Zusammenfassung der Website (llms.txt) als Link-Kopfzeile anbieten
 <IfModule mod_headers.c>
-  Header always set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  Header always set Link "</llms.txt>; rel=describedby"
 </IfModule>
-AddCharset utf-8 .txt
+# Textdateien (llms.txt, robots.txt) mit Zeichensatz UTF-8 ausliefern
+<FilesMatch "\.txt$">
+  ForceType "text/plain; charset=utf-8"
+</FilesMatch>
