@@ -930,3 +930,6 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .voice__q figcaption b { display: block; font-weight: var(--medium); color: var(--white); font-size: 1rem; }
 .voice { padding: clamp(3rem, 6vw, 4.375rem) 0; }
 .voice + .section { padding-top: clamp(3rem, 6vw, 4.6875rem); }
+/* Verzeichnisse: Jahreszahlen nicht fett */
+.publist--all .yr { font-weight: var(--light); }
+.talk-refs .theses__yr { font: var(--light) 1.02rem/1.5 var(--font); color: var(--navy); }
