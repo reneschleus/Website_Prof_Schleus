@@ -108,16 +108,15 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
   backdrop-filter: saturate(1.2);
 }
 .site-head .wrap { display: flex; align-items: center; justify-content: space-between; height: 4.25rem; }
-.brand { text-decoration: none; display: flex; align-items: baseline; gap: .7rem; }
+.brand { text-decoration: none; display: flex; flex-direction: column; align-items: flex-start; gap: .32rem; }
 .brand__name { font: var(--black) 1.08rem/1 var(--font); letter-spacing: -.01em; color: var(--navy); }
-.brand__role { font: var(--light) .8rem/1 var(--font); color: var(--stone-dk); letter-spacing: .03em; }
+.brand__role { font: var(--light) .78rem/1 var(--font); color: var(--stone-dk); letter-spacing: .03em; }
 .nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(.9rem, 1.8vw, 1.7rem); }
 .nav a { font: var(--medium) .88rem/1 var(--font); text-decoration: none; color: var(--stone-dk); padding: .4rem 0; border-bottom: 2px solid transparent; }
 .nav a:hover, .nav a[aria-current] { color: var(--navy); border-bottom-color: var(--copper); }
 .nav__cta { color: var(--copper) !important; }
 .nav-toggle { display: none; background: none; border: 0; color: var(--navy); font: var(--medium) .85rem var(--font); letter-spacing: .1em; text-transform: uppercase; cursor: pointer; padding: .5rem 0; }
 
-@media (max-width: 1240px) { .brand__role { display: none; } }
 @media (max-width: 1060px) {
   .nav-toggle { display: block; }
   .nav { position: absolute; left: 0; right: 0; top: 100%; background: var(--white); border-bottom: 1px solid var(--line); display: none; }
