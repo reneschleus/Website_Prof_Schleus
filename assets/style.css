@@ -919,6 +919,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .hero__hello + h1 { margin-top: 1rem; }
 /* Vorträge: ausgewählte Referenzvorträge (Listenstil wie Abschlussarbeiten) */
 .talk-refs { margin: clamp(2.5rem, 5vw, 3.5rem) 0 clamp(2rem, 4vw, 3rem); }
+.talk-refs .theses__works { margin-top: 0; }
 .talk-refs li { grid-template-columns: 5rem minmax(0, 1fr); }
 .ref__t { display: block; font-weight: var(--medium); color: var(--navy); }
 .ref__m { display: block; margin-top: .2rem; font-size: .88rem; color: var(--stone-dk); }
