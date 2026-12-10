@@ -308,6 +308,12 @@ def check_links(files):
     return bad
 
 
+def baustein(m):
+    """Gemeinsamen HTML-Baustein aus _src/bausteine/ einsetzen (Kommentarzeile am Anfang entfällt)."""
+    text = (ROOT / "_src" / "bausteine" / f"{m.group(1)}.html").read_text(encoding="utf-8")
+    return re.sub(r"\A<!--.*?-->\n", "", text, flags=re.S)
+
+
 def build():
     bib = parse_bib((ROOT / "_src" / "publikationen.bib").read_text(encoding="utf-8"))
     written, indexable = [], []
@@ -322,6 +328,7 @@ def build():
         body = body.replace("<!--PUBLIKATIONEN:buch-->", pubs_html(bib, "buch"))
         body = body.replace("<!--PUBLIKATIONEN:schluessel-->", pubs_html(bib, "schluessel"))
         body = body.replace("<!--PUBLIKATIONEN:neueste-->", pubs_html(bib, "neueste"))
+        body = re.sub(r"<!--BAUSTEIN:([a-z-]+)-->\n?", baustein, body)
         out = head(meta) + header(meta.get("nav", "")) + body + FOOTER
         (ROOT / meta["file"]).write_text(out, encoding="utf-8")
         written.append(meta["file"])

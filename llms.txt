@@ -15,7 +15,7 @@ Die Website ist deutschsprachig. Sie stellt Forschung, Lehre, Publikationen, Vor
 
 - [Vorträge und Keynotes](https://www.schleus.com/vortraege.html): Keynote-Themen zu Mandantenbindung, Kundenrückgewinnung, evidenzbasierten Entscheidungen und Kennzahlen; Biografien und Pressefotos für Veranstalter und Medien
 - [Research-Sparring](https://www.schleus.com/research-sparring.html): wissenschaftlich fundiertes Sparring für Kundenbefragungen, Marktstudien und Thought-Leadership-Vorhaben
-- [Medienberichte](https://www.schleus.com/medien.html): Berichte über Studien, Experteneinschätzungen und Studienpräsentationen in Fach- und Publikumsmedien
+- [Medienberichte](https://www.schleus.com/medien.html): Berichte über Studien, Experteneinschätzungen und Studienpräsentationen in Fach- und Publikumsmedien; Biografien, Pressefotos und Vita für Journalisten
 - [Kontakt](https://www.schleus.com/kontakt.html): Kontaktwege und Kontaktformular für Vortragsanfragen, Research-Sparring, Forschungskooperationen, Lehre und Medienanfragen
 
 ## Optional

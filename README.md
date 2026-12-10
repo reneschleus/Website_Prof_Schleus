@@ -11,7 +11,8 @@ Hostinger veröffentlicht den Hauptordner dieses Repositorys direkt; ein Build-S
 - `lehre.html`: Professur, Lehrstationen, Lehrveranstaltungen, Abschlussarbeiten
 - `vortraege.html`: Keynotes, Bereich für Veranstalter und Presse (Biografien, Pressefotos)
 - `research-sparring.html`: Angebot Research-Sparring
-- `medien.html`: ausgewählte Medienberichte und alle Berichte nach Jahren (Menüpunkt „Medien“ vor „Kontakt“)
+- `medien.html`: ausgewählte Medienberichte, alle Berichte nach Jahren und Pressematerial (Menüpunkt „Medien“ vor „Kontakt“)
+- `_src/bausteine/pressematerial.html`: Biografien, Pressefotos und Vita – gemeinsamer Baustein für `vortraege.html` und `medien.html` (Platzhalter `<!--BAUSTEIN:pressematerial-->`); Änderungen nur hier vornehmen
 - `kontakt.html`: Kontaktwege und Kontaktformular (`kontakt.html#vortrag`, `#sparring`, `#forschung`, `#lehre`, `#presse`, `#allgemein` wählen das Anliegen vor)
 - `impressum.html`, `datenschutz.html`: Rechtstexte
 - `wartung.html`: Wartungsseite
