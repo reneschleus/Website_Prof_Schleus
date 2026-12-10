@@ -611,8 +611,8 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .calls__txt span + span::before { content: " "; }
 .calls__st { white-space: nowrap; hyphens: manual; }
 /* Links direkt im Anschluss an die Quellenangabe */
-.pub__links { display: inline; margin: 0 0 0 .5rem; }
-.pub__links a + a { margin-left: .8rem; }
+.pub__links { display: inline; margin: 0 0 0 .25rem; }
+.pub__links a + a { margin-left: .55rem; }
 .pub__links a { white-space: nowrap; }
 
 /* ---------- Vorträge: Bildband ---------- */

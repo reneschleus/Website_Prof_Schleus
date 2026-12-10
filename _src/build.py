@@ -250,7 +250,7 @@ def pub_item(e, show_year=True):
     yr = html.escape(e.get("year", "")) if show_year else ""
     return (f'        <li class="pub"><span class="yr{"" if show_year else " yr--rep"}">{yr}</span>'
             f'<span class="cite">{cite(e)}'
-            + (f'<span class="pub__links">{"".join(links)}</span>' if links else "") + '</span></li>')
+            + (f' <span class="pub__links">{" ".join(links)}</span>' if links else "") + '</span></li>')
 
 
 def sort_key(e):
