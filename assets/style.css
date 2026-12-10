@@ -933,3 +933,8 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 /* Verzeichnisse: Jahreszahlen nicht fett */
 .publist--all .yr { font-weight: var(--light); }
 .talk-refs .theses__yr { font: var(--light) 1.02rem/1.5 var(--font); color: var(--navy); }
+/* Vorträge: Übergang Vortragsverzeichnis → Rahmenbedingungen */
+.talk-refs { margin-bottom: 0; }
+.talk-refs li:last-child { border-bottom: 0; }
+.talk-refs + .talks-foot { margin-top: 1.95rem; padding-top: 2rem; }
+.talk-terms .label { color: var(--copper); }
