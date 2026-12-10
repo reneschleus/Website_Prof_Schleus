@@ -648,7 +648,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 /* ---------- Startseite (v3) ---------- */
 .clients-line { background: var(--white); border-bottom: 1px solid var(--line); padding: 1.1rem 0; }
 .clients-line p { margin: 0; font-size: .9rem; color: var(--stone-dk); line-height: 1.6; }
-.clients-line__lbl { font: var(--medium) .72rem/1 var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--copper); margin-right: .8rem; }
+.clients-line__lbl { font: var(--medium) .72rem/1 var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--copper); margin-right: .2rem; }
 .asks--compact { margin-bottom: 1.4rem; }
 .asks--compact li { font-size: clamp(1.15rem, 1.6vw, 1.35rem); padding: .4rem 0; }
 .intro__text > p { font-size: 1.125rem; line-height: 1.7; color: var(--ink); }
