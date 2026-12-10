@@ -928,3 +928,5 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .voice__q blockquote p { margin: 0; }
 .voice__q figcaption { margin: 1.3rem 0 0; font-size: .92rem; line-height: 1.5; color: rgba(255, 255, 255, .75); }
 .voice__q figcaption b { display: block; font-weight: var(--medium); color: var(--white); font-size: 1rem; }
+.voice { padding: clamp(3rem, 6vw, 4.375rem) 0; }
+.voice + .section { padding-top: clamp(3rem, 6vw, 4.6875rem); }
