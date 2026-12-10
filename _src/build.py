@@ -42,6 +42,7 @@ NAV = [
     ("lehre", "lehre.html", "Lehre"),
     ("vortraege", "vortraege.html", "Vorträge"),
     ("research-sparring", "research-sparring.html", "Research-Sparring"),
+    ("medien", "medien.html", "Medien"),
 ]
 
 LINKEDIN = "https://www.linkedin.com/in/prof-dr-ren%C3%A9-r-schleus-851a66130"
@@ -168,6 +169,7 @@ FOOTER = f"""
         <li><a href="lehre.html">Lehre</a></li>
         <li><a href="vortraege.html">Vorträge</a></li>
         <li><a href="research-sparring.html">Research-Sparring</a></li>
+        <li><a href="medien.html">Medien</a></li>
         <li><a href="kontakt.html">Kontakt</a></li>
       </ul>
     </div>

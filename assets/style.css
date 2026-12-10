@@ -111,7 +111,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .brand { text-decoration: none; display: flex; align-items: baseline; gap: .7rem; }
 .brand__name { font: var(--black) 1.08rem/1 var(--font); letter-spacing: -.01em; color: var(--navy); }
 .brand__role { font: var(--light) .8rem/1 var(--font); color: var(--stone-dk); letter-spacing: .03em; }
-.nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(1rem, 2vw, 1.9rem); }
+.nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: clamp(.9rem, 1.8vw, 1.7rem); }
 .nav a { font: var(--medium) .88rem/1 var(--font); text-decoration: none; color: var(--stone-dk); padding: .4rem 0; border-bottom: 2px solid transparent; }
 .nav a:hover, .nav a[aria-current] { color: var(--navy); border-bottom-color: var(--copper); }
 .nav__cta { color: var(--copper) !important; }
