@@ -913,3 +913,4 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 @media (max-width: 1060px) { .focus__infra { grid-column: 1 / -1; } }
 .focus__infra-txt b { font-weight: var(--medium); color: var(--navy); }
 .practice__more { display: table; margin-top: .6rem; }
+.course__desc b { font-weight: var(--medium); color: var(--navy); }
