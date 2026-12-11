@@ -975,3 +975,12 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .kn__head .kn__lead { margin-bottom: 1.9rem; }
 .kn__also { display: block; margin-top: .45rem; }
 .kn-grid { row-gap: 1.6rem; }
+/* Research-Sparring: typische Anlässe */
+.spar-occ .spar-flow__head .label, .spar-flow__head .label { color: var(--copper); }
+.spar-occ__body { grid-column: 2 / -1; }
+.spar-occ__h { font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.2; color: var(--navy); margin: 0 0 1rem; }
+.spar-occ__h em { font-weight: var(--light); }
+.spar-occ__list { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.spar-occ__list li { position: relative; padding: .75rem 0 .75rem 1.5rem; border-top: 1px solid var(--line); color: var(--ink); line-height: 1.55; }
+.spar-occ__list li::before { content: "–"; position: absolute; left: 0; color: var(--copper); }
+@media (max-width: 860px) { .spar-occ__body { grid-column: auto; } }
