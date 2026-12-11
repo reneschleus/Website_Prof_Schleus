@@ -954,3 +954,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .topics-more__list li { hyphens: manual; -webkit-hyphens: manual; }
 .topics-more__list li:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); }
 @media (max-width: 860px) { .topics-more__list li:nth-last-child(2) { border-bottom: 0; } }
+/* Keynotes: Nutzen für die Teilnehmenden (Gestaltung wie „Für:“) */
+.kn__gain { margin: auto 0 0; padding-top: 1rem; border-top: 2px solid var(--navy); font-size: .92rem; color: var(--ink); }
+.kn__gain b { color: var(--navy); font-weight: var(--medium); }
+.kn__gain + .kn__for { margin-top: 1rem; border-top: 1px solid var(--line); }
