@@ -958,3 +958,12 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .kn__gain { margin: auto 0 0; padding-top: 1rem; border-top: 2px solid var(--navy); font-size: .92rem; color: var(--ink); }
 .kn__gain b { color: var(--navy); font-weight: var(--medium); }
 .kn__gain + .kn__for { margin-top: 1rem; border-top: 1px solid var(--line); }
+/* Keynotes: Abschnitte innerhalb eines Paares auf gemeinsamen Zeilen (Subgrid) */
+@supports (grid-template-rows: subgrid) {
+  .kn { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+  .kn__gain { margin-top: 0; }
+  .kn__for { margin-top: 0; }
+  .kn__gain + .kn__for { margin-top: 1rem; align-self: start; }
+  .kn__lbl { align-self: end; }
+}
+.kn__head .kn__no, .kn__lbl { display: block; }
