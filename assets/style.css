@@ -993,3 +993,11 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
   .spar { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
   .spar .tags { margin-top: 0; }
 }
+/* Research-Sparring: Perspektivwechsel (blaues Band) */
+.persp .label { display: block; padding-top: .5rem; color: var(--copper-lt); }
+.persp__body { border-left: 3px solid var(--copper-lt); padding-left: clamp(1.2rem, 2.5vw, 2rem); max-width: 62rem; }
+.persp__h { font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.2; color: var(--white); margin: 0 0 1rem; }
+.persp__body p { margin: 0 0 .9rem; font: var(--light) clamp(1.02rem, 1.4vw, 1.15rem)/1.65 var(--font); color: rgba(255, 255, 255, .86); }
+.persp__body p:last-child { margin-bottom: 0; }
+.voice + .section .spar-flow { margin-top: 0; }
+.mission .persp__h { font-weight: var(--black); }
