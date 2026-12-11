@@ -336,8 +336,6 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .steps li::before { content: counter(s); display: block; font: var(--light) 2.4rem/1 var(--font); color: var(--navy); margin-bottom: .6rem; }
 .steps b { display: block; font-size: 1.05rem; margin-bottom: .3rem; color: var(--ink); }
 .steps li > span { color: var(--stone-dk); font-size: .95rem; }
-.spar-for { margin: 0; color: var(--ink); max-width: 62ch; }
-.spar-for b { color: var(--navy); }
 @media (max-width: 1060px) { .spar-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 860px) {
   .spar-flow { grid-template-columns: 1fr; gap: 1.2rem; }
@@ -756,8 +754,6 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .pubsec__body { grid-column: 2 / -1; }
 .pubsec + .pubsec { margin-top: clamp(3rem, 6vw, 4.5rem); }
 .pubsec .sec-head__num { padding-top: .35rem; }
-.pubsec--head { margin-bottom: clamp(2rem, 4vw, 3rem); }
-.pubsec--head .lead { margin: 0; max-width: 62ch; }
 .book { background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--copper); padding: clamp(1.5rem, 3vw, 2.2rem); max-width: 760px; }
 .book__t { margin: 0; font: var(--black) clamp(1.5rem, 2.6vw, 2rem)/1.15 var(--font); color: var(--navy); }
 .book__sub { margin: .4rem 0 0; font: var(--light) clamp(1.15rem, 2vw, 1.4rem)/1.35 var(--font); color: var(--navy); }
@@ -815,7 +811,6 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .section--slim { padding-block: clamp(2.1rem, 4vw, 3rem); }
 .sec-head { margin-bottom: var(--head-gap); }
 .page-head .sec-head { margin-bottom: 0; }
-.pubsec--head { margin-bottom: clamp(1.45rem, 2.9vw, 2.15rem); }
 
 /* Seitenköpfe der Unterseiten und abschließende Kontaktbänder */
 .page-head { padding: clamp(2.7rem, 5.4vw, 4.6rem) 0 clamp(2rem, 3.9vw, 2.75rem); }
@@ -1007,3 +1002,5 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 @media (max-width: 860px) { .spar-terms__body { grid-column: auto; } }
 .voice + .section .spar-flow.spar-terms { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
 .section--pre-voice { padding-bottom: clamp(2.5rem, 5vw, 3.75rem); }
+/* Hervorgehobene Begriffe nicht automatisch trennen */
+b, strong { hyphens: manual; -webkit-hyphens: manual; }
