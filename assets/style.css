@@ -967,3 +967,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
   .kn__lbl { align-self: end; }
 }
 .kn__head .kn__no, .kn__lbl { display: block; }
+/* Keynotes: Nutzen als eigener Abschnitt */
+.kn__gain { font-size: 1rem; }
+.kn__gain .kn__lbl { color: var(--copper); margin-bottom: .6rem; }
+.kn__gain p { margin: 0; color: var(--ink); line-height: 1.65; }
