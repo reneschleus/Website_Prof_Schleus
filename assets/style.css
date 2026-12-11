@@ -1006,3 +1006,4 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .spar-terms__body { grid-column: 2 / -1; }
 @media (max-width: 860px) { .spar-terms__body { grid-column: auto; } }
 .voice + .section .spar-flow.spar-terms { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.section--pre-voice { padding-bottom: clamp(2.5rem, 5vw, 3.75rem); }
