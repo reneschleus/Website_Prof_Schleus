@@ -1001,3 +1001,8 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .persp__body p:last-child { margin-bottom: 0; }
 .voice + .section .spar-flow { margin-top: 0; }
 .mission .persp__h { font-weight: var(--black); }
+/* Research-Sparring: Rahmenbedingungen (Gestaltung wie Vorträge, Raster wie „So läuft es ab“) */
+.spar-flow.spar-terms { border-top: 1px solid var(--line); padding-top: 2rem; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+.spar-terms__body { grid-column: 2 / -1; }
+@media (max-width: 860px) { .spar-terms__body { grid-column: auto; } }
+.voice + .section .spar-flow.spar-terms { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
