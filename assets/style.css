@@ -940,3 +940,17 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .talk-terms .label { color: var(--copper); }
 /* Seitenkopf: direkte Handlungsaufforderung */
 .page-head__cta { margin: 1.8rem 0 0; }
+/* Vorträge: weitere Vortragsthemen */
+.topics-more { margin-top: clamp(3.5rem, 7vw, 5rem); }
+.topics-more__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 4.5fr) minmax(0, 4.5fr); column-gap: var(--gut); }
+.topics-more__list li { grid-column: auto; position: relative; padding: .9rem 0 .9rem 1.5rem; border-top: 1px solid var(--line); font: var(--medium) 1.12rem/1.4 var(--font); color: var(--navy); }
+.topics-more__list li::before { content: "–"; position: absolute; left: 0; top: .9rem; color: var(--copper); }
+.topics-more__list li:nth-child(odd) { grid-column: 2; }
+.topics-more__list li:nth-child(even) { grid-column: 3; }
+@media (max-width: 860px) {
+  .topics-more__list { grid-template-columns: 1fr; }
+  .topics-more__list li:nth-child(n) { grid-column: auto; }
+}
+.topics-more__list li { hyphens: manual; -webkit-hyphens: manual; }
+.topics-more__list li:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); }
+@media (max-width: 860px) { .topics-more__list li:nth-last-child(2) { border-bottom: 0; } }
