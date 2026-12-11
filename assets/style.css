@@ -984,3 +984,4 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .spar-occ__list li { position: relative; padding: .75rem 0 .75rem 1.5rem; border-top: 1px solid var(--line); color: var(--ink); line-height: 1.55; }
 .spar-occ__list li::before { content: "–"; position: absolute; left: 0; color: var(--copper); }
 @media (max-width: 860px) { .spar-occ__body { grid-column: auto; } }
+.spar-flow.spar-occ { margin-top: 0; margin-bottom: var(--sub-gap); }
