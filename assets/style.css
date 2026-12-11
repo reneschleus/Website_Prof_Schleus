@@ -938,3 +938,5 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .talk-refs li:last-child { border-bottom: 0; }
 .talk-refs + .talks-foot { margin-top: 1.95rem; padding-top: 2rem; }
 .talk-terms .label { color: var(--copper); }
+/* Seitenkopf: direkte Handlungsaufforderung */
+.page-head__cta { margin: 1.8rem 0 0; }
