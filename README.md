@@ -61,3 +61,7 @@ ersatzweise das E-Mail-Programm mit vorausgefüllter Nachricht.
 (`npm run build` kopiert die Website nach `dist/`, `npm start` startet einen einfachen Server;
 dort Wartungsmodus über die Umgebungsvariable `WARTUNG=1`). Das Kontaktformular braucht PHP und
 fällt dort automatisch auf das E-Mail-Programm zurück.
+
+## Digitale Visitenkarte
+
+`assets/Schleus_Visitenkarte.vcf` (vCard 3.0, UTF-8, Zeilenenden CRLF, Profilbild eingebettet) wird auf der Kontaktseite zum Download angeboten. Bei geänderten Kontaktdaten diese Datei mit anpassen (Telefon, Adresse, E-Mail stehen auch in Impressum und Kontaktseite). `.htaccess` liefert `.vcf` als `text/vcard; charset=utf-8` aus.

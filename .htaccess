@@ -33,3 +33,7 @@ ErrorDocument 404 /index.html
 <FilesMatch "\.txt$">
   ForceType "text/plain; charset=utf-8"
 </FilesMatch>
+# Digitale Visitenkarte (vCard) mit Zeichensatz UTF-8 ausliefern
+<FilesMatch "\.vcf$">
+  ForceType "text/vcard; charset=utf-8"
+</FilesMatch>
