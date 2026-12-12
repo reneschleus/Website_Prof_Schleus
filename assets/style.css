@@ -1005,4 +1005,4 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 /* Hervorgehobene Begriffe nicht automatisch trennen */
 b, strong { hyphens: manual; -webkit-hyphens: manual; }
 /* Kopfzeile: kupferfarbener Datenpunkt hinter dem Namen (Element aus dem Logo) */
-.brand__name::after { content: ""; display: inline-block; width: 4px; height: 4px; margin-left: 1px; background: var(--copper); vertical-align: baseline; }
+.brand__name::after { content: ""; display: inline-block; width: 4px; height: 4px; margin-left: 2px; background: var(--copper); vertical-align: baseline; }
