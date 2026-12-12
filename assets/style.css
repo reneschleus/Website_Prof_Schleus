@@ -1008,3 +1008,4 @@ b, strong { hyphens: manual; -webkit-hyphens: manual; }
 .brand__name::after { content: ""; display: inline-block; width: 4px; height: 4px; margin-left: 2px; background: var(--copper); vertical-align: baseline; }
 /* Lange Seiten: dezenter Link zurück zum Seitenanfang */
 .to-top { margin: clamp(1.6rem, 3vw, 2.2rem) 0 0; text-align: right; font-size: .9rem; }
+.to-top .textlink { font-weight: var(--light); color: var(--stone-dk); }
