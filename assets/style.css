@@ -1009,3 +1009,12 @@ b, strong { hyphens: manual; -webkit-hyphens: manual; }
 /* Lange Seiten: dezenter Link zurück zum Seitenanfang */
 .to-top { margin: clamp(1.6rem, 3vw, 2.2rem) 0 0; text-align: right; font-size: .9rem; }
 .to-top .textlink { font-weight: var(--light); color: var(--stone-dk); }
+/* Startseite: Stimmen aus der Praxis */
+.voices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gut); }
+.voices__item { margin: 0; border-top: 3px solid var(--copper); padding-top: 1.2rem; display: flex; flex-direction: column; }
+.voices__item blockquote { margin: 0 0 1rem; }
+.voices__item blockquote p { margin: 0; font: var(--light) clamp(1.1rem, 1.5vw, 1.3rem)/1.45 var(--font); color: var(--navy); }
+.voices__item figcaption { margin-top: auto; font-size: .88rem; line-height: 1.45; color: var(--stone-dk); }
+.voices__item figcaption b { display: block; font-weight: var(--medium); color: var(--navy); }
+@media (max-width: 860px) { .voices { grid-template-columns: 1fr; gap: 1.8rem; } }
+.voices__item blockquote p { hyphens: manual; -webkit-hyphens: manual; }
