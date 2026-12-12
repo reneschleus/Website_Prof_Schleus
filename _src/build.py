@@ -129,7 +129,7 @@ def header(active):
         items.append(f'        <li><a href="{href}"{cur}>{label}</a></li>')
     cur = ' aria-current="page"' if active == "kontakt" else ""
     items.append(f'        <li><a class="nav__cta" href="kontakt.html"{cur}>Kontakt</a></li>')
-    return f"""<body>
+    return f"""<body id="top">
 <a class="skip" href="#main">Zum Inhalt springen</a>
 
 <header class="site-head">
