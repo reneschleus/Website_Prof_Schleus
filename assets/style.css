@@ -1019,3 +1019,5 @@ b, strong { hyphens: manual; -webkit-hyphens: manual; }
 @media (max-width: 860px) { .voices { grid-template-columns: 1fr; gap: 1.8rem; } }
 .voices__item blockquote p { hyphens: manual; -webkit-hyphens: manual; }
 .voices-sec { padding-bottom: 0; }
+.voices { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.4rem; }
+@media (max-width: 860px) { .voices { grid-template-columns: 1fr; row-gap: 1.8rem; } }
