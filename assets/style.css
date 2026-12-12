@@ -1018,3 +1018,4 @@ b, strong { hyphens: manual; -webkit-hyphens: manual; }
 .voices__item figcaption b { display: block; font-weight: var(--medium); color: var(--navy); }
 @media (max-width: 860px) { .voices { grid-template-columns: 1fr; gap: 1.8rem; } }
 .voices__item blockquote p { hyphens: manual; -webkit-hyphens: manual; }
+.voices-sec { padding-bottom: 0; }
