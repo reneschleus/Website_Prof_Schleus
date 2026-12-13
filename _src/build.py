@@ -54,7 +54,7 @@ JSONLD = """  <script type="application/ld+json">
     "@context": "https://schema.org",
     "@type": "WebSite",
     "name": "Prof. Dr. René R. Schleus",
-    "alternateName": ["René R. Schleus", "schleus.com"],
+    "alternateName": ["René R. Schleus"],
     "url": "%s/"
   }
   </script>
