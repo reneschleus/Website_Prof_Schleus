@@ -326,7 +326,6 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .spar__no { font: var(--black) 2.6rem/1 var(--font); color: var(--copper); margin-bottom: 1.1rem; }
 .spar h3 { font-size: 1.25rem; color: var(--navy); margin-bottom: .8rem; line-height: 1.2; }
 .spar p { color: var(--stone-dk); font-size: .95rem; margin-bottom: 1.2rem; }
-.spar .tags { margin-top: auto; padding-top: .9rem; border-top: 1px solid var(--line); font: var(--medium) .76rem/1.5 var(--font); color: var(--stone); }
 .spar-flow { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr); gap: var(--gut); margin-top: clamp(3rem, 5vw, 4rem); }
 .spar-flow__head { padding-top: .2rem; }
 .spar-flow .steps { grid-column: 2 / -1; }
@@ -979,12 +978,11 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 @media (max-width: 860px) { .spar-occ__body { grid-column: auto; } }
 .spar-flow.spar-occ { margin-top: 0; margin-bottom: var(--sub-gap); }
 /* Research-Sparring: Nutzen je Anwendungsfeld, Karten an gemeinsamen Zeilen */
-.spar__gain { margin-bottom: 1.2rem; }
+.spar__gain { margin-bottom: 0; }
 .spar__gl { display: block; font: var(--medium) .72rem/1.2 var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--copper); margin-bottom: .45rem; }
 .spar .spar__gain p { margin: 0; color: var(--ink); font-size: .95rem; line-height: 1.55; }
 @supports (grid-template-rows: subgrid) {
-  .spar { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
-  .spar .tags { margin-top: 0; }
+  .spar { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
 }
 /* Research-Sparring: Perspektivwechsel (blaues Band) */
 .persp .label { display: block; padding-top: .5rem; color: var(--copper-lt); }
