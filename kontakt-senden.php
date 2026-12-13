@@ -13,7 +13,7 @@ const EMPFAENGER = 'r.schleus@schleus.com';
 const ABSENDER   = 'formular@schleus.com';
 const ABSENDER_NAME = 'Website schleus.com';
 const ANLIEGEN = [
-    'Vortrag / Keynote', 'Research-Sparring', 'Studienprojekt (SMF)', 'Forschung / Kooperation',
+    'Vortrag / Keynote', 'Research-Sparring', 'Studienprojekt', 'Forschung / Kooperation',
     'Lehre / Hochschule', 'Presse / Interview', 'Allgemeine Anfrage',
 ];
 
