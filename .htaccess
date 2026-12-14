@@ -12,7 +12,7 @@ RedirectMatch 404 /\.git
 </IfModule>
 
 # Eigene Fehlerseite
-ErrorDocument 404 /index.html
+ErrorDocument 404 /404.html
 
 # Zwischenspeicher für Bilder, Schriften, CSS und JS
 <IfModule mod_expires.c>

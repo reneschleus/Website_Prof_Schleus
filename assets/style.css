@@ -1017,3 +1017,7 @@ b, strong { hyphens: manual; -webkit-hyphens: manual; }
 .voices { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.4rem; }
 @media (max-width: 860px) { .voices { grid-template-columns: 1fr; row-gap: 1.8rem; } }
 .voices-sec { padding-bottom: clamp(2.6rem, 5vw, 4.375rem); }
+
+/* Fehlerseite 404 */
+.notfound__txt { max-width: 640px; }
+.notfound__list { list-style: none; padding: 0; margin: 1.4rem 0 2rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .7rem 1.5rem; }

@@ -375,7 +375,7 @@ def check_links(files):
         for href in re.findall(r'(?:href|src)="([^"]+)"', (ROOT / f).read_text(encoding="utf-8")):
             if re.match(r"(https?:|mailto:|tel:|data:|#)", href):
                 continue
-            target = href.split("#")[0].split("?")[0]
+            target = href.split("#")[0].split("?")[0].lstrip("/")
             if target and not (ROOT / target).exists():
                 bad.append(f"{f}: {href}")
     return bad
@@ -403,6 +403,9 @@ def build():
         body = body.replace("<!--PUBLIKATIONEN:neueste-->", pubs_html(bib, "neueste"))
         body = re.sub(r"<!--BAUSTEIN:([a-z-]+)-->\n?", baustein, body)
         out = head(meta, page_jsonld(meta, bib)) + header(meta.get("nav", "")) + body + FOOTER
+        if meta.get("absolute"):
+            # Fehlerseite wird unter beliebigen Adressen ausgeliefert: relative Verweise auf die Wurzel beziehen
+            out = re.sub(r'(href|src)="(?!https?:|mailto:|tel:|#|/)([^"]+)"', r'\1="/\2"', out)
         (ROOT / meta["file"]).write_text(out, encoding="utf-8")
         written.append(meta["file"])
         if not meta.get("noindex"):
