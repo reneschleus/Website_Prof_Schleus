@@ -64,7 +64,7 @@ fällt dort automatisch auf das E-Mail-Programm zurück.
 
 ## Digitale Visitenkarte
 
-`assets/Schleus_Visitenkarte.vcf` (vCard 3.0, UTF-8, Zeilenenden CRLF, Profilbild eingebettet) wird auf der Kontaktseite zum Download angeboten. Bei geänderten Kontaktdaten diese Datei mit anpassen (Telefon, Adresse, E-Mail stehen auch in Impressum und Kontaktseite). `.htaccess` liefert `.vcf` als `text/vcard; charset=utf-8` aus.
+`assets/Schleus_Visitenkarte.vcf` (vCard 3.0, UTF-8, Zeilenenden CRLF, Profilbild eingebettet) wird auf der Kontaktseite zum Download angeboten. Bei geänderten Kontaktdaten diese Datei mit anpassen (Telefon, Adresse, E-Mail stehen auch in Impressum und Kontaktseite). `.htaccess` liefert `.vcf` als `text/vcard` mit UTF-8 aus.
 
 ## Strukturierte Daten (JSON-LD)
 
