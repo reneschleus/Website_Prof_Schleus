@@ -65,3 +65,7 @@ fällt dort automatisch auf das E-Mail-Programm zurück.
 ## Digitale Visitenkarte
 
 `assets/Schleus_Visitenkarte.vcf` (vCard 3.0, UTF-8, Zeilenenden CRLF, Profilbild eingebettet) wird auf der Kontaktseite zum Download angeboten. Bei geänderten Kontaktdaten diese Datei mit anpassen (Telefon, Adresse, E-Mail stehen auch in Impressum und Kontaktseite). `.htaccess` liefert `.vcf` als `text/vcard; charset=utf-8` aus.
+
+## Strukturierte Daten (JSON-LD)
+
+Erzeugt `_src/build.py`: Startseite mit WebSite, Person und Organization (SMF); weitere Seiten über das meta-Feld `"schema"`: `profil` (ProfilePage, Über mich), `vortraege` (Service mit Vortragsthemen aus `"talks"`), `sparring` (Service), `publikationen` (Liste aller veröffentlichten Werke aus `publikationen.bib`, automatisch). `llms.txt` ohne BOM speichern, damit sie mit „# “ beginnt.

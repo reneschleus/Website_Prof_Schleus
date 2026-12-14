@@ -49,44 +49,117 @@ LINKEDIN = "https://www.linkedin.com/in/prof-dr-ren%C3%A9-r-schleus-851a66130"
 FHDW = "https://www.fhdw-hannover.de/fhdw-hannover-prof-dr-rene-r-schleus/"
 SMF = "https://www.schleus-mafo.de/"
 
-JSONLD = """  <script type="application/ld+json">
-  {
+PERSON_ID = SITE_URL + "/#person"
+SMF_ID = SITE_URL + "/#smf"
+
+
+def ld(obj):
+    """JSON-LD-Block für den <head>."""
+    return ('  <script type="application/ld+json">\n'
+            + json.dumps(obj, ensure_ascii=False, indent=2) + "\n  </script>\n")
+
+
+# Startseite: Website, Person und SMF als Organisation
+JSONLD = ld({
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": SITE_URL + "/#website",
     "name": "Prof. Dr. René R. Schleus",
     "alternateName": ["René R. Schleus"],
-    "url": "%s/"
-  }
-  </script>
-  <script type="application/ld+json">
-  {
+    "url": SITE_URL + "/",
+    "publisher": {"@id": PERSON_ID},
+}) + ld({
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": PERSON_ID,
     "name": "René R. Schleus",
-    "url": "%s/",
+    "url": SITE_URL + "/",
     "email": "mailto:r.schleus@schleus.com",
     "honorificPrefix": "Prof. Dr.",
     "jobTitle": "Professor für Allgemeine Betriebswirtschaftslehre mit Schwerpunkt Management, Business Analytics und Statistik",
     "worksFor": [
-      { "@type": "CollegeOrUniversity", "name": "Fachhochschule für die Wirtschaft (FHDW) Hannover" },
-      { "@type": "Organization", "name": "SMF Schleus Marktforschung GmbH" }
+        {"@type": "CollegeOrUniversity", "name": "Fachhochschule für die Wirtschaft (FHDW) Hannover", "url": FHDW},
+        {"@id": SMF_ID},
     ],
     "alumniOf": [
-      { "@type": "CollegeOrUniversity", "name": "Freie Universität Berlin" },
-      { "@type": "CollegeOrUniversity", "name": "Universität Augsburg" }
+        {"@type": "CollegeOrUniversity", "name": "Freie Universität Berlin"},
+        {"@type": "CollegeOrUniversity", "name": "Universität Augsburg"},
     ],
-    "address": { "@type": "PostalAddress", "addressLocality": "Hannover", "addressCountry": "DE" },
-    "sameAs": [
-      "%s",
-      "%s",
-      "%s"
-    ]
-  }
-  </script>
-""" % (SITE_URL, SITE_URL, LINKEDIN, FHDW, SMF)
+    "address": {"@type": "PostalAddress", "addressLocality": "Hannover", "addressCountry": "DE"},
+    "sameAs": [LINKEDIN, FHDW, SMF],
+}) + ld({
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": SMF_ID,
+    "name": "SMF Schleus Marktforschung GmbH",
+    "url": SMF,
+    "foundingDate": "2007",
+    "founder": {"@id": PERSON_ID},
+    "telephone": "+49 511 53420000",
+    "address": {"@type": "PostalAddress", "streetAddress": "Lister Straße 19", "postalCode": "30163",
+                "addressLocality": "Hannover", "addressCountry": "DE"},
+})
+
+PERSON_REF = {"@type": "Person", "@id": PERSON_ID, "name": "René R. Schleus", "honorificPrefix": "Prof. Dr."}
+
+BIB_TYPES = {"article": "ScholarlyArticle", "inproceedings": "ScholarlyArticle", "book": "Book",
+             "incollection": "Chapter", "phdthesis": "Thesis"}
 
 
-def head(meta):
+def person_list(field):
+    out = []
+    for n in [a.strip() for a in field.split(" and ") if a.strip()]:
+        last, _, first = n.partition(",")
+        name = (first.strip() + " " + last.strip()).strip()
+        out.append(PERSON_REF if last.strip() == "Schleus" else {"@type": "Person", "name": name})
+    return out
+
+
+def page_jsonld(meta, bib):
+    """Zusätzliche strukturierte Daten je Seite (meta-Feld „schema“)."""
+    kind = meta.get("schema")
+    url = SITE_URL + "/" + meta["file"]
+    if kind == "profil":
+        return ld({"@context": "https://schema.org", "@type": "ProfilePage", "url": url,
+                   "name": meta["title"], "mainEntity": PERSON_REF})
+    if kind in ("vortraege", "sparring"):
+        svc = {"@context": "https://schema.org", "@type": "Service", "url": url,
+               "name": "Vorträge und Keynotes" if kind == "vortraege" else "Research-Sparring",
+               "description": meta["description"], "provider": PERSON_REF,
+               "areaServed": {"@type": "Country", "name": "Deutschland"}, "availableLanguage": "de"}
+        if kind == "vortraege":
+            svc["serviceType"] = "Keynote, Fachvortrag, Impulsvortrag"
+            svc["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "Vortragsthemen", "itemListElement": [
+                {"@type": "Offer", "itemOffered": {"@type": "Service", "name": t}} for t in meta.get("talks", [])]}
+        else:
+            svc["serviceType"] = "Methodische Beratung zu Studienkonzepten und Untersuchungsergebnissen"
+        return ld(svc)
+    if kind == "publikationen":
+        works = []
+        for e in [e for e in bib if not e.get("status")]:
+            w = {"@type": BIB_TYPES.get(e["type"], "CreativeWork"), "name": e.get("title", "")}
+            if e.get("author"):
+                w["author"] = person_list(e["author"])
+            if e.get("editor"):
+                w["editor"] = person_list(e["editor"])
+            if e.get("year"):
+                w["datePublished"] = e["year"]
+            if e.get("details"):
+                w["description"] = e["details"]
+            links = [x for x in (("https://doi.org/" + e["doi"]) if e.get("doi") else None,
+                                 e.get("url"), e.get("infourl")) if x]
+            if links:
+                w["url"] = links[0]
+            works.append(w)
+        return ld({"@context": "https://schema.org", "@type": "CollectionPage", "url": url,
+                   "name": meta["title"], "about": PERSON_REF,
+                   "mainEntity": {"@type": "ItemList", "numberOfItems": len(works),
+                                  "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": w}
+                                                      for i, w in enumerate(works)]}})
+    return ""
+
+
+def head(meta, extra=""):
     t = html.escape(meta["title"])
     d = html.escape(meta["description"])
     out = f"""<!DOCTYPE html>
@@ -119,7 +192,7 @@ def head(meta):
 """
     if meta.get("jsonld"):
         out += JSONLD
-    return out + "</head>\n"
+    return out + extra + "</head>\n"
 
 
 def header(active):
@@ -329,7 +402,7 @@ def build():
         body = body.replace("<!--PUBLIKATIONEN:schluessel-->", pubs_html(bib, "schluessel"))
         body = body.replace("<!--PUBLIKATIONEN:neueste-->", pubs_html(bib, "neueste"))
         body = re.sub(r"<!--BAUSTEIN:([a-z-]+)-->\n?", baustein, body)
-        out = head(meta) + header(meta.get("nav", "")) + body + FOOTER
+        out = head(meta, page_jsonld(meta, bib)) + header(meta.get("nav", "")) + body + FOOTER
         (ROOT / meta["file"]).write_text(out, encoding="utf-8")
         written.append(meta["file"])
         if not meta.get("noindex"):

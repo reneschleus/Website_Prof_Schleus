@@ -23,38 +23,82 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=91493e42">
   <link rel="manifest" href="site.webmanifest">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "Prof. Dr. René R. Schleus",
-    "alternateName": ["René R. Schleus"],
-    "url": "https://www.schleus.com/"
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://www.schleus.com/#website",
+  "name": "Prof. Dr. René R. Schleus",
+  "alternateName": [
+    "René R. Schleus"
+  ],
+  "url": "https://www.schleus.com/",
+  "publisher": {
+    "@id": "https://www.schleus.com/#person"
   }
+}
   </script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "René R. Schleus",
-    "url": "https://www.schleus.com/",
-    "email": "mailto:r.schleus@schleus.com",
-    "honorificPrefix": "Prof. Dr.",
-    "jobTitle": "Professor für Allgemeine Betriebswirtschaftslehre mit Schwerpunkt Management, Business Analytics und Statistik",
-    "worksFor": [
-      { "@type": "CollegeOrUniversity", "name": "Fachhochschule für die Wirtschaft (FHDW) Hannover" },
-      { "@type": "Organization", "name": "SMF Schleus Marktforschung GmbH" }
-    ],
-    "alumniOf": [
-      { "@type": "CollegeOrUniversity", "name": "Freie Universität Berlin" },
-      { "@type": "CollegeOrUniversity", "name": "Universität Augsburg" }
-    ],
-    "address": { "@type": "PostalAddress", "addressLocality": "Hannover", "addressCountry": "DE" },
-    "sameAs": [
-      "https://www.linkedin.com/in/prof-dr-ren%C3%A9-r-schleus-851a66130",
-      "https://www.fhdw-hannover.de/fhdw-hannover-prof-dr-rene-r-schleus/",
-      "https://www.schleus-mafo.de/"
-    ]
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://www.schleus.com/#person",
+  "name": "René R. Schleus",
+  "url": "https://www.schleus.com/",
+  "email": "mailto:r.schleus@schleus.com",
+  "honorificPrefix": "Prof. Dr.",
+  "jobTitle": "Professor für Allgemeine Betriebswirtschaftslehre mit Schwerpunkt Management, Business Analytics und Statistik",
+  "worksFor": [
+    {
+      "@type": "CollegeOrUniversity",
+      "name": "Fachhochschule für die Wirtschaft (FHDW) Hannover",
+      "url": "https://www.fhdw-hannover.de/fhdw-hannover-prof-dr-rene-r-schleus/"
+    },
+    {
+      "@id": "https://www.schleus.com/#smf"
+    }
+  ],
+  "alumniOf": [
+    {
+      "@type": "CollegeOrUniversity",
+      "name": "Freie Universität Berlin"
+    },
+    {
+      "@type": "CollegeOrUniversity",
+      "name": "Universität Augsburg"
+    }
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Hannover",
+    "addressCountry": "DE"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/in/prof-dr-ren%C3%A9-r-schleus-851a66130",
+    "https://www.fhdw-hannover.de/fhdw-hannover-prof-dr-rene-r-schleus/",
+    "https://www.schleus-mafo.de/"
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://www.schleus.com/#smf",
+  "name": "SMF Schleus Marktforschung GmbH",
+  "url": "https://www.schleus-mafo.de/",
+  "foundingDate": "2007",
+  "founder": {
+    "@id": "https://www.schleus.com/#person"
+  },
+  "telephone": "+49 511 53420000",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Lister Straße 19",
+    "postalCode": "30163",
+    "addressLocality": "Hannover",
+    "addressCountry": "DE"
   }
+}
   </script>
 </head>
 <body id="top">
