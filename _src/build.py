@@ -177,7 +177,10 @@ def head(meta, extra=""):
   <meta property="og:type" content="profile">
   <meta property="og:title" content="{t}">
   <meta property="og:description" content="{d}">
-  <meta property="og:image" content="{SITE_URL}/assets/img/og.jpg">
+  <meta property="og:image" content="{SITE_URL}/assets/img/og.jpg?v={ver('assets/img/og.jpg')}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Prof. Dr. René R. Schleus – Professor, Consultant, Speaker. Research &amp; Marketing für die Rechts-, Steuer- und Finanzbranche">
   <meta property="og:url" content="{SITE_URL}/{'' if meta['file'] == 'index.html' else meta['file']}">
   <meta property="og:locale" content="de_DE">
   <meta property="og:site_name" content="Prof. Dr. René R. Schleus">

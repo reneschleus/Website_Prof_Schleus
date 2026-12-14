@@ -69,3 +69,7 @@ fällt dort automatisch auf das E-Mail-Programm zurück.
 ## Strukturierte Daten (JSON-LD)
 
 Erzeugt `_src/build.py`: Startseite mit WebSite, Person und Organization (SMF); weitere Seiten über das meta-Feld `"schema"`: `profil` (ProfilePage, Über mich), `vortraege` (Service mit Vortragsthemen aus `"talks"`), `sparring` (Service), `publikationen` (Liste aller veröffentlichten Werke aus `publikationen.bib`, automatisch). `llms.txt` ohne BOM speichern, damit sie mit „# “ beginnt.
+
+## Vorschaubild beim Teilen
+
+`assets/img/og.jpg` (1200 × 630) erscheint als Vorschau, wenn Links zur Website geteilt werden. Vorlage: `_src/og-bild.html` (Porträt links, Name und Zeilen rechts auf Navy). Nach Änderungen das Bild neu erzeugen; `build.py` hängt automatisch eine Versionskennung an.
