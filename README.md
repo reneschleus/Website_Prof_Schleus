@@ -5,7 +5,7 @@ Hostinger veröffentlicht den Hauptordner dieses Repositorys direkt; ein Build-S
 
 ## Seiten
 - `index.html`: Startseite
-- `ueber-mich.html`: Profil, Mission, Meilensteine, Rufe und Berufungen, Mitgliedschaften
+- `ueber-mich.html`: Profil, Mission, Marktforschung für die Praxis, Methodische Expertise, akademische Arbeit, Meilensteine, Rufe und Berufungen, Fachliche Mitgliedschaften
 - `themen-forschung.html`: Forschungsschwerpunkte, Dissertation, Konferenzen, Kooperationen (Logo-Matrix)
 - `publikationen.html`: Buchprojekt, ausgewählte wissenschaftliche Arbeiten, chronologisches Verzeichnis
 - `lehre.html`: Professur, Lehrstationen, Lehrveranstaltungen, Abschlussarbeiten
