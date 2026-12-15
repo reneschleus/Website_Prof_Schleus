@@ -1089,3 +1089,7 @@ b, strong { hyphens: manual; -webkit-hyphens: manual; }
 .field.is-err input, .field.is-err textarea { border-bottom-color: #a33a1c; box-shadow: inset 0 -1px 0 #a33a1c; }
 .consent.is-err input { outline: 2px solid #a33a1c; outline-offset: 2px; }
 .form__hint--err-quiet { color: #a33a1c; font-weight: var(--medium); }
+
+/* Über mich: Mitgliedschaften (gleiche Optik wie Rufe und Berufungen, ohne Jahresspalte) */
+.calls--member .calls__list li { grid-template-columns: 1fr; }
+.calls--member { margin-top: 2rem; }
