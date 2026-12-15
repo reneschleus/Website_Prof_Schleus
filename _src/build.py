@@ -86,6 +86,16 @@ JSONLD = ld({
         {"@type": "CollegeOrUniversity", "name": "Universität Augsburg"},
     ],
     "address": {"@type": "PostalAddress", "addressLocality": "Hannover", "addressCountry": "DE"},
+    "memberOf": [
+        {"@type": "Organization", "name": "Berufsverband Deutscher Markt- und Sozialforscher e. V. (BVM)"},
+        {"@type": "Organization", "name": "Arbeitsgemeinschaft für Marketing (AfM)"},
+    ],
+    "knowsAbout": [
+        "Marktforschung", "Empirische Sozialforschung", "Client Listening", "Customer Insights",
+        "Kundenrückgewinnung", "Professional Service Firms", "Finanzmarktforschung", "Befragung institutioneller Investoren",
+        "Business Analytics", "Statistik", "Strukturgleichungsmodelle", "Predictive Analytics", "Uplift-Modellierung",
+        "Evidenzbasiertes Management", "Thought-Leadership-Studien",
+    ],
     "sameAs": [LINKEDIN, FHDW, SMF],
 }) + ld({
     "@context": "https://schema.org",
