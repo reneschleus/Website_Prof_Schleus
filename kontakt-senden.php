@@ -119,11 +119,6 @@ $email     = einzeilig(feld('email', 200));
 $anliegen  = einzeilig(feld('anliegen', 60));
 $nachricht = feld('nachricht', 8000);
 $einwilligung = feld('einwilligung', 10) !== '';
-// Zusatzangaben bei Vortragsanfragen (optional)
-$termin        = einzeilig(feld('termin', 120));
-$ort           = einzeilig(feld('ort', 160));
-$veranstaltung = einzeilig(feld('veranstaltung', 160));
-$teilnehmende  = einzeilig(feld('teilnehmende', 40));
 
 if ($name === '' || $nachricht === '' || !$einwilligung || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     antwort(false, 'Bitte füllen Sie alle Pflichtfelder aus, geben Sie eine gültige E-Mail-Adresse an und bestätigen Sie die Einwilligung.', 422, $json);
@@ -132,21 +127,33 @@ if (!in_array($anliegen, ANLIEGEN, true)) {
     $anliegen = 'Allgemeine Anfrage';
 }
 
-$betreff = 'Anfrage über die Website: ' . $anliegen;
+// Zusatzangaben je nach Anliegen (alle optional): Feldname => Bezeichnung in der E-Mail
+const KONTEXT = [
+    'Vortrag / Keynote'  => ['Veranstaltung', ['termin' => 'Termin', 'ort' => 'Ort / Format', 'veranstaltung' => 'Art', 'teilnehmende' => 'Teilnehmende']],
+    'Research-Sparring'  => ['Vorhaben', ['sp_thema' => 'Worum geht es', 'sp_stand' => 'Stand', 'sp_zeit' => 'Zeitrahmen']],
+    'Presse / Interview' => ['Medienanfrage', ['pr_medium' => 'Medium', 'pr_format' => 'Format', 'pr_frist' => 'Redaktionsschluss']],
+];
+$kontext = '';
+$frist = '';
+if (isset(KONTEXT[$anliegen])) {
+    [$titel, $felder] = KONTEXT[$anliegen];
+    foreach ($felder as $feldname => $bez) {
+        $wert = einzeilig(feld($feldname, 160));
+        if ($wert === '') continue;
+        $kontext .= str_pad($bez . ':', 19) . $wert . "\n";
+        if ($feldname === 'pr_frist') $frist = mb_substr($wert, 0, 40);
+    }
+    if ($kontext !== '') $kontext = $titel . "\n" . $kontext . "\n";
+}
+
+$betreff = 'Anfrage über die Website: ' . $anliegen . ($frist !== '' ? ' – Frist: ' . $frist : '');
 $text = "Neue Anfrage über das Kontaktformular auf www.schleus.com\n\n"
       . "Anliegen:     {$anliegen}\n"
       . "Name:         {$name}\n"
       . ($org !== '' ? "Organisation: {$org}\n" : '')
       . "E-Mail:       {$email}\n"
       . "Eingang:      " . date('d.m.Y, H:i') . " Uhr\n\n"
-      . ($anliegen === 'Vortrag / Keynote' && ($termin . $ort . $veranstaltung . $teilnehmende) !== ''
-          ? "Veranstaltung\n"
-            . ($termin !== '' ? "Termin:       {$termin}\n" : '')
-            . ($ort !== '' ? "Ort / Format: {$ort}\n" : '')
-            . ($veranstaltung !== '' ? "Art:          {$veranstaltung}\n" : '')
-            . ($teilnehmende !== '' ? "Teilnehmende: {$teilnehmende}\n" : '')
-            . "\n"
-          : '')
+      . $kontext
       . "Nachricht:\n" . str_replace("\r\n", "\n", $nachricht) . "\n\n"
       . "—\nDie Einwilligung zur Verarbeitung der Angaben wurde im Formular bestätigt.\n"
       . "Antworten Sie direkt auf diese E-Mail, um {$name} zu erreichen.\n";

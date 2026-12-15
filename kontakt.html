@@ -20,7 +20,7 @@
   <meta name="theme-color" content="#21405a">
   <link rel="preload" href="assets/fonts/roboto-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/roboto-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=dc2d3495">
+  <link rel="stylesheet" href="assets/style.css?v=9cda3ef4">
   <link rel="icon" href="favicon.ico?v=0067cb08" sizes="48x48">
   <link rel="icon" href="assets/img/favicon-192.png?v=3d8aec60" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=91493e42">
@@ -111,7 +111,7 @@
               <option selected>Allgemeine Anfrage</option>
             </select>
           </div>
-          <fieldset class="form__talk" id="f-talk" hidden>
+          <fieldset class="form__ctx" data-for="Vortrag / Keynote" hidden>
             <legend>Angaben zur Veranstaltung <span>(soweit bekannt)</span></legend>
             <div class="field">
               <label for="f-date">Termin</label>
@@ -128,6 +128,54 @@
             <div class="field">
               <label for="f-people">Teilnehmende (ca.)</label>
               <input id="f-people" name="teilnehmende" type="text" inputmode="numeric" placeholder="z. B. 80">
+            </div>
+          </fieldset>
+          <fieldset class="form__ctx" data-for="Research-Sparring" hidden>
+            <legend>Angaben zu Ihrem Vorhaben <span>(soweit bekannt)</span></legend>
+            <div class="field">
+              <label for="f-sp-thema">Worum geht es?</label>
+              <select id="f-sp-thema" name="sp_thema">
+                <option value="">Bitte wählen</option>
+                <option>Studienkonzept prüfen</option>
+                <option>Mandanten- oder Kundenbefragung</option>
+                <option>Thought-Leadership-Konzept</option>
+                <option>Ergebnisse einordnen</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-sp-stand">Stand des Vorhabens</label>
+              <select id="f-sp-stand" name="sp_stand">
+                <option value="">Bitte wählen</option>
+                <option>Idee</option>
+                <option>Konzept liegt vor</option>
+                <option>Befragung in Vorbereitung</option>
+                <option>Ergebnisse liegen vor</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-sp-zeit">Zeitrahmen</label>
+              <input id="f-sp-zeit" name="sp_zeit" type="text" placeholder="z. B. Feldstart im März">
+            </div>
+          </fieldset>
+          <fieldset class="form__ctx" data-for="Presse / Interview" hidden>
+            <legend>Angaben zur Medienanfrage <span>(soweit bekannt)</span></legend>
+            <div class="field">
+              <label for="f-pr-medium">Medium</label>
+              <input id="f-pr-medium" name="pr_medium" type="text" placeholder="z. B. Zeitung oder Podcast">
+            </div>
+            <div class="field">
+              <label for="f-pr-format">Format</label>
+              <select id="f-pr-format" name="pr_format">
+                <option value="">Bitte wählen</option>
+                <option>Print / Online</option>
+                <option>Podcast</option>
+                <option>Radio / TV</option>
+                <option>Hintergrundgespräch</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-pr-frist">Redaktionsschluss</label>
+              <input id="f-pr-frist" name="pr_frist" type="text" placeholder="z. B. 17.12., 12 Uhr">
             </div>
           </fieldset>
           <div class="field field--full">
@@ -181,6 +229,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=fdbf2e4d" defer></script>
+<script src="assets/site.js?v=450ad231" defer></script>
 </body>
 </html>

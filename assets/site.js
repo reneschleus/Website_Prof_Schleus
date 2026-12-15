@@ -29,8 +29,11 @@
   if (topicSel && TOPICS[key]) topicSel.value = TOPICS[key];
 
   // Zusatzfelder für Vortragsanfragen nur bei passendem Anliegen zeigen
-  var talk = document.getElementById('f-talk');
-  function syncTalk() { if (talk && topicSel) talk.hidden = topicSel.value !== TOPICS.vortrag; }
+  var ctxSets = document.querySelectorAll('.form__ctx[data-for]');
+  function syncTalk() {
+    if (!topicSel) return;
+    Array.prototype.forEach.call(ctxSets, function (fs) { fs.hidden = fs.getAttribute('data-for') !== topicSel.value; });
+  }
   if (topicSel) topicSel.addEventListener('change', syncTalk);
   syncTalk();
 
@@ -67,10 +70,17 @@
     if (art === 'ok' || art === 'err') status.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
   function mailtoFallback() {
-    var subject = 'Anfrage über die Website: ' + form.anliegen.value;
-    var ev = [['Termin', 'termin'], ['Ort / Format', 'ort'], ['Art', 'veranstaltung'], ['Teilnehmende', 'teilnehmende']]
-      .filter(function (f) { return !talk.hidden && form[f[1]] && form[f[1]].value; })
-      .map(function (f) { return f[0] + ': ' + form[f[1]].value; }).join('\n');
+    var frist = form.pr_frist && !form.pr_frist.closest('fieldset').hidden ? form.pr_frist.value : '';
+    var subject = 'Anfrage über die Website: ' + form.anliegen.value + (frist ? ' – Frist: ' + frist : '');
+    var ev = [];
+    Array.prototype.forEach.call(ctxSets, function (fs) {
+      if (fs.hidden) return;
+      fs.querySelectorAll('input, select').forEach(function (el) {
+        var lab = fs.querySelector('label[for="' + el.id + '"]');
+        if (el.value) ev.push((lab ? lab.textContent : el.name) + ': ' + el.value);
+      });
+    });
+    ev = ev.join('\n');
     var body = (ev ? ev + '\n\n' : '') + form.nachricht.value + '\n\n—\n' + form.name.value +
       (form.organisation.value ? '\n' + form.organisation.value : '') + '\n' + form.email.value;
     window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
