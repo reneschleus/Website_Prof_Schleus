@@ -20,7 +20,7 @@
   <meta name="theme-color" content="#21405a">
   <link rel="preload" href="assets/fonts/roboto-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/roboto-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=9cda3ef4">
+  <link rel="stylesheet" href="assets/style.css?v=b22d8aaa">
   <link rel="icon" href="favicon.ico?v=0067cb08" sizes="48x48">
   <link rel="icon" href="assets/img/favicon-192.png?v=3d8aec60" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=91493e42">
@@ -89,7 +89,8 @@
           <input type="hidden" name="t" value="">
           <div class="field">
             <label for="f-name">Name *</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name">
+            <p class="field__err" id="err-name" hidden></p>
           </div>
           <div class="field">
             <label for="f-org">Organisation</label>
@@ -97,7 +98,8 @@
           </div>
           <div class="field">
             <label for="f-mail">E-Mail *</label>
-            <input id="f-mail" name="email" type="email" autocomplete="email" required>
+            <input id="f-mail" name="email" type="email" autocomplete="email" required aria-describedby="err-mail">
+            <p class="field__err" id="err-mail" hidden></p>
           </div>
           <div class="field">
             <label for="f-topic">Anliegen</label>
@@ -181,13 +183,15 @@
           </fieldset>
           <div class="field field--full">
             <label for="f-msg">Nachricht *</label>
-            <textarea id="f-msg" name="nachricht" required placeholder=""></textarea>
+            <textarea id="f-msg" name="nachricht" required placeholder="" aria-describedby="err-msg"></textarea>
+            <p class="field__err" id="err-msg" hidden></p>
           </div>
           <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label class="consent">
-            <input type="checkbox" name="einwilligung" value="ja" required>
+            <input id="f-consent" type="checkbox" name="einwilligung" value="ja" required aria-describedby="err-consent">
             <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. Weitere Informationen in der <a href="datenschutz.html">Datenschutzerklärung</a>. *</span>
           </label>
+          <p class="field__err field__err--consent" id="err-consent" hidden></p>
           <div class="form__foot">
             <button class="btn btn--solid" type="submit">Nachricht senden <span class="arr" aria-hidden="true">→</span></button>
             <p class="form__hint" id="form-status" role="status">* Pflichtfelder</p>
@@ -230,6 +234,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=450ad231" defer></script>
+<script src="assets/site.js?v=9018b89d" defer></script>
 </body>
 </html>

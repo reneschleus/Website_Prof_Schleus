@@ -93,11 +93,45 @@
     if (st === 'gesendet') say('Vielen Dank für Ihre Nachricht. Ich melde mich innerhalb von zwei Werktagen persönlich bei Ihnen.', 'ok');
     if (st === 'fehler') say('Ihre Nachricht konnte nicht gesendet werden. Bitte prüfen Sie Ihre Angaben oder schreiben Sie direkt an ' + TO + '.', 'err');
 
+    // Fehlermeldungen direkt am Feld (statt Sammelmeldung und Browser-Sprechblasen)
+    var CHECKS = [
+      ['f-name', 'err-name', function (el) { return el.value.trim() ? '' : 'Bitte geben Sie Ihren Namen an.'; }],
+      ['f-mail', 'err-mail', function (el) {
+        if (!el.value.trim()) return 'Bitte geben Sie Ihre E-Mail-Adresse an.';
+        return el.validity.valid && /@[^@\s]+\.[^@\s]+$/.test(el.value.trim()) ? '' : 'Bitte prüfen Sie die E-Mail-Adresse (z.\u00a0B. name@firma.de).';
+      }],
+      ['f-msg', 'err-msg', function (el) { return el.value.trim() ? '' : 'Bitte schreiben Sie kurz, worum es geht.'; }],
+      ['f-consent', 'err-consent', function (el) { return el.checked ? '' : 'Bitte bestätigen Sie die Einwilligung, damit ich Ihre Anfrage bearbeiten kann.'; }]
+    ];
+    function check(c) {
+      var el = document.getElementById(c[0]), box = document.getElementById(c[1]);
+      if (!el || !box) return true;
+      var msg = c[2](el);
+      box.textContent = msg;
+      box.hidden = !msg;
+      if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+      (el.closest('.field') || el.closest('.consent')).classList.toggle('is-err', !!msg);
+      return !msg;
+    }
+    CHECKS.forEach(function (c) {
+      var el = document.getElementById(c[0]);
+      if (!el) return;
+      // Geprüft wird beim Absenden; bereits markierte Felder werden beim Korrigieren sofort neu geprüft
+      el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', function () {
+        if (!el.getAttribute('aria-invalid')) return;
+        check(c);
+        if (!form.querySelector('[aria-invalid]')) { status.textContent = '* Pflichtfelder'; status.className = 'form__hint'; }
+      });
+    });
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!form.checkValidity()) {
-        say('Bitte füllen Sie alle Pflichtfelder aus und bestätigen Sie die Einwilligung.', 'err');
-        form.reportValidity();
+      var bad = CHECKS.filter(function (c) { return !check(c); });
+      if (bad.length) {
+        say(bad.length === 1 ? 'Bitte ergänzen Sie die markierte Angabe.' : 'Bitte ergänzen Sie die ' + bad.length + ' markierten Angaben.', 'err-quiet');
+        var first = document.getElementById(bad[0][0]);
+        first.focus();
+        first.scrollIntoView({ behavior: 'smooth', block: 'center' });
         return;
       }
       if (form.website.value) return; // Spam-Falle

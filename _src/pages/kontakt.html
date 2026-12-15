@@ -35,7 +35,8 @@
           <input type="hidden" name="t" value="">
           <div class="field">
             <label for="f-name">Name *</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required>
+            <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name">
+            <p class="field__err" id="err-name" hidden></p>
           </div>
           <div class="field">
             <label for="f-org">Organisation</label>
@@ -43,7 +44,8 @@
           </div>
           <div class="field">
             <label for="f-mail">E-Mail *</label>
-            <input id="f-mail" name="email" type="email" autocomplete="email" required>
+            <input id="f-mail" name="email" type="email" autocomplete="email" required aria-describedby="err-mail">
+            <p class="field__err" id="err-mail" hidden></p>
           </div>
           <div class="field">
             <label for="f-topic">Anliegen</label>
@@ -127,13 +129,15 @@
           </fieldset>
           <div class="field field--full">
             <label for="f-msg">Nachricht *</label>
-            <textarea id="f-msg" name="nachricht" required placeholder=""></textarea>
+            <textarea id="f-msg" name="nachricht" required placeholder="" aria-describedby="err-msg"></textarea>
+            <p class="field__err" id="err-msg" hidden></p>
           </div>
           <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label class="consent">
-            <input type="checkbox" name="einwilligung" value="ja" required>
+            <input id="f-consent" type="checkbox" name="einwilligung" value="ja" required aria-describedby="err-consent">
             <span>Ich bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden. Weitere Informationen in der <a href="datenschutz.html">Datenschutzerklärung</a>. *</span>
           </label>
+          <p class="field__err field__err--consent" id="err-consent" hidden></p>
           <div class="form__foot">
             <button class="btn btn--solid" type="submit">Nachricht senden <span class="arr" aria-hidden="true">→</span></button>
             <p class="form__hint" id="form-status" role="status">* Pflichtfelder</p>
