@@ -1021,3 +1021,43 @@ b, strong { hyphens: manual; -webkit-hyphens: manual; }
 /* Fehlerseite 404 */
 .notfound__txt { max-width: 640px; }
 .notfound__list { list-style: none; padding: 0; margin: 1.4rem 0 2rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .7rem 1.5rem; }
+
+/* ------------------------------------------------------------------ Druckfassung */
+@media print {
+  @page { margin: 15mm 16mm; }
+  html { font-size: 12px; }
+  *, *::before, *::after { background: transparent !important; color: #1f2326 !important; box-shadow: none !important; text-shadow: none !important; }
+  h1, h2, h3, h4, .brand__name, .name, h1 *, h2 *, h3 * { color: #21405a !important; }
+  .label, .kn__no, .kn__lbl, .spar__no, .focus__no, .focus__lbl, .spar__gl, .sec-head__num { color: #9a5a2e !important; }
+  .brand__name::after { background: #9a5a2e !important; }
+
+  /* Bedienelemente ausblenden */
+  .skip, .nav-toggle, .nav, .btn, .copy, .page-head__cta, .hero__actions, .offer__btns, .cta-band__btns,
+  .site-foot__nav, .site-foot__bottom, .to-top, .media-jump, .media-note__links, .form, .talk-gallery { display: none !important; }
+
+  /* Kopf und Fuß */
+  .site-head { position: static !important; border: 0 !important; height: auto !important; }
+  .site-head .wrap { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 4mm; border-bottom: .5pt solid #9a5a2e; }
+  .site-head .wrap::after { content: "www.schleus.com"; font-size: .9rem; }
+  .site-foot { padding: 6mm 0 0 !important; border-top: .5pt solid #9a5a2e; font-size: .9rem; }
+  .site-foot .wrap::after { content: "Prof. Dr. René R. Schleus · Lister Straße 19 · 30163 Hannover · +49 511 534 2000-0 · r.schleus@schleus.com · www.schleus.com"; display: block; margin-top: 3mm; }
+
+  /* Kompaktere Abstände; farbige Bänder als Linien */
+  .section, .page-head, .mission, .voice, .voices-sec, .cta-band, .legal, .hero, .intro, .about { padding-top: 6mm !important; padding-bottom: 6mm !important; min-height: 0 !important; }
+  .mission, .voice { border-left: 2pt solid #9a5a2e; padding-left: 5mm !important; margin: 4mm 0; }
+  .hero__img { min-height: 0 !important; height: 60mm !important; max-width: 90mm; }
+  img { max-height: 70mm; }
+
+  /* Keine Umbrüche mitten im Block */
+  h1, h2, h3, h4, .label, .sec-head { break-after: avoid; page-break-after: avoid; }
+  .kn, .spar, .pub, .media-list li, .voices__item, .focus__item, .course, .news__item, .offer, .talk-refs li,
+  .spar-occ, .persp, .tri__col, figure, blockquote, tr, .sec-head, .mission, .voice { break-inside: avoid; page-break-inside: avoid; }
+  .photos img { max-height: 45mm; width: auto; }
+  p { orphans: 3; widows: 3; }
+
+  /* Ziel externer Links angeben */
+  #main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8rem; word-break: break-all; color: #4a4d4f !important; }
+  .channels a::after, .places a::after { content: none !important; }
+  .site-foot { break-inside: avoid; page-break-inside: avoid; }
+  a { text-decoration: none !important; }
+}
