@@ -1061,3 +1061,13 @@ b, strong { hyphens: manual; -webkit-hyphens: manual; }
   .site-foot { break-inside: avoid; page-break-inside: avoid; }
   a { text-decoration: none !important; }
 }
+
+/* Hinweis unter Anfrage-Buttons (Vorgespräch, Reaktionszeit) */
+.cta-note { margin: .9rem 0 0; font-size: .9rem; line-height: 1.55; color: var(--stone-dk); max-width: 640px; }
+.cta-band .cta-note { margin-top: 1.1rem; }
+/* Zusatzfelder bei Vortragsanfragen */
+.form__talk { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem 1.5rem; margin: 0; padding: 1.2rem 0 0; border: 0; border-top: 1px solid var(--line); min-width: 0; }
+.form__talk[hidden] { display: none; }
+.form__talk legend { float: left; width: 100%; padding: 0; margin: 0 0 .2rem; grid-column: 1 / -1; font: var(--medium) .95rem/1.4 var(--font); color: var(--navy); }
+.form__talk legend span { font-weight: var(--light, 300); color: var(--stone-dk); }
+@media (max-width: 600px) { .form__talk { grid-template-columns: 1fr; } }

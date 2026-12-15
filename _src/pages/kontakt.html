@@ -5,7 +5,7 @@
         <span class="sec-head__num">Kontakt</span>
         <div>
           <h1>Lassen Sie uns <em>sprechen.</em></h1>
-          <p class="lead">Ob Keynote, Research-Sparring, Studienprojekt, Forschungskooperation oder Medienanfrage: Ich freue mich über Ihre Nachricht und melde mich zeitnah persönlich.</p>
+          <p class="lead">Ob Keynote, Research-Sparring, Studienprojekt, Forschungskooperation oder Medienanfrage: Ich freue mich über Ihre Nachricht und melde mich innerhalb von zwei Werktagen persönlich bei Ihnen.</p>
         </div>
       </div>
     </div>
@@ -57,6 +57,25 @@
               <option selected>Allgemeine Anfrage</option>
             </select>
           </div>
+          <fieldset class="form__talk" id="f-talk" hidden>
+            <legend>Angaben zur Veranstaltung <span>(soweit bekannt)</span></legend>
+            <div class="field">
+              <label for="f-date">Termin</label>
+              <input id="f-date" name="termin" type="text" placeholder="z. B. März 2027">
+            </div>
+            <div class="field">
+              <label for="f-place">Ort / Format</label>
+              <input id="f-place" name="ort" type="text" placeholder="z. B. Frankfurt oder online">
+            </div>
+            <div class="field">
+              <label for="f-event">Art der Veranstaltung</label>
+              <input id="f-event" name="veranstaltung" type="text" placeholder="z. B. Fachtagung, Inhouse">
+            </div>
+            <div class="field">
+              <label for="f-people">Teilnehmende (ca.)</label>
+              <input id="f-people" name="teilnehmende" type="text" inputmode="numeric" placeholder="z. B. 80">
+            </div>
+          </fieldset>
           <div class="field field--full">
             <label for="f-msg">Nachricht *</label>
             <textarea id="f-msg" name="nachricht" required placeholder=""></textarea>

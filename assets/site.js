@@ -28,11 +28,17 @@
   var key = (location.hash || '').slice(1);
   if (topicSel && TOPICS[key]) topicSel.value = TOPICS[key];
 
+  // Zusatzfelder für Vortragsanfragen nur bei passendem Anliegen zeigen
+  var talk = document.getElementById('f-talk');
+  function syncTalk() { if (talk && topicSel) talk.hidden = topicSel.value !== TOPICS.vortrag; }
+  if (topicSel) topicSel.addEventListener('change', syncTalk);
+  syncTalk();
+
   // "Vortrag anfragen" wählt das passende Anliegen vor
   document.querySelectorAll('[data-topic]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var sel = document.getElementById('f-topic');
-      if (sel) sel.value = btn.getAttribute('data-topic');
+      if (sel) { sel.value = btn.getAttribute('data-topic'); syncTalk(); }
     });
   });
 
@@ -62,7 +68,10 @@
   }
   function mailtoFallback() {
     var subject = 'Anfrage über die Website: ' + form.anliegen.value;
-    var body = form.nachricht.value + '\n\n—\n' + form.name.value +
+    var ev = [['Termin', 'termin'], ['Ort / Format', 'ort'], ['Art', 'veranstaltung'], ['Teilnehmende', 'teilnehmende']]
+      .filter(function (f) { return !talk.hidden && form[f[1]] && form[f[1]].value; })
+      .map(function (f) { return f[0] + ': ' + form[f[1]].value; }).join('\n');
+    var body = (ev ? ev + '\n\n' : '') + form.nachricht.value + '\n\n—\n' + form.name.value +
       (form.organisation.value ? '\n' + form.organisation.value : '') + '\n' + form.email.value;
     window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     say('Der direkte Versand ist gerade nicht möglich. Ihr E-Mail-Programm öffnet sich mit Ihrer Nachricht – bitte senden Sie sie dort ab. Öffnet sich nichts, schreiben Sie direkt an ' + TO + '.', 'info');
@@ -71,7 +80,7 @@
     if (form.t) form.t.value = String(Date.now());
     // Rückmeldung nach Versand ohne JavaScript (Weiterleitung mit ?status=…)
     var st = (location.search.match(/status=(\w+)/) || [])[1];
-    if (st === 'gesendet') say('Vielen Dank für Ihre Nachricht. Ich melde mich zeitnah persönlich bei Ihnen.', 'ok');
+    if (st === 'gesendet') say('Vielen Dank für Ihre Nachricht. Ich melde mich innerhalb von zwei Werktagen persönlich bei Ihnen.', 'ok');
     if (st === 'fehler') say('Ihre Nachricht konnte nicht gesendet werden. Bitte prüfen Sie Ihre Angaben oder schreiben Sie direkt an ' + TO + '.', 'err');
 
     form.addEventListener('submit', function (e) {
@@ -93,7 +102,7 @@
         })
         .then(function (d) {
           say(d.message, d.ok ? 'ok' : 'err');
-          if (d.ok) { form.reset(); if (form.t) form.t.value = String(Date.now()); }
+          if (d.ok) { form.reset(); if (form.t) form.t.value = String(Date.now()); syncTalk(); }
           btn.disabled = false;
         })
         .catch(function () { btn.disabled = false; mailtoFallback(); });
