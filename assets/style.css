@@ -1093,3 +1093,7 @@ b, strong { hyphens: manual; -webkit-hyphens: manual; }
 /* Über mich: Mitgliedschaften (gleiche Optik wie Rufe und Berufungen, ohne Jahresspalte) */
 .calls--member .calls__list li { grid-template-columns: 1fr; }
 .calls--member { margin-top: 2rem; }
+
+/* Startseite: Textlink unter den Hero-Buttons */
+.hero__more { margin: 1.3rem 0 0; font-size: 1rem; }
+@media print { .hero__more { display: none !important; } }
