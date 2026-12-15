@@ -5,17 +5,18 @@ Hostinger veröffentlicht den Hauptordner dieses Repositorys direkt; ein Build-S
 
 ## Seiten
 - `index.html`: Startseite
-- `ueber-mich.html`: Profil, Mission, Meilensteine, Rufe und Berufungen
+- `ueber-mich.html`: Profil, Mission, Meilensteine, Rufe und Berufungen, Mitgliedschaften
 - `themen-forschung.html`: Forschungsschwerpunkte, Dissertation, Konferenzen, Kooperationen (Logo-Matrix)
 - `publikationen.html`: Buchprojekt, ausgewählte wissenschaftliche Arbeiten, chronologisches Verzeichnis
 - `lehre.html`: Professur, Lehrstationen, Lehrveranstaltungen, Abschlussarbeiten
 - `vortraege.html`: Keynotes, Bereich für Veranstalter und Presse (Biografien, Pressefotos)
 - `research-sparring.html`: Angebot Research-Sparring
-- `medien.html`: „Im Fokus der Medien“ (drei Berichte), ausgewählte Medienberichte nach Jahren und Pressematerial (Menüpunkt „Medien“ vor „Kontakt“)
+- `medien.html`: „Im Fokus der Medien“ (drei Berichte), ausgewählte Medienberichte nach Jahren (mit Sprungleiste nach Zeiträumen; neue Zeiträume über die `id` am jeweils jüngsten Jahrgang) und Pressematerial (Menüpunkt „Medien“ vor „Kontakt“)
 - `_src/bausteine/pressematerial.html`: Biografien, Pressefotos und Vita – gemeinsamer Baustein für `vortraege.html` und `medien.html` (Platzhalter `<!--BAUSTEIN:pressematerial-->`); Änderungen nur hier vornehmen
 - `kontakt.html`: Kontaktwege und Kontaktformular (`kontakt.html#vortrag`, `#sparring`, `#forschung`, `#lehre`, `#presse`, `#allgemein` wählen das Anliegen vor)
 - `impressum.html`, `datenschutz.html`: Rechtstexte
 - `wartung.html`: Wartungsseite
+- `404.html`: Fehlerseite für nicht vorhandene Adressen (`.htaccess`: `ErrorDocument 404`); verweist mit wurzelbezogenen Pfaden (`/assets/…`), damit sie unter jeder Adresse gestaltet erscheint (meta `"absolute": true`)
 
 ## Bearbeiten
 Die Seiten werden aus `_src/pages/` erzeugt. Kopf, Navigation und Fußzeile stehen nur in `_src/build.py`.
@@ -34,7 +35,7 @@ Platzhalter für noch fehlende Angaben werden mit `<span class="placeholder">…
 
 ## Suchmaschinen und KI-Systeme
 - `sitemap.xml` (mit Änderungsdatum je Seite) und `robots.txt` (mit Content-Signal) erzeugt der Build.
-- `llms.txt` fasst die Website für KI-Systeme zusammen; sie beginnt mit einem UTF-8-Kennzeichen (BOM), weil das Hostinger-CDN die Zeichensatz-Angabe entfernt. Neue Seiten dort von Hand ergänzen.
+- `llms.txt` fasst die Website für KI-Systeme zusammen (ohne BOM, beginnt mit `# `). Neue Seiten dort von Hand ergänzen.
 - Favicon: `favicon.ico` sowie `assets/img/favicon-192.png`, `favicon-512.png`, `apple-touch-icon.png`, `site.webmanifest`.
 
 ## Kontaktformular
@@ -49,6 +50,15 @@ nicht im Repository, sondern in `kontakt-smtp.php` eine Ebene oberhalb des Webor
 Fehlt diese Datei, nutzt das Skript die einfache PHP-Mailfunktion (bei Hostinger unzuverlässig).
 Spam-Schutz: verstecktes Fangfeld und Mindest-Ausfüllzeit. Ist das Skript nicht erreichbar, öffnet `assets/site.js`
 ersatzweise das E-Mail-Programm mit vorausgefüllter Nachricht.
+Je nach Anliegen blendet das Formular freiwillige Zusatzfelder ein (Vortrag: Termin, Ort, Art, Teilnehmende;
+Research-Sparring: Thema, Stand, Zeitrahmen; Presse: Medium, Format, Redaktionsschluss). Die Felder stehen als
+`<fieldset class="form__ctx" data-for="…">` in `kontakt.html`, ihre Bezeichnungen für die E-Mail in `KONTEXT`
+(`kontakt-senden.php`). Ein Redaktionsschluss erscheint zusätzlich im Betreff. Pflichtfelder prüft `assets/site.js`
+beim Absenden und zeigt die Meldungen direkt am Feld.
+
+## Druckfassung
+`@media print` am Ende von `assets/style.css`: dunkle Schrift auf Weiß, ohne Menü, Buttons und Formular,
+Kontaktzeile am Seitenende, Linkziele externer Links in Klammern.
 
 ## Wartungsmodus
 - **Einschalten:** leere Datei `WARTUNG` im Hauptordner anlegen, `python3 _src/build.py` ausführen, committen und pushen,
