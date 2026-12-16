@@ -1066,3 +1066,15 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 /* Sprachwechsel im Seitenkopf (Über mich ↔ englische Kurzseite) */
 .page-head__lang { margin: 1.2rem 0 0; font-size: .95rem; }
 @media print { .page-head__lang { display: none !important; } }
+
+/* Medien: Themenfilter (zweite Leiste unter „Zeitraum“) */
+.media-span.has-topic { border-bottom: 0; padding-bottom: 0; margin-bottom: .9rem; }
+.media-span button { font: var(--medium) .92rem/1.7 var(--font); padding: .5rem .9rem; border: 1px solid var(--line); background: var(--white); color: var(--navy); cursor: pointer; white-space: nowrap; transition: border-color .15s, color .15s, background .15s; }
+.media-span button:hover, .media-span button:focus-visible { border-color: var(--copper); color: var(--copper); }
+.media-span button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: var(--white); }
+.media-topic__n { font-weight: var(--light, 300); opacity: .8; }
+.media-years li[hidden], .media-year[hidden] { display: none; }
+@media (min-width: 861px) {
+  .media-span { align-items: start; }
+  .media-span .media-span__lbl { padding-top: .95rem; }
+}
