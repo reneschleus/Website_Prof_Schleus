@@ -1101,3 +1101,7 @@ a.media__t:hover, a.media__t:focus-visible { color: var(--copper); text-decorati
 .btn--outline-inv { background: transparent; border-color: rgba(255, 255, 255, .55); color: var(--white); }
 .btn--outline-inv:hover, .btn--outline-inv:focus-visible { border-color: var(--copper-lt); color: var(--copper-lt); }
 @media print { .voice__cta { display: none !important; } }
+
+/* Gezielter Zeilenumbruch nur auf breiten Bildschirmen */
+.br-wide { display: none; }
+@media (min-width: 1200px) { .br-wide { display: inline; } }
