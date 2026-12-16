@@ -422,6 +422,12 @@ def build():
         body = body.replace("<!--PUBLIKATIONEN:neueste-->", pubs_html(bib, "neueste"))
         body = re.sub(r"<!--BAUSTEIN:([a-z-]+)-->\n?", baustein, body)
         out = head(meta, page_jsonld(meta, bib)) + header(meta.get("nav", "")) + body + FOOTER
+        # Namenslisten (Auftraggeber/Veranstalter): Einträge einzeln auszeichnen, Trenner "|" separat
+        def _cl(m):
+            items = m.group(2).split("&nbsp;| ")
+            body = '<span class="cl-sep">&nbsp;| </span>'.join(f'<span class="cl-item">{i}</span>' for i in items)
+            return m.group(1) + body + m.group(3)
+        out = re.sub(r'(<section class="clients-line"[^>]*>\s*<div class="wrap">\s*<p><span class="clients-line__lbl">.*?</span> )(.*?)(</p>)', _cl, out, flags=re.S)
         if meta.get("lang", "de") != "de":
             # Kopf, Sprunglink und Fuß bleiben deutsch: für Bildschirmleser als deutsch auszeichnen
             out = (out.replace('<a class="skip" href="#main">', '<a class="skip" href="#main" lang="de">')

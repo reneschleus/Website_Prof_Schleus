@@ -1083,3 +1083,15 @@ a.media__t:hover, a.media__t:focus-visible { color: var(--copper); text-decorati
 /* Fußbereich: Datenpunkt wie in der Kopfzeile (heller Kupferton auf Navy) */
 .site-foot .name::after { content: ""; display: inline-block; width: 4.5px; height: 4.5px; margin-left: 3.5px; background: var(--copper-lt); vertical-align: baseline; }
 @media print { .site-foot .name::after { background: #9a5a2e !important; } }
+
+/* Smartphone: Fußbereich geordnet, Kennzeilen einzeilig, Namenslisten untereinander */
+@media (max-width: 600px) {
+  .sec-head__num { max-width: none; letter-spacing: .1em; }
+  .sec-head__num::after { flex: 0 1 5rem; }
+  .site-foot ul.site-foot__nav { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem 1.5rem; }
+  .site-foot__bottom { display: block; }
+  .site-foot__bottom ul { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: .6rem 1.6rem; }
+  .site-foot__bottom > span { display: block; margin-top: 1.2rem; }
+  .clients-line .cl-sep { display: none; }
+  .clients-line .cl-item { display: block; }
+}
