@@ -83,3 +83,6 @@ Erzeugt `_src/build.py`: Startseite mit WebSite, Person und Organization (SMF); 
 ## Vorschaubild beim Teilen
 
 `assets/img/og.jpg` (1200 × 630) erscheint als Vorschau, wenn Links zur Website geteilt werden. Vorlage: `_src/og-bild.html` (Porträt links, Name und Zeilen rechts auf Navy). Nach Änderungen das Bild neu erzeugen; `build.py` hängt automatisch eine Versionskennung an.
+
+## Weiterleitungen (.htaccess)
+Neben HTTPS/www: `/apple-touch-icon*.png` und `/favicon.png` liefern die Symbole aus `assets/img/`; `/home` und `/index` leiten auf die Startseite, Kurzadressen ohne `.html` (z. B. `/ueber-mich`) auf die passende Seite. Nicht vorhandene Adressen zeigen `404.html`.

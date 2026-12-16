@@ -9,6 +9,17 @@ RedirectMatch 404 /\.git
   RewriteCond %{HTTPS} off [OR]
   RewriteCond %{HTTP_HOST} ^schleus\.com$ [NC]
   RewriteRule ^ https://www.schleus.com%{REQUEST_URI} [L,R=301]
+
+  # Symbole, die Browser und iPhones automatisch im Hauptverzeichnis suchen
+  RewriteRule ^apple-touch-icon(-[0-9x]+)?(-precomposed)?\.png$ assets/img/apple-touch-icon.png [L]
+  RewriteRule ^favicon\.png$ assets/img/favicon-192.png [L]
+
+  # Häufige Kurzadressen: /home und /index auf die Startseite, /ueber-mich auf /ueber-mich.html usw.
+  RewriteRule ^(home|index)/?$ https://www.schleus.com/ [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^([a-z0-9-]+)/?$ https://www.schleus.com/$1.html [R=301,L]
 </IfModule>
 
 # Eigene Fehlerseite
