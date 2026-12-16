@@ -45,42 +45,6 @@
     });
   });
 
-  // Medienseite: Berichte nach Thema filtern (ohne JavaScript bleibt die vollständige Liste sichtbar)
-  var topicNav = document.querySelector('.media-topic');
-  if (topicNav) {
-    var spanNav = document.querySelector('.media-span:not(.media-topic)');
-    var mtStatus = document.getElementById('mt-status');
-    var yearsBox = document.querySelectorAll('.media-years .media-year');
-    topicNav.hidden = false;
-    if (spanNav) spanNav.classList.add('has-topic');
-    topicNav.querySelectorAll('button[data-t]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var t = b.getAttribute('data-t'), shown = 0;
-        topicNav.querySelectorAll('button[data-t]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-        Array.prototype.forEach.call(yearsBox, function (y) {
-          var vis = 0;
-          y.querySelectorAll('li[data-t]').forEach(function (li) {
-            var on = !t || li.getAttribute('data-t') === t;
-            li.hidden = !on; if (on) vis++;
-          });
-          y.hidden = vis === 0; shown += vis;
-        });
-        if (mtStatus) mtStatus.textContent = shown + (shown === 1 ? ' Bericht' : ' Berichte') + ' angezeigt';
-      });
-    });
-    // Zeitraum-Sprung: ist der Ziel-Jahrgang ausgeblendet, zum nächsten sichtbaren springen
-    if (spanNav) spanNav.querySelectorAll('a[href^="#"]').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        var el = document.querySelector(a.getAttribute('href'));
-        if (!el || !el.hidden) return;
-        e.preventDefault();
-        var list = Array.prototype.slice.call(yearsBox), k = list.indexOf(el);
-        var next = list.slice(k).concat(list.slice(0, k).reverse()).filter(function (y) { return !y.hidden; })[0];
-        if (next) next.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    });
-  }
-
   // Biografien kopieren
   document.querySelectorAll('.copy[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
