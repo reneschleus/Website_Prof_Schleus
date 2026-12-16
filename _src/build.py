@@ -131,7 +131,7 @@ def page_jsonld(meta, bib):
     url = SITE_URL + "/" + meta["file"]
     if kind == "profil":
         return ld({"@context": "https://schema.org", "@type": "ProfilePage", "url": url,
-                   "name": meta["title"], "mainEntity": PERSON_REF})
+                   "name": meta["title"], "inLanguage": meta.get("lang", "de"), "mainEntity": PERSON_REF})
     if kind in ("vortraege", "sparring"):
         svc = {"@context": "https://schema.org", "@type": "Service", "url": url,
                "name": "Vorträge und Keynotes" if kind == "vortraege" else "Research-Sparring",
@@ -173,7 +173,7 @@ def head(meta, extra=""):
     t = html.escape(meta["title"])
     d = html.escape(meta["description"])
     out = f"""<!DOCTYPE html>
-<html lang="de">
+<html lang="{meta.get('lang', 'de')}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -183,6 +183,11 @@ def head(meta, extra=""):
 """
     if meta.get("noindex"):
         out += '  <meta name="robots" content="noindex, follow">\n'
+    # Sprachfassungen (Über mich ↔ englische Kurzseite)
+    for lang, f in meta.get("hreflang", {}).items():
+        out += f'  <link rel="alternate" hreflang="{lang}" href="{SITE_URL}/{f}">\n'
+    if meta.get("hreflang"):
+        out += f'  <link rel="alternate" hreflang="x-default" href="{SITE_URL}/{meta["hreflang"]["de"]}">\n'
     out += f"""  <meta name="author" content="Prof. Dr. René R. Schleus">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="{t}">
@@ -192,7 +197,7 @@ def head(meta, extra=""):
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Prof. Dr. René R. Schleus – Professor, Consultant, Speaker. Research &amp; Marketing für die Rechts-, Steuer- und Finanzbranche">
   <meta property="og:url" content="{SITE_URL}/{'' if meta['file'] == 'index.html' else meta['file']}">
-  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale" content="{'en_GB' if meta.get('lang') == 'en' else 'de_DE'}">
   <meta property="og:site_name" content="Prof. Dr. René R. Schleus">
   <meta name="theme-color" content="#21405a">
   <link rel="preload" href="assets/fonts/roboto-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -264,6 +269,7 @@ FOOTER = f"""
         <li><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="{SMF}" target="_blank" rel="noopener">SMF</a></li>
         <li><a href="{FHDW}" target="_blank" rel="noopener">FHDW</a></li>
+        <li><a href="en.html" lang="en" hreflang="en">English</a></li>
         <li><a href="impressum.html">Impressum</a></li>
         <li><a href="datenschutz.html">Datenschutz</a></li>
       </ul>
@@ -416,6 +422,11 @@ def build():
         body = body.replace("<!--PUBLIKATIONEN:neueste-->", pubs_html(bib, "neueste"))
         body = re.sub(r"<!--BAUSTEIN:([a-z-]+)-->\n?", baustein, body)
         out = head(meta, page_jsonld(meta, bib)) + header(meta.get("nav", "")) + body + FOOTER
+        if meta.get("lang", "de") != "de":
+            # Kopf, Sprunglink und Fuß bleiben deutsch: für Bildschirmleser als deutsch auszeichnen
+            out = (out.replace('<a class="skip" href="#main">', '<a class="skip" href="#main" lang="de">')
+                      .replace('<header class="site-head">', '<header class="site-head" lang="de">')
+                      .replace('<footer class="site-foot">', '<footer class="site-foot" lang="de">'))
         if meta.get("absolute"):
             # Fehlerseite wird unter beliebigen Adressen ausgeliefert: relative Verweise auf die Wurzel beziehen
             out = re.sub(r'(href|src)="(?!https?:|mailto:|tel:|#|/)([^"]+)"', r'\1="/\2"', out)

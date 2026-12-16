@@ -1062,3 +1062,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 /* Research-Sparring: Verweis auf die methodische Expertise (Über mich) */
 .spar-methods { margin: 1.1rem 0 0; font-size: .95rem; }
 @media print { .spar-methods { display: none !important; } }
+
+/* Sprachwechsel im Seitenkopf (Über mich ↔ englische Kurzseite) */
+.page-head__lang { margin: 1.2rem 0 0; font-size: .95rem; }
+@media print { .page-head__lang { display: none !important; } }

@@ -13,6 +13,7 @@ Hostinger veröffentlicht den Hauptordner dieses Repositorys direkt; ein Build-S
 - `research-sparring.html`: Angebot Research-Sparring
 - `medien.html`: „Im Fokus der Medien“ (drei Berichte), ausgewählte Medienberichte nach Jahren (mit Sprungleiste nach Zeiträumen; neue Zeiträume über die `id` am jeweils jüngsten Jahrgang) und Pressematerial (Menüpunkt „Medien“ vor „Kontakt“)
 - `_src/bausteine/pressematerial.html`: Biografien, Pressefotos und Vita – gemeinsamer Baustein für `vortraege.html` und `medien.html` (Platzhalter `<!--BAUSTEIN:pressematerial-->`); Änderungen nur hier vornehmen
+- `en.html`: englische Kurzseite (meta `"lang": "en"`, `"hreflang"`-Paar mit `ueber-mich.html`; Kopf und Fuß bleiben deutsch und sind mit `lang="de"` ausgezeichnet). Bei inhaltlichen Änderungen auf „Über mich“ hier mitpflegen.
 - `kontakt.html`: Kontaktwege und Kontaktformular (`kontakt.html#vortrag`, `#sparring`, `#forschung`, `#lehre`, `#presse`, `#allgemein` wählen das Anliegen vor)
 - `impressum.html`, `datenschutz.html`: Rechtstexte
 - `wartung.html`: Wartungsseite

@@ -7,6 +7,7 @@ Die Website ist deutschsprachig. Sie stellt Forschung, Lehre, Publikationen, Vor
 ## Profil
 
 - [Über mich](https://www.schleus.com/ueber-mich.html): Werdegang, Mission, Marktforschung für die Praxis, methodische Expertise (komplexe Untersuchungsdesigns, anspruchsvolle B2B-Zielgruppen, große Datenbestände, multivariate und prädiktive Analysen), akademische Arbeit, Meilensteine, Rufe und Berufungen, fachliche Mitgliedschaften (BVM, AfM)
+- [About (English)](https://www.schleus.com/en.html): English summary of profile, focus areas, methods and services
 - [Forschung](https://www.schleus.com/themen-forschung.html): Forschungsschwerpunkte, Dissertation an der Freien Universität Berlin (2024), Konferenzbeiträge, Kooperationen
 - [Publikationen](https://www.schleus.com/publikationen.html): Buchprojekt, ausgewählte wissenschaftliche Arbeiten, chronologisches Publikationsverzeichnis seit 2004
 - [Lehre](https://www.schleus.com/lehre.html): Professur an der FHDW Hannover, Lehrstationen, Lehrveranstaltungen, Betreuung von Abschlussarbeiten
