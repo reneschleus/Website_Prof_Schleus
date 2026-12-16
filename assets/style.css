@@ -1081,5 +1081,5 @@ a.media__t:hover, a.media__t:focus-visible { color: var(--copper); text-decorati
 }
 
 /* Fußbereich: Datenpunkt wie in der Kopfzeile (heller Kupferton auf Navy) */
-.site-foot .name::after { content: ""; display: inline-block; width: 5px; height: 5px; margin-left: 2px; background: var(--copper-lt); vertical-align: baseline; }
+.site-foot .name::after { content: ""; display: inline-block; width: 4.5px; height: 4.5px; margin-left: 3.5px; background: var(--copper-lt); vertical-align: baseline; }
 @media print { .site-foot .name::after { background: #9a5a2e !important; } }
