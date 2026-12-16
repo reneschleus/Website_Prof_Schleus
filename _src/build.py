@@ -266,9 +266,9 @@ FOOTER = f"""
     </div>
     <div class="site-foot__bottom">
       <ul>
-        <li><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="{SMF}" target="_blank" rel="noopener">SMF</a></li>
-        <li><a href="{FHDW}" target="_blank" rel="noopener">FHDW</a></li>
+        <li><a href="{LINKEDIN}" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true">&nbsp;↗</span><span class="visually-hidden"> (externer Link)</span></a></li>
+        <li><a href="{SMF}" target="_blank" rel="noopener">SMF<span aria-hidden="true">&nbsp;↗</span><span class="visually-hidden"> (externer Link)</span></a></li>
+        <li><a href="{FHDW}" target="_blank" rel="noopener">FHDW<span aria-hidden="true">&nbsp;↗</span><span class="visually-hidden"> (externer Link)</span></a></li>
         <li><a href="en.html" lang="en" hreflang="en">English</a></li>
         <li><a href="impressum.html">Impressum</a></li>
         <li><a href="datenschutz.html">Datenschutz</a></li>
