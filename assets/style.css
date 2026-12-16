@@ -1095,3 +1095,9 @@ a.media__t:hover, a.media__t:focus-visible { color: var(--copper); text-decorati
   .clients-line .cl-sep { display: none; }
   .clients-line .cl-item { display: block; }
 }
+
+/* Vorträge: Anfrage-Button direkt unter der Veranstalterstimme (zurückhaltend, auf Navy) */
+.voice__cta { margin: 1.8rem 0 0; padding-left: calc(clamp(1.2rem, 2.5vw, 2rem) + 3px); }
+.btn--outline-inv { background: transparent; border-color: rgba(255, 255, 255, .55); color: var(--white); }
+.btn--outline-inv:hover, .btn--outline-inv:focus-visible { border-color: var(--copper-lt); color: var(--copper-lt); }
+@media print { .voice__cta { display: none !important; } }
