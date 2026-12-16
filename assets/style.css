@@ -1070,7 +1070,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 /* Startseite auf dem Smartphone: Porträt flacher, Wegweiser-Buttons vor dem Vorstellungstext */
 @media (max-width: 600px) {
   .hero__img { height: 54vw; }
-  .hero__img img { object-position: 55% 22%; }
+  .hero__img img { object-position: 55% 0%; } /* oberer Bildrand: maximaler Freiraum über dem Kopf */
   .hero__text { padding-top: 1.4rem; }
   .hero__hello + h1 { margin-top: .6rem; }
   .hero__claim { order: 1; font-size: 1.18rem; margin-bottom: 1.3rem; }
