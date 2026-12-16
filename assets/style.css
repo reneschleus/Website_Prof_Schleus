@@ -829,7 +829,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
 .media__meta b { font-weight: var(--medium); }
 .media__body { display: flex; flex-direction: column; gap: .3rem; }
 .media__t { color: var(--navy); font-weight: var(--medium); line-height: 1.45; text-decoration: none; hyphens: manual; -webkit-hyphens: manual; }
-.media__t:hover, .media__t:focus-visible { color: var(--copper); text-decoration: underline; }
+a.media__t:hover, a.media__t:focus-visible { color: var(--copper); text-decoration: underline; }
 .media__ext { color: var(--copper); }
 
 .media-more { margin: 1.4rem 0 0; }
