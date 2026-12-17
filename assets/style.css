@@ -1126,5 +1126,5 @@ h1 .dp-w { white-space: nowrap; }
 .progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none; opacity: 0; transition: opacity .3s; }
 .progress.is-on { opacity: 1; }
 .progress__bar { position: absolute; inset: 0; background: var(--copper); transform-origin: 0 50%; transform: scaleX(0); }
-.progress__dot { position: absolute; top: -2px; left: 0; width: 5px; height: 5px; margin-left: -5px; background: var(--copper); }
+.progress__dot { position: absolute; top: -2px; left: 0; width: 5px; height: 5px; background: var(--copper); }
 @media print { .progress { display: none !important; } }

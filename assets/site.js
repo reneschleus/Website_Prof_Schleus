@@ -62,7 +62,7 @@
       var p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
       prog.classList.toggle('is-on', long && scrollY > 8);
       bar.style.transform = 'scaleX(' + p + ')';
-      dot.style.left = (p * 100) + '%';
+      dot.style.left = 'calc(' + (p * 100) + '% - ' + (5 * p) + 'px)'; // bleibt immer innerhalb des Bildschirms
     };
     var req = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
     addEventListener('scroll', req, { passive: true });
