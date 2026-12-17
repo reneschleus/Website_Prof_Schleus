@@ -87,3 +87,10 @@ Erzeugt `_src/build.py`: Startseite mit WebSite, Person und Organization (SMF); 
 
 ## Weiterleitungen (.htaccess)
 Neben HTTPS/www: `/apple-touch-icon*.png` und `/favicon.png` liefern die Symbole aus `assets/img/`; `/home` und `/index` leiten auf die Startseite, Kurzadressen ohne `.html` (z. B. `/ueber-mich`) auf die passende Seite. Nicht vorhandene Adressen zeigen `404.html`.
+
+## Gestaltungsdetails (automatisch beim Build bzw. per Skript)
+- **Datenpunkt:** Der Schlusspunkt jeder Seitenüberschrift (H1) wird zum kupferfarbenen Quadrat (`.dp`), fest mit dem letzten Wort verbunden (`.dp-w`). Für Bildschirmleser bleibt es ein Punkt. Weitere Stellen: Name in Kopf- und Fußzeile, Lesefortschritt. Bewusst nicht weiter ausbauen.
+- **Textlinks:** Ein Pfeil am Ende eines `.textlink` (→ ↗ ↓ ↑) wird automatisch als `.tl-arr` ausgezeichnet und läuft beim Überfahren mit; der Link wird kupferfarben.
+- **Namenslisten** (`.clients-line`): Einträge werden beim Build als `.cl-item` ausgezeichnet; Desktop mit „|“, Tablet zweispaltig, Smartphone untereinander.
+- **Lesefortschritt:** `assets/site.js` blendet unter der Kopfzeile eine 1-px-Linie mit Datenpunkt ein, nur auf Seiten ab etwa drei Bildschirmhöhen, nicht auf Startseite (`.hero`) und Rechtstexten (`.legal`).
+- **Gezielter Umbruch:** `<br class="br-wide">` wirkt nur ab 1200 px Breite.

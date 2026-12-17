@@ -28,20 +28,20 @@
   var key = (location.hash || '').slice(1);
   if (topicSel && TOPICS[key]) topicSel.value = TOPICS[key];
 
-  // Zusatzfelder für Vortragsanfragen nur bei passendem Anliegen zeigen
+  // Zusatzfelder (Vortrag, Research-Sparring, Presse) nur beim passenden Anliegen zeigen
   var ctxSets = document.querySelectorAll('.form__ctx[data-for]');
-  function syncTalk() {
+  function syncCtx() {
     if (!topicSel) return;
     Array.prototype.forEach.call(ctxSets, function (fs) { fs.hidden = fs.getAttribute('data-for') !== topicSel.value; });
   }
-  if (topicSel) topicSel.addEventListener('change', syncTalk);
-  syncTalk();
+  if (topicSel) topicSel.addEventListener('change', syncCtx);
+  syncCtx();
 
   // "Vortrag anfragen" wählt das passende Anliegen vor
   document.querySelectorAll('[data-topic]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var sel = document.getElementById('f-topic');
-      if (sel) { sel.value = btn.getAttribute('data-topic'); syncTalk(); }
+      if (sel) { sel.value = btn.getAttribute('data-topic'); syncCtx(); }
     });
   });
 
@@ -172,7 +172,7 @@
         })
         .then(function (d) {
           say(d.message, d.ok ? 'ok' : 'err');
-          if (d.ok) { form.reset(); if (form.t) form.t.value = String(Date.now()); syncTalk(); }
+          if (d.ok) { form.reset(); if (form.t) form.t.value = String(Date.now()); syncCtx(); }
           btn.disabled = false;
         })
         .catch(function () { btn.disabled = false; mailtoFallback(); });

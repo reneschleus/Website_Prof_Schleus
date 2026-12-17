@@ -92,7 +92,7 @@ h1 em, h2 em, h3 em { font-style: normal; font-weight: var(--light); }
   text-decoration: none; font-weight: var(--medium); color: var(--navy);
   background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
   padding-bottom: 2px;
-  transition: background-size .25s;
+  transition: background-size .25s, color .2s;
 }
 .textlink:hover { background-size: 0 1px; background-position: 100% 100%; }
 
@@ -1112,7 +1112,6 @@ h1 .dp { display: inline-block; width: .17em; height: .17em; margin-left: .05em;
 h1 .dp-w { white-space: nowrap; }
 
 /* Textlinks: beim Überfahren Kupfer und Pfeil läuft dezent in seine Richtung */
-.textlink { transition: background-size .25s, color .2s; }
 .textlink:hover, .textlink:focus-visible { color: var(--copper); }
 .textlink--inv:hover, .textlink--inv:focus-visible { color: var(--copper-lt); }
 .tl-arr { display: inline-block; transition: transform .2s ease; }
@@ -1128,3 +1127,9 @@ h1 .dp-w { white-space: nowrap; }
 .progress__bar { position: absolute; inset: 0; background: var(--copper); transform-origin: 0 50%; transform: scaleX(0); }
 .progress__dot { position: absolute; top: -2px; left: 0; width: 5px; height: 5px; background: var(--copper); }
 @media print { .progress { display: none !important; } }
+/* Tablet: Namenslisten in zwei Spalten statt Zeilen mit „|“ am Ende */
+@media (min-width: 601px) and (max-width: 860px) {
+  .clients-line p { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gut); row-gap: .15rem; }
+  .clients-line__lbl { grid-column: 1 / -1; }
+  .clients-line .cl-sep { display: none; }
+}
