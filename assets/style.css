@@ -1133,3 +1133,8 @@ h1 .dp-w { white-space: nowrap; }
   .clients-line__lbl { grid-column: 1 / -1; }
   .clients-line .cl-sep { display: none; }
 }
+/* Smartphone: Buttons im Kontaktband gleich breit (wie im Startbereich) */
+@media (max-width: 600px) {
+  .cta-band__btns { display: grid; grid-template-columns: max-content; gap: .7rem; }
+  .cta-band__btns .btn { justify-content: space-between; }
+}
