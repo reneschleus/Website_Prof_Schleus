@@ -425,6 +425,19 @@ def build():
         # Datenpunkt: Schlusspunkt der Seitenüberschrift (H1) als kupferfarbenes Quadrat wie im Namen
         # letztes Wort und Datenpunkt zusammenhalten, damit der Punkt nie allein in eine neue Zeile rutscht
         out = re.sub(r'(<h1>(?:(?!</h1>).)*?)([^\s<>]+)\.((?:</em>|</b>)*</h1>)', r'\1<span class="dp-w">\2<span class="dp"><span class="visually-hidden">.</span></span></span>\3', out, count=1, flags=re.S)
+        # Textlinks: Pfeil am Ende als eigenes Element, damit er beim Überfahren dezent mitläuft
+        ARR = {"→": "r", "↗": "ne", "↓": "d", "↑": "u"}
+        def _tl(m):
+            inner = m.group(2)
+            if 'class="tl-arr' in inner:
+                return m.group(0)
+            inner2, n = re.subn(r'<span aria-hidden="true">([→↗↓↑])</span>',
+                                lambda k: f'<span class="tl-arr tl-arr--{ARR[k.group(1)]}" aria-hidden="true">{k.group(1)}</span>', inner, count=1)
+            if not n:
+                inner2, n = re.subn(r'([→↗↓↑])(?!.*[→↗↓↑])',
+                                    lambda k: f'<span class="tl-arr tl-arr--{ARR[k.group(1)]}" aria-hidden="true">{k.group(1)}</span>', inner, count=1, flags=re.S)
+            return m.group(1) + inner2 + m.group(3)
+        out = re.sub(r'(<a class="textlink[^"]*"[^>]*>)(.*?)(</a>)', _tl, out, flags=re.S)
         # Namenslisten (Auftraggeber/Veranstalter): Einträge einzeln auszeichnen, Trenner "|" separat
         def _cl(m):
             items = m.group(2).split("&nbsp;| ")

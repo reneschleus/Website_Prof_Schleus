@@ -1110,3 +1110,14 @@ a.media__t:hover, a.media__t:focus-visible { color: var(--copper); text-decorati
 h1 .dp { display: inline-block; width: .17em; height: .17em; margin-left: .05em; background: var(--copper); vertical-align: baseline; }
 @media print { h1 .dp { background: #9a5a2e !important; } }
 h1 .dp-w { white-space: nowrap; }
+
+/* Textlinks: beim Überfahren Kupfer und Pfeil läuft dezent in seine Richtung */
+.textlink { transition: background-size .25s, color .2s; }
+.textlink:hover, .textlink:focus-visible { color: var(--copper); }
+.textlink--inv:hover, .textlink--inv:focus-visible { color: var(--copper-lt); }
+.tl-arr { display: inline-block; transition: transform .2s ease; }
+.textlink:hover .tl-arr--r, .textlink:focus-visible .tl-arr--r { transform: translateX(5px); }
+.textlink:hover .tl-arr--ne, .textlink:focus-visible .tl-arr--ne { transform: translate(3px, -3px); }
+.textlink:hover .tl-arr--d, .textlink:focus-visible .tl-arr--d { transform: translateY(3px); }
+.textlink:hover .tl-arr--u, .textlink:focus-visible .tl-arr--u { transform: translateY(-3px); }
+@media (prefers-reduced-motion: reduce) { .tl-arr { transition: none; } .textlink:hover .tl-arr, .textlink:focus-visible .tl-arr { transform: none; } }
