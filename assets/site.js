@@ -45,6 +45,32 @@
     });
   });
 
+  // Lesefortschritt: feine Linie unter der Kopfzeile, der Datenpunkt markiert die aktuelle Position.
+  // Nur auf langen Seiten (ab etwa drei Bildschirmhöhen), nicht auf Startseite und Rechtstexten.
+  var head = document.querySelector('.site-head');
+  if (head && !document.querySelector('.hero, .legal')) {
+    var prog = document.createElement('div');
+    prog.className = 'progress';
+    prog.setAttribute('aria-hidden', 'true');
+    prog.innerHTML = '<span class="progress__bar"></span><span class="progress__dot"></span>';
+    head.appendChild(prog);
+    var bar = prog.firstChild, dot = prog.lastChild, ticking = false;
+    var update = function () {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - innerHeight;
+      var long = document.documentElement.scrollHeight > innerHeight * 3;
+      var p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+      prog.classList.toggle('is-on', long && scrollY > 8);
+      bar.style.transform = 'scaleX(' + p + ')';
+      dot.style.left = (p * 100) + '%';
+    };
+    var req = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', req, { passive: true });
+    addEventListener('resize', req);
+    addEventListener('load', req);
+    update();
+  }
+
   // Biografien kopieren
   document.querySelectorAll('.copy[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
