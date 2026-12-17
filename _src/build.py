@@ -422,6 +422,8 @@ def build():
         body = body.replace("<!--PUBLIKATIONEN:neueste-->", pubs_html(bib, "neueste"))
         body = re.sub(r"<!--BAUSTEIN:([a-z-]+)-->\n?", baustein, body)
         out = head(meta, page_jsonld(meta, bib)) + header(meta.get("nav", "")) + body + FOOTER
+        # Datenpunkt: Schlusspunkt der Seitenüberschrift (H1) als kupferfarbenes Quadrat wie im Namen
+        out = re.sub(r'(<h1>(?:(?!</h1>).)*?)\.((?:</em>|</b>)*</h1>)', r'\1<span class="dp"><span class="visually-hidden">.</span></span>\2', out, count=1, flags=re.S)
         # Namenslisten (Auftraggeber/Veranstalter): Einträge einzeln auszeichnen, Trenner "|" separat
         def _cl(m):
             items = m.group(2).split("&nbsp;| ")

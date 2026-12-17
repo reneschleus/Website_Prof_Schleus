@@ -1105,3 +1105,7 @@ a.media__t:hover, a.media__t:focus-visible { color: var(--copper); text-decorati
 /* Gezielter Zeilenumbruch nur auf breiten Bildschirmen */
 .br-wide { display: none; }
 @media (min-width: 1200px) { .br-wide { display: inline; } }
+
+/* Datenpunkt als Schlusspunkt der Seitenüberschriften (Text bleibt ein Punkt für Bildschirmleser) */
+h1 .dp { display: inline-block; width: .17em; height: .17em; margin-left: .05em; background: var(--copper); vertical-align: baseline; }
+@media print { h1 .dp { background: #9a5a2e !important; } }
