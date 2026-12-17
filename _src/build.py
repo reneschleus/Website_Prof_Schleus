@@ -423,7 +423,8 @@ def build():
         body = re.sub(r"<!--BAUSTEIN:([a-z-]+)-->\n?", baustein, body)
         out = head(meta, page_jsonld(meta, bib)) + header(meta.get("nav", "")) + body + FOOTER
         # Datenpunkt: Schlusspunkt der Seitenüberschrift (H1) als kupferfarbenes Quadrat wie im Namen
-        out = re.sub(r'(<h1>(?:(?!</h1>).)*?)\.((?:</em>|</b>)*</h1>)', r'\1<span class="dp"><span class="visually-hidden">.</span></span>\2', out, count=1, flags=re.S)
+        # letztes Wort und Datenpunkt zusammenhalten, damit der Punkt nie allein in eine neue Zeile rutscht
+        out = re.sub(r'(<h1>(?:(?!</h1>).)*?)([^\s<>]+)\.((?:</em>|</b>)*</h1>)', r'\1<span class="dp-w">\2<span class="dp"><span class="visually-hidden">.</span></span></span>\3', out, count=1, flags=re.S)
         # Namenslisten (Auftraggeber/Veranstalter): Einträge einzeln auszeichnen, Trenner "|" separat
         def _cl(m):
             items = m.group(2).split("&nbsp;| ")
