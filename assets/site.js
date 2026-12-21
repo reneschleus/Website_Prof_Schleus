@@ -28,6 +28,11 @@
   var key = (location.hash || '').slice(1);
   if (topicSel && TOPICS[key]) topicSel.value = TOPICS[key];
 
+  // Anfrage zu einer bestimmten Keynote (Link von der Vortragsseite): Titel in die Nachricht übernehmen
+  var kn = new URLSearchParams(location.search).get('keynote');
+  var msgField = document.getElementById('f-msg');
+  if (kn && msgField && !msgField.value) msgField.value = 'Anfrage zur Keynote „' + kn.slice(0, 120) + '“\n\n';
+
   // Zusatzfelder (Vortrag, Research-Sparring, Presse) nur beim passenden Anliegen zeigen
   var ctxSets = document.querySelectorAll('.form__ctx[data-for]');
   function syncCtx() {

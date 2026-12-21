@@ -902,7 +902,7 @@ a.media__t:hover, a.media__t:focus-visible { color: var(--copper); text-decorati
 .kn__gain + .kn__for { margin-top: 1rem; border-top: 1px solid var(--line); }
 /* Keynotes: Abschnitte innerhalb eines Paares auf gemeinsamen Zeilen (Subgrid) */
 @supports (grid-template-rows: subgrid) {
-  .kn { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+  .kn { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
   .kn__gain { margin-top: 0; }
   .kn__for { margin-top: 0; }
   .kn__gain + .kn__for { margin-top: 1rem; align-self: start; }
@@ -1138,3 +1138,7 @@ h1 .dp-w { white-space: nowrap; }
   .cta-band__btns { display: grid; grid-template-columns: max-content; gap: .7rem; }
   .cta-band__btns .btn { justify-content: space-between; }
 }
+
+/* Keynotes: Anfrage direkt zur jeweiligen Keynote */
+.kn__cta { margin: 1.3rem 0 0; align-self: start; }
+@media print { .kn__cta { display: none !important; } }
