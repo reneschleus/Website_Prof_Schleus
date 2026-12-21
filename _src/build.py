@@ -229,7 +229,7 @@ def header(active):
       <span class="brand__name">Prof. Dr. René R. Schleus</span>
       <span class="brand__role">Professor | Consultant | Speaker</span>
     </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav"><span class="nav-toggle__label">Menü</span><span class="nav-toggle__icon" aria-hidden="true"></span></button>
     <nav class="nav" id="nav" aria-label="Hauptnavigation">
       <ul>
 {chr(10).join(items)}

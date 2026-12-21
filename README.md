@@ -93,4 +93,5 @@ Neben HTTPS/www: `/apple-touch-icon*.png` und `/favicon.png` liefern die Symbole
 - **Textlinks:** Ein Pfeil am Ende eines `.textlink` (→ ↗ ↓ ↑) wird automatisch als `.tl-arr` ausgezeichnet und läuft beim Überfahren mit; der Link wird kupferfarben.
 - **Namenslisten** (`.clients-line`): Einträge werden beim Build als `.cl-item` ausgezeichnet; Desktop mit „|“, Tablet zweispaltig, Smartphone untereinander.
 - **Lesefortschritt:** `assets/site.js` blendet unter der Kopfzeile eine 1-px-Linie mit Datenpunkt ein, nur auf Seiten ab etwa drei Bildschirmhöhen, nicht auf Startseite (`.hero`) und Rechtstexten (`.legal`).
+- **Menü-Schalter (bis 1060 px):** Wort „Menü“ plus Burger-Icon (`.nav-toggle__icon`, drei Striche, beim Öffnen ein ×), Tippfläche mindestens 44 × 44 px. Das Wort bleibt beim Öffnen gleich (sonst Umbruch des Namens bei 360 px); unter 360 px nur das Icon, das Wort bleibt für Bildschirmleser erhalten.
 - **Gezielter Umbruch:** `<br class="br-wide">` wirkt nur ab 1200 px Breite.

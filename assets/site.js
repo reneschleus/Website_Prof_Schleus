@@ -10,13 +10,11 @@
     toggle.addEventListener('click', function () {
       var open = nav.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', open);
-      toggle.textContent = open ? 'Schließen' : 'Menü';
     });
     nav.addEventListener('click', function (e) {
       if (e.target.tagName === 'A') {
         nav.classList.remove('is-open');
         toggle.setAttribute('aria-expanded', 'false');
-        toggle.textContent = 'Menü';
       }
     });
   }
