@@ -376,6 +376,9 @@ def pubs_html(entries, mode):
             if e.get("url"):
                 lab = "Volltext (PDF) ↗" if e["url"].lower().endswith(".pdf") else "Volltext ↗"
                 lk = f'<p class="kw__l"><a href="{html.escape(e["url"])}" target="_blank" rel="noopener">{lab}</a></p>'
+            elif e.get("infourl"):
+                lab = "Katalogeintrag (DNB) ↗" if "dnb.de" in e["infourl"] else "Details zur Publikation ↗"
+                lk = f'<p class="kw__l"><a href="{html.escape(e["infourl"])}" target="_blank" rel="noopener">{lab}</a></p>'
             rows.append(f'            <li><span class="kw__yr">{html.escape(e.get("year", ""))}</span><div><h3 class="kw__t">{t}</h3>{v}{lk}</div></li>')
         return '          <ol class="keyworks">\n' + "\n".join(rows) + "\n          </ol>"
     # Geplante Werke (Feld status) erscheinen nur im Buchbereich, nicht im Verzeichnis
