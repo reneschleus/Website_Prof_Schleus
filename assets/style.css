@@ -870,7 +870,7 @@ a.media__t:hover, a.media__t:focus-visible { color: var(--copper); text-decorati
 .focus__infra-txt p:last-child { margin-bottom: 0; }
 @media (max-width: 1060px) { .focus__infra { grid-column: 1 / -1; } }
 .focus__infra-txt b { font-weight: var(--medium); color: var(--navy); }
-.practice__more { display: table; margin-top: .6rem; }
+.practice__more { display: block; margin-top: .6rem; }
 .course__desc b { font-weight: var(--medium); color: var(--navy); }
 /* Startseite: persönlicher Gruß über dem Namen (fein, ohne Versalien) */
 .hero__hello { margin: 0; font: var(--light) clamp(1.05rem, 1.4vw, 1.25rem)/1.3 var(--font); color: var(--copper); }
