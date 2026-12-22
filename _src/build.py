@@ -439,6 +439,9 @@ def build():
             if not n:
                 inner2, n = re.subn(r'([→↗↓↑])(?!.*[→↗↓↑])',
                                     lambda k: f'<span class="tl-arr tl-arr--{ARR[k.group(1)]}" aria-hidden="true">{k.group(1)}</span>', inner, count=1, flags=re.S)
+            # letztes Wort und Pfeil zusammenhalten, damit der Pfeil nie allein in eine neue Zeile rutscht
+            inner2 = re.sub(r'(?:(?<=[\s>])|(?<=&nbsp;)|^)((?:(?!&nbsp;)[^\s<>])+)(&nbsp;|\s)?(<span class="tl-arr[^"]*" aria-hidden="true">.</span>)',
+                            r'<span class="tl-w">\1\2\3</span>', inner2, count=1)
             return m.group(1) + inner2 + m.group(3)
         out = re.sub(r'(<a class="textlink[^"]*"[^>]*>)(.*?)(</a>)', _tl, out, flags=re.S)
         # Namenslisten (Auftraggeber/Veranstalter): Einträge einzeln auszeichnen, Trenner "|" separat

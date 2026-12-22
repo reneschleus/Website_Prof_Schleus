@@ -90,7 +90,7 @@ Neben HTTPS/www: `/apple-touch-icon*.png` und `/favicon.png` liefern die Symbole
 
 ## Gestaltungsdetails (automatisch beim Build bzw. per Skript)
 - **Datenpunkt:** Der Schlusspunkt jeder Seitenüberschrift (H1) wird zum kupferfarbenen Quadrat (`.dp`), fest mit dem letzten Wort verbunden (`.dp-w`). Für Bildschirmleser bleibt es ein Punkt. Weitere Stellen: Name in Kopf- und Fußzeile, Lesefortschritt. Bewusst nicht weiter ausbauen.
-- **Textlinks:** Ein Pfeil am Ende eines `.textlink` (→ ↗ ↓ ↑) wird automatisch als `.tl-arr` ausgezeichnet und läuft beim Überfahren mit; der Link wird kupferfarben.
+- **Textlinks:** Ein Pfeil am Ende eines `.textlink` (→ ↗ ↓ ↑) wird automatisch als `.tl-arr` ausgezeichnet und läuft beim Überfahren mit; der Link wird kupferfarben. Das letzte Wort und der Pfeil stehen zusammen in `.tl-w` (kein Umbruch dazwischen); längere Linktexte daher mit normalem Leerzeichen dort, wo umbrochen werden darf.
 - **Namenslisten** (`.clients-line`): Einträge werden beim Build als `.cl-item` ausgezeichnet; Desktop mit „|“, Tablet zweispaltig, Smartphone untereinander.
 - **Lesefortschritt:** `assets/site.js` blendet unter der Kopfzeile eine 1-px-Linie mit Datenpunkt ein, nur auf Seiten ab etwa drei Bildschirmhöhen, nicht auf Startseite (`.hero`) und Rechtstexten (`.legal`).
 - **Menü-Schalter (bis 1060 px):** Wort „Menü“ plus Burger-Icon (`.nav-toggle__icon`, drei Striche, beim Öffnen ein ×), Tippfläche mindestens 44 × 44 px. Das Wort bleibt beim Öffnen gleich (sonst Umbruch des Namens bei 360 px); unter 360 px nur das Icon, das Wort bleibt für Bildschirmleser erhalten.

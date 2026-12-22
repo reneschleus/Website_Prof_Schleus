@@ -1125,6 +1125,7 @@ h1 .dp-w { white-space: nowrap; }
 /* Textlinks: beim Überfahren Kupfer und Pfeil läuft dezent in seine Richtung */
 .textlink:hover, .textlink:focus-visible { color: var(--copper); }
 .textlink--inv:hover, .textlink--inv:focus-visible { color: var(--copper-lt); }
+.tl-w { white-space: nowrap; }
 .tl-arr { display: inline-block; transition: transform .2s ease; }
 .textlink:hover .tl-arr--r, .textlink:focus-visible .tl-arr--r { transform: translateX(5px); }
 .textlink:hover .tl-arr--ne, .textlink:focus-visible .tl-arr--ne { transform: translate(3px, -3px); }
