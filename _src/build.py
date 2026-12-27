@@ -452,9 +452,13 @@ class _StilText(HTMLParser):
 
 
 def stilpruefung(files):
-    regeln = []
+    regeln, ausnahmen = [], []
     for zeile in (ROOT / "_src" / "stilliste.txt").read_text(encoding="utf-8").splitlines():
         zeile = zeile.strip()
+        if zeile.lower().startswith("ausnahme:") and " | " in zeile:
+            datei, stelle = zeile.split(":", 1)[1].split(" | ", 1)
+            ausnahmen.append((datei.strip(), stelle.strip()))
+            continue
         if not zeile or zeile.startswith("#") or " | " not in zeile:
             continue
         muster, hinweis = zeile.split(" | ", 1)
@@ -467,9 +471,15 @@ def stilpruefung(files):
         p.feed((ROOT / f).read_text(encoding="utf-8"))
         text = re.sub(r"\s+", " ", " ".join(p.parts)).replace("\u00ad", "")
         gesehen = set()
+        frei = [(m.start(), m.end()) for d, st in ausnahmen if d == f for m in re.finditer(re.escape(st), text)]
+        genutzt = {st for d, st in ausnahmen if d == f and st in text}
+        for d, st in ausnahmen:
+            if d == f and st not in genutzt:
+                print(f"  {f}: Ausnahme „{st}“ passt nicht mehr zum Text – in der Stilliste prüfen")
+                treffer += 1
         for rx, hinweis in regeln:
             for m in rx.finditer(text):
-                if m.start() in gesehen:
+                if m.start() in gesehen or any(a <= m.start() and m.end() <= b for a, b in frei):
                     continue
                 gesehen.add(m.start())
                 a, b = max(0, m.start() - 45), min(len(text), m.end() + 45)

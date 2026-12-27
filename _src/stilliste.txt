@@ -51,3 +51,22 @@
 \bLösungen\b | Floskel: konkret benennen
 \bwertvoll\w* | Füllwort
 \bbegeister\w* | Selbstlob
+
+# --- Freigegebene Ausnahmen ---
+# Format: ausnahme: Datei | Textstelle
+# Die Textstelle muss den Treffer enthalten (wörtlich, wie auf der Seite).
+# Ändert sich der Text, greift die Ausnahme nicht mehr und die Stelle wird wieder gemeldet.
+# Freigegeben am 27.12.2026:
+ausnahme: index.html | und fundierter entscheiden
+ausnahme: ueber-mich.html | und fundierter entscheiden
+ausnahme: index.html | Marktforschung aus Leidenschaft
+ausnahme: ueber-mich.html | Marktforscher aus Leidenschaft
+ausnahme: lehre.html | fundierte Entscheidungen zu treffen
+ausnahme: lehre.html | den Erfolg innovativer Geschäftsmodelle
+ausnahme: lehre.html | Besonders spannend finde ich Arbeiten
+ausnahme: themen-forschung.html | besonders wertvoll, wenn sie zeigt
+ausnahme: ueber-mich.html | auf dieser Grundlage fundierter zu entscheiden
+ausnahme: ueber-mich.html | sowie führende Rechtsanwalts- und Steuerberatungsgesellschaften
+ausnahme: vortraege.html | wissenschaftlich fundiert, mit Zahlen aus der Praxis
+ausnahme: vortraege.html | Was Mandanten wirklich bindet
+ausnahme: vortraege.html | Bindung gezielt stärken
