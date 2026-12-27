@@ -88,6 +88,10 @@ Erzeugt `_src/build.py`: Startseite mit WebSite, Person und Organization (SMF); 
 ## Weiterleitungen (.htaccess)
 Neben HTTPS/www: `/apple-touch-icon*.png` und `/favicon.png` liefern die Symbole aus `assets/img/`; `/home` und `/index` leiten auf die Startseite, Kurzadressen ohne `.html` (z. B. `/ueber-mich`) auf die passende Seite. Nicht vorhandene Adressen zeigen `404.html`.
 
+## Stilprüfung (gegen KI-Floskeln)
+`_src/stilliste.txt` enthält Satzmuster und Wörter, die auf der Website vermieden werden sollen (z. B. „nicht nur …, sondern auch“, „fundiert“, „ganzheitlich“, Superlative). Jeder Build prüft den Fließtext aller Seiten dagegen und gibt Fundstellen mit Hinweis aus; er bricht dabei nicht ab. Ausgenommen sind Zitate, Titel von Medienberichten, Vorträgen und Publikationen sowie `en.html`, Impressum, Datenschutz und Fehlerseite. Zusätzlich meldet die Prüfung Seiten mit auffällig vielen Gedankenstrichen (mehr als 12 je 1.000 Wörter). Neue Muster einfach in der Liste ergänzen (Format: `Muster | Hinweis`, regulärer Ausdruck).
+Faustregeln für neue Texte: Könnte der Satz auf jeder Beraterwebsite stehen? Dann konkretisieren (Zahl, Name, Jahr, Beispiel) oder streichen. Würde man ihn im Gespräch genau so sagen?
+
 ## Gestaltungsdetails (automatisch beim Build bzw. per Skript)
 - **Datenpunkt:** Der Schlusspunkt jeder Seitenüberschrift (H1) wird zum kupferfarbenen Quadrat (`.dp`), fest mit dem letzten Wort verbunden (`.dp-w`). Für Bildschirmleser bleibt es ein Punkt. Weitere Stellen: Name in Kopf- und Fußzeile, Lesefortschritt. Bewusst nicht weiter ausbauen.
 - **Textlinks:** Ein Pfeil am Ende eines `.textlink` (→ ↗ ↓ ↑) wird automatisch als `.tl-arr` ausgezeichnet und läuft beim Überfahren mit; der Link wird kupferfarben. Das letzte Wort und der Pfeil stehen zusammen in `.tl-w` (kein Umbruch dazwischen); längere Linktexte daher mit normalem Leerzeichen dort, wo umbrochen werden darf.

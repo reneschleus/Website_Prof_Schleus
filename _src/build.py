@@ -409,6 +409,79 @@ def baustein(m):
     return re.sub(r"\A<!--.*?-->\n", "", text, flags=re.S)
 
 
+# ---------- Stilprüfung (Stilliste gegen KI-Floskeln) ----------
+from html.parser import HTMLParser
+
+STIL_SKIP_TAGS = {"blockquote", "script", "style", "code", "header", "footer", "nav"}
+STIL_SKIP_CLASSES = ("media__t", "media__meta", "ref__t", "ref__m", "theses__t", "kw__t", "kw__v",
+                     "pub", "cite", "visually-hidden", "clients-line", "logo-grid")
+
+
+class _StilText(HTMLParser):
+    """Sichtbarer Fließtext aus <main>, ohne Zitate, Titel und Namenslisten."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack, self.skip, self.inmain, self.parts = [], 0, 0, []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("br", "img", "input", "meta", "link", "hr", "wbr", "source"):
+            return
+        a = dict(attrs)
+        cls = a.get("class") or ""
+        sk = (tag in STIL_SKIP_TAGS or any(c in cls.split() or cls.startswith(c + " ") for c in STIL_SKIP_CLASSES)
+              or (a.get("lang") and not a["lang"].startswith("de")))
+        self.stack.append((tag, sk))
+        if tag == "main":
+            self.inmain += 1
+        if sk:
+            self.skip += 1
+
+    def handle_endtag(self, tag):
+        while self.stack:
+            t, sk = self.stack.pop()
+            if sk:
+                self.skip -= 1
+            if t == "main":
+                self.inmain -= 1
+            if t == tag:
+                break
+
+    def handle_data(self, data):
+        if self.inmain and not self.skip:
+            self.parts.append(data)
+
+
+def stilpruefung(files):
+    regeln = []
+    for zeile in (ROOT / "_src" / "stilliste.txt").read_text(encoding="utf-8").splitlines():
+        zeile = zeile.strip()
+        if not zeile or zeile.startswith("#") or " | " not in zeile:
+            continue
+        muster, hinweis = zeile.split(" | ", 1)
+        regeln.append((re.compile(muster.strip(), re.I), hinweis.strip()))
+    treffer = 0
+    for f in files:
+        if f in ("en.html", "wartung.html", "impressum.html", "datenschutz.html", "404.html"):
+            continue
+        p = _StilText()
+        p.feed((ROOT / f).read_text(encoding="utf-8"))
+        text = re.sub(r"\s+", " ", " ".join(p.parts)).replace("\u00ad", "")
+        gesehen = set()
+        for rx, hinweis in regeln:
+            for m in rx.finditer(text):
+                if m.start() in gesehen:
+                    continue
+                gesehen.add(m.start())
+                a, b = max(0, m.start() - 45), min(len(text), m.end() + 45)
+                print(f"  {f}: „…{text[a:b].strip()}…“\n      → {hinweis}")
+                treffer += 1
+        woerter = len(text.split())
+        striche = text.count(" – ")
+        if woerter > 150 and striche * 1000 / woerter > 12:
+            print(f"  {f}: {striche} Gedankenstriche auf {woerter} Wörter – Dichte prüfen")
+            treffer += 1
+    print(f"Stilprüfung: {treffer} Hinweis(e)." if treffer else "Stilprüfung: keine Hinweise.")
+
 def build():
     bib = parse_bib((ROOT / "_src" / "publikationen.bib").read_text(encoding="utf-8"))
     written, indexable = [], []
@@ -490,6 +563,7 @@ def build():
         print("DEFEKTE INTERNE LINKS:\n  " + "\n  ".join(bad))
         raise SystemExit(1)
     print("Linkprüfung: keine defekten internen Links.")
+    stilpruefung(written)
 
 
 if __name__ == "__main__":

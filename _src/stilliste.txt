@@ -1,0 +1,53 @@
+# Stilliste – Muster, die auf der Website nicht vorkommen sollen
+#
+# Der Build (python3 _src/build.py) prüft alle Seitentexte gegen diese Liste und gibt
+# Warnhinweise aus. Er bricht nicht ab: Jeder Treffer ist im Einzelfall zu prüfen.
+# Ausgenommen sind Zitate (blockquote), Titel von Medienberichten, Vorträgen und
+# Publikationen sowie die englische Seite, Impressum, Datenschutz und Fehlerseite.
+#
+# Format: Muster | Hinweis
+# Muster ist ein regulärer Ausdruck (Groß-/Kleinschreibung egal, \b = Wortgrenze).
+# Eine Ausnahme für eine bewusst gewollte Stelle: Satz umformulieren oder hier das
+# Muster präzisieren. Neue Muster einfach ergänzen.
+
+# --- Satzbau ---
+\bnicht nur\b[^.!?]{0,120}\bsondern auch\b | Schablone „nicht nur …, sondern auch“: Aussage direkt formulieren
+\bnicht nur\b | „nicht nur“: prüfen, ob die Gegenüberstellung nötig ist
+\bmehr als nur\b | „mehr als nur“: Floskel
+\bgenau das\b | „genau das“: Pointe statt Aussage
+\bdenn eines ist klar\b | Pointe statt Aussage
+\bdie gute Nachricht\b | Pointe statt Aussage
+\bin einer Welt, in der\b | Floskel-Einstieg
+\bmehr denn je\b | Floskel
+\bheutzutage\b | Floskel
+\bin der heutigen\b | Floskel („in der heutigen Zeit/Welt“)
+
+# --- Werbe- und Füllwörter ---
+\bfundiert\w* | „fundiert“: durch Konkretes ersetzen (Methode, Datenbasis, Jahr)
+\bganzheitlich\w* | Werbefloskel
+\bmaßgeschneidert\w* | Werbefloskel
+\bmaßgeblich\w* | Füllwort
+\bMehrwert\w* | Werbefloskel
+\bauf Augenhöhe\b | Werbefloskel
+\binnovativ\w* | Werbefloskel
+\bspannend\w* | Füllwort
+\bechte[nrsm]?\b | „echt“: meist überflüssig
+\bwirklich\w* | „wirklich“: meist überflüssig
+\bentscheidend\w* | Füllwort: sagen, wofür und warum
+\bLeidenschaft\w* | Selbstbeschreibung: sparsam verwenden
+\bnachhaltig\w* | nur im Sinne von Nachhaltigkeit (ESG), nicht als Füllwort
+\bSchlüssel\w* | Metapher („Schlüssel zum Erfolg“): direkt formulieren
+\bErfolgsfaktor\w* | Floskel
+\bgezielt\w* | Füllwort: meist überflüssig
+\bnahtlos\w* | Werbefloskel
+\beinzigartig\w* | Superlativ
+\bführende[nrsm]?\b | Superlativ/Selbstlob
+\bExzellenz\w* | Superlativ/Selbstlob
+\bpassioniert\w* | Selbstlob
+\bleidenschaftlich\w* | Selbstlob
+\bpraxisnah\w* | Floskel: zeigen statt behaupten
+\bWandel\b | Floskel („im Wandel“)
+\bHerausforderungen?\b | Floskel: konkret benennen
+\bLösungen\b | Floskel: konkret benennen
+\bwertvoll\w* | Füllwort
+\bbegeister\w* | Selbstlob
